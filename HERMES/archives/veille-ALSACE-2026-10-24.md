@@ -55,8 +55,8 @@ L'usine alsacienne de thyssenkrupp Automotive Systèmes France a intégré deux 
 
 Pendant trois jours au Parc d'Innovation d'Illkirch-Graffenstaden, les équipes ont entraîné de vrais bras robotiques SO-ARM100 avec l'écosystème open source LeRobot de Hugging Face : vision par ordinateur, apprentissage par imitation et défis inspirés des industries spatiale et de santé. Un pont concret entre la communauté IA strasbourgeoise et la robotique réelle.
 
-### [Challenge Robotique d'Altkirch : les robots motorisés sur la piste mardi 27 octobre](https://unidivers.fr/event/challenge-robotique-altkirch-haut-rhin-2026-10-27/)
-*Unidivers • 27/10/2026 (à venir)*
+### [Challenge Robotique d'Altkirch : les robots motorisés sur la piste mardi 27 octobre](https://www.sortir-est.fr/35446/altkirch/challenge-robotique.html)
+*Sortir Est (OT du Sundgau) • 27/10/2026 (à venir)*
 
 Anim Alsace organise le mardi 27 octobre de 14 h à 15 h 30 à Altkirch (Haut-Rhin) un défi d'équipes avec robots motorisés devant franchir un parcours de missions. Sur inscription, l'événement s'inscrit dans la découverte de la robotique pour le jeune public en Alsace du Sud.
 
