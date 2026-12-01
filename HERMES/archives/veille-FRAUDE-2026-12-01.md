@@ -10,7 +10,7 @@ _Section destinée au résumé vocal : les liens sources sont dans les entrées 
 
 - **🔍 Anti-fraude documentaire** : Côté documents, un professionnel sur cinq a déjà affronté une pièce falsifiée, et les outils d'intelligence artificielle génèrent maintenant des justificatifs crédibles que l'œil humain ne départage plus. L'analyse technique du fichier remplace le contrôle visuel.
 - **📈 Efficacité de gestion de la fraude** : Sur l'efficacité, Harmonie Mutuelle croise intelligence artificielle et quatre-vingt-dix gestionnaires experts pour bloquer les sommes versées à tort, et les assureurs passent du contrôle dossier par dossier à la détection de schémas coordonnés.
-- **🗂️ Exploitation de l'opendata** : Pour les données ouvertes, la liste noire commune de l'ACPR et de l'AMF dépasse onze mille entités non autorisées, et cette donnée publique se branche directement sur les parcours de souscription pour arrêter les faux courtiers.
+- **🗂️ Exploitation de l'opendata** : Pour les données ouvertes, la liste noire commune de l'ACPR et de l'AMF recense onze mille cinq cents entités non autorisées, dont les inscriptions les plus récentes datent de fin novembre, et cette donnée publique se branche directement sur les parcours de souscription pour arrêter les faux courtiers.
 - **🕸️ Lutte contre les bandes organisées** : Les réseaux s'appuient sur des structures légitimes : dix-huit centres de santé dentaires ont facturé des actes fictifs pour cinquante-huit millions d'euros, et des filières provoquent de faux accidents sur les routes françaises.
 - **🚪 Fraude en entrée en relation** : À l'entrée en relation, la fraude par hypertrucage a bondi de quatre-vingt-dix pour cent en France en un an, et la fraude au faux relevé bancaire reste un canal majeur de détournement, y compris sur les remboursements de santé.
 - **🩺 Fraude à la santé** : Sur la santé, l'Assurance Maladie a stoppé sept cent vingt-trois millions d'euros en deux mille vingt-cinq, et des escrocs vendent des kits d'arrêts maladie sur les réseaux sociaux, avec des employeurs fictifs mutualisés entre les dossiers.
@@ -46,10 +46,10 @@ _Section destinée au résumé vocal : les liens sources sont dans les entrées 
 
 ## 3. 🗂️ Exploitation de l'opendata
 
-- **Listes noires des autorités ACPR et AMF** — *ABE Infoservice (ACPR / AMF / Banque de France), mise à jour 25/11/2026*
-  Le site commun de l'ACPR, de l'AMF et de la Banque de France publie six listes noires d'entités non autorisées à proposer en France des crédits, des livrets, des services de paiement ou des contrats d'assurance, ainsi que les usurpations d'autorités et de professionnels. Au 25 novembre 2026, la liste dépasse 11 500 entrées, dont plus de 8 000 en « crédits, livrets, paiements, assurances », exportables en CSV.
+- **Listes noires des autorités ACPR et AMF** — *ABE Infoservice (ACPR / AMF / Banque de France) — page datée du 10/06/2025, données à jour au 27/11/2026*
+  Le site commun de l'ACPR, de l'AMF et de la Banque de France publie six listes noires d'entités non autorisées à proposer en France des crédits, des livrets, des services de paiement ou des contrats d'assurance, ainsi que les usurpations d'autorités et de professionnels. Le fichier complet exportable en CSV compte 11 585 entrées, dont 7 934 relevant des « crédits, livrets, paiements, assurances » ; les inscriptions les plus récentes datent du 27 novembre 2026 (214 entrées sur les 90 derniers jours), alors que la page elle-même n'affiche aucune date postérieure au 10/06/2025.
   **Pourquoi c'est pertinent ?** Donnée d'autorité réutilisable en contrôle automatique d'entrée en relation : la brancher sur les parcours de souscription et les apporteurs d'affaires arrête les offres illégales et les faux courtiers avant contractualisation.
-  À surveiller : la liste de l'ACPR/ABE couvre des milliers d'entrées absentes du seul fichier AMF — interroger les deux sous peine de faux négatifs.
+  À surveiller : la page n'est pas redatée à chaque mise à jour — la fraîcheur se lit dans le fichier (colonne « Date d'inscription »), pas dans l'en-tête du site ; celui-ci rappelle d'ailleurs que ces listes ne peuvent être exhaustives, de nouveaux acteurs apparaissant régulièrement.
   🔗 [Source](https://www.abe-infoservice.fr/fr/liste-noire)
 
 - **Détection de la fraude des entreprises** — *data.gouv.fr (Simplifions), 2026*
@@ -148,4 +148,4 @@ _Section destinée au résumé vocal : les liens sources sont dans les entrées 
 
 ---
 
-Veille produite par ORAC (Hermes) — profil default. Toutes les URL ont été testées une par une (0 lien mort) ; deux d'entre elles (Le Monde, Ouest-France) refusent l'accès automatisé mais restent ouvertes dans un navigateur, et sont adossées à une reprise accessible du même fait. Chaque date a été relue sur la page source (piège JJ/MM vs MM/JJ).
+Veille produite par ORAC (Hermes) — profil default. Toutes les URL ont été testées une par une (0 lien mort) ; deux d'entre elles (Le Monde, Ouest-France) refusent l'accès automatisé mais restent ouvertes dans un navigateur, et sont adossées à une reprise accessible du même fait. Chaque source a été rouverte le 01/12/2026 pour recontrôler sa date de publication ou de mise à jour (piège JJ/MM vs MM/JJ) : celles qui ne publient aucune date lisible sont signalées comme telles, et pour une ressource vivante comme les listes noires ACPR/AMF la fraîcheur se lit dans les données publiées (colonne « Date d'inscription »), pas dans l'en-tête du site.
