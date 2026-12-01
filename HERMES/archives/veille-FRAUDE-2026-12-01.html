@@ -1,0 +1,424 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veille Fraude Assurance — 1er décembre 2026</title>
+<style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:#0f172a; --ink:#f3f4f6; --muted:#d1d5db;
+      --border:#1f2937; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,#0f172a);
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:#0ea5e9;color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .pill.violet{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .tag{display:inline-block;margin:8px 6px 0 0;padding:2px 8px;border-radius:8px;font-size:.72rem;background:rgba(99,102,241,.10);color:var(--accent-2);border:1px solid rgba(99,102,241,.25)}
+    .maturite,.horizon{display:inline-block;margin:8px 6px 0 0;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+    .m-b{background:rgba(16,185,129,.14);color:#059669;border:1px solid rgba(16,185,129,.4)}
+    .m-r{background:rgba(245,158,11,.14);color:#b45309;border:1px solid rgba(245,158,11,.4)}
+    .m-t{background:rgba(239,68,68,.12);color:#dc2626;border:1px solid rgba(239,68,68,.35)}
+    .m-d{background:rgba(14,165,233,.14);color:#0284c7;border:1px solid rgba(14,165,233,.4)}
+    .h-c{background:rgba(14,165,233,.14);color:#0284c7;border:1px solid rgba(14,165,233,.4)}
+    .h-m{background:rgba(245,158,11,.14);color:#b45309;border:1px solid rgba(245,158,11,.4)}
+    .h-l{background:rgba(139,92,246,.14);color:#7c3aed;border:1px solid rgba(139,92,246,.4)}
+    .flag{color:#b45309;font-weight:600;font-size:.8rem}
+    .note{border:1px dashed var(--border);border-radius:14px;padding:10px 14px;margin:10px 18px 16px;color:var(--muted);font-size:.85rem;background:var(--panel)}
+    .visuels{margin-top:22px}
+    .visuels h2{font-size:1.1rem;margin:0 0 10px}
+    .synthese{margin-top:22px}
+    .synthese h2{font-size:1.1rem;margin:0 0 10px}
+    .signal{border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+    .signal b{color:var(--accent-2)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+      .kpis{grid-template-columns:repeat(4,1fr)}
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal-src{margin-top:8px;font-size:12.5px;color:var(--muted);}
+    .signal-src a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);}
+    .signal-src a:hover{color:var(--accent-2);border-bottom-color:var(--accent-2);}
+
+    .item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35;}
+    .item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);}
+    .item h3 a:hover{color:var(--accent);}
+    .item .meta{color:var(--muted);font-size:12.5px;margin-bottom:7px;font-family:'Share Tech Mono',monospace;letter-spacing:.03em;}
+    .item p{margin:0 0 7px;color:var(--ink);opacity:.92;font-size:14px;}
+    .why{font-size:13.5px;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px;margin-bottom:8px;}
+    .why b{color:var(--accent);}
+    .bonus{font-size:13px;color:var(--muted);background:rgba(64,220,255,.06);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;margin-bottom:8px;}
+    .bonus a{color:var(--accent);}
+    .src{font-size:13px;} .src a{color:var(--accent);text-decoration:none;}
+    .zoom{margin-top:30px;}
+
+    .item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35;}
+    .item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);}
+    .item h3 a:hover{color:var(--accent);}
+    .item .meta{color:var(--muted);font-size:12.5px;margin-bottom:7px;font-family:'Share Tech Mono',monospace;letter-spacing:.03em;}
+    .item p{margin:0 0 7px;color:var(--ink);opacity:.92;font-size:14px;}
+    .why{font-size:13.5px;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px;margin-bottom:8px;}
+    .why b{color:var(--accent);}
+    .bonus{font-size:13px;color:var(--muted);background:rgba(64,220,255,.06);border:1px dashed var(--border);border-radius:8px;padding:8px 10px;margin-bottom:8px;}
+    .bonus a{color:var(--accent);}
+    .src{font-size:13px;} .src a{color:var(--accent);text-decoration:none;}
+    .zoom{margin-top:30px;}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ padding:10px 160px 10px 18px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.92);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.14em;
+ text-transform:uppercase;opacity:.55;margin-right:4px;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;animation:vtGlow 2.6s ease-in-out infinite;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+@keyframes vtGlow{0%,100%{box-shadow:0 0 4px rgba(64,220,255,.18);}50%{box-shadow:0 0 14px rgba(64,220,255,.45);}}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+/* Ancre du sommaire : une VRAIE boîte (1 px, invisible) et non un span vide — certains moteurs
+   ignorent le défilement vers un élément sans boîte. */
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+/* sous la barre collante : sans cela, le titre visé arrive caché derrière elle */
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+/* TÉLÉPHONE : la barre tient sur UNE ligne et se balaie du doigt. Sans cela les pastilles
+   passent à la ligne (mesuré le 27/11/2026, écran 390 × 844 : 5 lignes, 229 px de haut, soit
+   27 % de l'écran) et, comme la barre est collante, elle ne s'efface jamais pour rendre la
+   place. Une seule ligne, défilante horizontalement, garde le sommaire accessible et discret. */
+@media (max-width:700px){
+  /* Le bouton de thème est FIXE en haut à droite (124 px de large sur un écran de 390 px) et
+     se superposait à la barre : les appuis à droite tombaient dessus au lieu de la pastille —
+     d'où « sur mon Safari mobile le bloc du sommaire ne défile pas ». On lui réserve sa place
+     dans la barre (comme les 160 px du bureau) et on le réduit à son icône. */
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  #veille-toc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+   scrollbar-width:none;padding:7px 64px 7px 10px;margin-bottom:10px;}
+  #veille-toc::-webkit-scrollbar{display:none}
+  #veille-toc a.vt{flex:0 0 auto;font-size:.76rem;padding:6px 11px;}
+  #veille-toc .vt-lab{font-size:.66rem;margin-right:2px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc a.vt{animation:none;}}
+</style></head><body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><span class="vt-lab">Sommaire</span><a class="vt" href="#zone-synthese">🧭 Synthèse</a><a class="vt" href="#zone-oral">🎧 Résumé par thématique</a><a class="vt" href="#zone-1">🔍 Anti-fraude documentaire</a><a class="vt" href="#zone-2">📈 Efficacité de gestion de la</a><a class="vt" href="#zone-3">🗂️ Exploitation de l'opendata</a><a class="vt" href="#zone-4">🕸️ Lutte contre les bandes</a><a class="vt" href="#zone-5">🚪 Fraude en entrée en relation</a><a class="vt" href="#zone-6">🩺 Fraude à la santé</a><a class="vt" href="#zone-7">🧪 Divers — sujet émergent — 2</a><a class="vt" href="#zone-sig">🧭 Synthèse</a><a class="vt" href="#zone-methode-et-perimetre">📐 Méthode et périmètre</a></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-FRAUDE-2026-12-01.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+function zoom(id){var e=document.getElementById(id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'start'});
+  e.classList.add('zone-flash');setTimeout(function(){e.classList.remove('zone-flash')},1600);}
+</script>
+<div class="wrap">
+<header>
+<div>
+<h1>🕵️ Veille Fraude Assurance</h1>
+<p>Anti-fraude documentaire • Efficacité de gestion • Opendata • Bandes organisées • Entrée en relation • Santé • Sujets émergents</p>
+<p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+</div>
+<div style="text-align:right"><a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)"><span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span></a><time datetime="2026-12-01">1er décembre 2026</time></div>
+</header>
+<div class="kpis"><div class="kpi kpi-click" onclick="zoom('zone-1')"><div class="label">Articles retenus</div><div class="value">16</div></div><div class="kpi kpi-click" onclick="zoom('zone-1')"><div class="label">Thématiques</div><div class="value">7</div></div><div class="kpi kpi-click" onclick="zoom('zone-3')"><div class="label">Sources d'autorité</div><div class="value">4</div></div><div class="kpi kpi-click" onclick="zoom('zone-5')"><div class="label">Liens morts</div><div class="value">0</div></div><div class="kpi kpi-click" onclick="zoom('zone-7')"><div class="label">Doublons de sujet</div><div class="value">0</div></div></div>
+<div class="card"><div class="card-head" id="zone-synthese"><div class="card-title">🧭 Synthèse<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><p>Édition de décembre dominée par l'industrialisation : la falsification documentaire et l'identité synthétique passent d'un artisanat à une production automatisée, et les dispositifs historiques — construits pour repérer un assuré qui exagère un sinistre — peinent face à une agression extérieure. En parallèle, la fraude organisée exploite des structures légitimes (centres de santé, ateliers, agents), et le cadre juridique bouge vite : la loi du 25 juin 2026 ouvre l'échange de données en santé, mais ses décrets d'application restent attendus. La tendance de fond, elle, est nette : on passe du contrôle dossier par dossier à la détection de schémas.</p>
+<p class="note">16 articles · 7 thématiques obligatoires · aucun doublon de sujet · sources d'autorité : Parquet de Paris (JIRS), ACPR/AMF, data.gouv.fr, Assurance Maladie</p></div></div>
+<div class="card"><div class="card-head" id="zone-oral"><div class="card-title">🎧 Résumé par thématique <span class="note">— version audio (2 min)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🔍 Anti-fraude documentaire</h3><p>Côté documents, un professionnel sur cinq a déjà affronté une pièce falsifiée, et les outils d'intelligence artificielle génèrent maintenant des justificatifs crédibles que l'œil humain ne départage plus. L'analyse technique du fichier remplace le contrôle visuel.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>📈 Efficacité de gestion de la fraude</h3><p>Sur l'efficacité, Harmonie Mutuelle croise intelligence artificielle et quatre-vingt-dix gestionnaires experts pour bloquer les sommes versées à tort, et les assureurs passent du contrôle dossier par dossier à la détection de schémas coordonnés.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🗂️ Exploitation de l'opendata</h3><p>Pour les données ouvertes, la liste noire commune de l'ACPR et de l'AMF dépasse onze mille entités non autorisées, et cette donnée publique se branche directement sur les parcours de souscription pour arrêter les faux courtiers.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🕸️ Lutte contre les bandes organisées</h3><p>Les réseaux s'appuient sur des structures légitimes : dix-huit centres de santé dentaires ont facturé des actes fictifs pour cinquante-huit millions d'euros, et des filières provoquent de faux accidents sur les routes françaises.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🚪 Fraude en entrée en relation</h3><p>À l'entrée en relation, la fraude par hypertrucage a bondi de quatre-vingt-dix pour cent en France en un an, et la fraude au faux relevé bancaire reste un canal majeur de détournement, y compris sur les remboursements de santé.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🩺 Fraude à la santé</h3><p>Sur la santé, l'Assurance Maladie a stoppé sept cent vingt-trois millions d'euros en deux mille vingt-cinq, et des escrocs vendent des kits d'arrêts maladie sur les réseaux sociaux, avec des employeurs fictifs mutualisés entre les dossiers.</p></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3>🧪 Divers — sujet émergent</h3><p>Enfin, le sujet émergent : le marché de la cyberassurance baisse ses primes pendant que ses sinistres montent de plus de cinquante pour cent, et les véhicules autonomes déplacent la responsabilité des conducteurs vers les constructeurs.</p></div><p class="note">Ce résumé correspond à la version parlée : les sources détaillées sont dans les sept sections ci-dessous et dans le fichier audio .ogg.</p></div></div>
+<div class="card"><div class="card-head" id="zone-1"><div class="card-title">🔍 Anti-fraude documentaire <span class="note">— 2 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.journaldunet.com/fintech/1557315-avec-l-ia-la-fraude-documentaire-s-industrialise-les-assureurs-sont-ils-prets/" target="_blank" rel="noopener">Avec l'IA, la fraude documentaire s'industrialise : les assureurs sont-ils prêts ?</a></h3><div class="meta">Journal du Net · 03/11/2026</div><p>Selon le baromètre Yousign x Ipsos 2026, un professionnel sur cinq a déjà été confronté à un document numérique falsifié ou compromis. En assurance, produire une pièce crédible, modifier un justificatif ou générer un faux certificat ne demande plus d'expertise technique : la preuve contractuelle elle-même devient contestable.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Décrit l'industrialisation de la fraude documentaire à la souscription et à la gestion, et rappelle que l'enjeu n'est plus de produire une preuve mais de pouvoir la défendre dans le temps.</div><div class="bonus">Impact réglementaire : la gradation des niveaux de preuve du règlement eIDAS devient le cadre pour calibrer un contrôle documentaire proportionné au risque (RGPD, DDA, Solvabilité II, contrôles ACPR).</div><div class="src">🔗 <a href="https://www.journaldunet.com/fintech/1557315-avec-l-ia-la-fraude-documentaire-s-industrialise-les-assureurs-sont-ils-prets/" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.lassuranceenmouvement.com/2026/11/18/plus-vite-et-plus-sur-lia-redefinit-la-gestion-documentaire-en-assurance/" target="_blank" rel="noopener">Plus vite et plus sûr : l'IA redéfinit la gestion documentaire en assurance</a></h3><div class="meta">L'Assurance en mouvement (Tessi) · 18/11/2026</div><p>L'entretien détaille ce que le traitement intelligent de documents (IDP) change concrètement : lecture et contrôle automatiques des pièces hétérogènes (décomptes santé, constats auto, justificatifs de souscription), taux de détection de fraude annoncés autour de 98 % et analyse des constats auto divisée par dix. Le gestionnaire reste dans la boucle pour la levée de doute et la décision.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Donne des ordres de grandeur concrets sur l'apport de l'IA documentaire et rappelle la règle d'architecture : l'outil signale, l'humain qualifie et décide.</div><div class="bonus">À surveiller : le déploiement industriel d'un IDP passe de six à huit mois à moins de deux mois — le coût d'entrée de l'automatisation documentaire baisse nettement.</div><div class="src">🔗 <a href="https://www.lassuranceenmouvement.com/2026/11/18/plus-vite-et-plus-sur-lia-redefinit-la-gestion-documentaire-en-assurance/" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-2"><div class="card-title">📈 Efficacité de gestion de la fraude <span class="note">— 2 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.harmonie-mutuelle.fr/entreprises/actualites/deperdition" target="_blank" rel="noopener">Lutte contre la déperdition : protéger vos contrats collectifs</a></h3><div class="meta">Harmonie Mutuelle · 05/11/2026</div><p>L'assureur mutualiste détaille son dispositif contre la « déperdition » — l'ensemble des sommes versées à tort : fraude, doublons, erreurs de facturation. IA de modélisation de scénarios déployée dès 2016, 90 gestionnaires experts faute/fraude (effectifs plus que doublés), priorité au blocage avant versement : « rembourser le bon montant, à la bonne personne, pour la bonne prestation ».</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Montre l'articulation IA + expertise humaine et le lien direct entre fraude détectée et équilibre du ratio prestations/cotisations d'un portefeuille collectif.</div><div class="bonus">À surveiller : le dividende Éco-santé redistribue aux adhérents les sommes indus interceptées — un argument qui transforme la lutte anti-fraude en bénéfice client visible.</div><div class="src">🔗 <a href="https://www.harmonie-mutuelle.fr/entreprises/actualites/deperdition" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://tersea.com/blog/fraude-a-lassurance-iard-controler-mieux-plutot-que-controler-davantage/" target="_blank" rel="noopener">Fraude à l'assurance IARD : contrôler mieux plutôt que contrôler davantage</a></h3><div class="meta">Tersea · 25/11/2026</div><p>L'article distingue le KYC (identité, LCB-FT) de la lutte anti-fraude IARD et plaide pour un contrôle gradué : la détection ne doit plus analyser chaque dossier isolément mais les corrélations (même réparateur, mêmes coordonnées bancaires, sinistres concentrés dans le temps et l'espace). Il propose de piloter la friction autant que la fraude évitée : faux positifs résolus, délais, abandons à l'étape de vérification.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Fournit une grille de KPI réaliste pour un dispositif IARD — au-delà du seul montant de fraude évitée — et rappelle que le passage de l'analyse dossier par dossier à la détection de schémas est le levier le plus sous-exploité.</div><div class="bonus">➕ <b>Complément</b> — chiffrage ROI d'un dispositif partagé (Cegedim Assurances × Shift Technology, 07/10/2026) : <a href="https://www.cegedim.fr/Communique/CegedimAssurances_Shift_WTW_07102026.pdf" target="_blank" rel="noopener">cegedim.fr</a></div><div class="src">🔗 <a href="https://tersea.com/blog/fraude-a-lassurance-iard-controler-mieux-plutot-que-controler-davantage/" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-3"><div class="card-title">🗂️ Exploitation de l'opendata <span class="note">— 2 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.abe-infoservice.fr/fr/liste-noire" target="_blank" rel="noopener">Listes noires des autorités ACPR et AMF</a></h3><div class="meta">ABE Infoservice (ACPR / AMF / Banque de France) · mise à jour 25/11/2026</div><p>Le site commun de l'ACPR, de l'AMF et de la Banque de France publie six listes noires d'entités non autorisées à proposer en France des crédits, des livrets, des services de paiement ou des contrats d'assurance, ainsi que les usurpations d'autorités et de professionnels. Au 25 novembre 2026, la liste dépasse 11 500 entrées, dont plus de 8 000 en « crédits, livrets, paiements, assurances », exportables en CSV.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Donnée d'autorité réutilisable en contrôle automatique d'entrée en relation : la brancher sur les parcours de souscription et les apporteurs d'affaires arrête les offres illégales et les faux courtiers avant contractualisation.</div><div class="bonus">À surveiller : la liste de l'ACPR/ABE couvre des milliers d'entrées absentes du seul fichier AMF — interroger les deux sous peine de faux négatifs.</div><div class="src">🔗 <a href="https://www.abe-infoservice.fr/fr/liste-noire" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://simplifions.data.gouv.fr/demarches/detection-de-la-fraude-des-entreprises" target="_blank" rel="noopener">Détection de la fraude des entreprises</a></h3><div class="meta">data.gouv.fr (Simplifions) · 2026</div><p>La démarche recense les données ouvertes et les API mobilisables par les administrations et organismes habilités — dont les caisses et l'Assurance Maladie — pour détecter la fraude : extrait RCS, bénéficiaires effectifs, liasses fiscales, régularité sociale, numéros de TVA, via le bouquet « API Entreprise ». Le cadre juridique (habilitation, avis CNIL, principe de stricte nécessité) y est explicité.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Montre concrètement ce qu'un acteur habilité peut croiser automatiquement pour repérer structures fictives et sociétés « coquilles vides », avec la base légale associée.</div><div class="bonus">Impact réglementaire : l'accès à ces données à des fins de détection d'infractions relève de la directive Police-Justice et suppose un arrêté pris après avis de la CNIL.</div><div class="src">🔗 <a href="https://simplifions.data.gouv.fr/demarches/detection-de-la-fraude-des-entreprises" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-4"><div class="card-title">🕸️ Lutte contre les bandes organisées <span class="note">— 2 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-03/2026-03-26%20-%20CP%20JIRS%20fraude%20%C3%A0%20la%20CPAM.pdf" target="_blank" rel="noopener">Fraude à la Caisse d'assurance-maladie : 58 millions d'euros détournés, sept personnes mises en examen</a></h3><div class="meta">Parquet de Paris (tribunal judiciaire de Paris) · 26/03/2026</div><p>Le communiqué du parquet de la JIRS de Paris détaille le schéma : des centres de soins dentaires, repris à partir de fin 2024, ont facturé massivement des actes fictifs au nom de bénéficiaires de la complémentaire santé, avec prête-noms, flotte de téléphones dédiés et facturation au nom d'un dentiste décédé en 2021. Dix-huit centres concernés, sept personnes mises en examen pour escroquerie et blanchiment en bande organisée.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Le cas de référence de la fraude organisée en santé : il montre comment un réseau capte des structures légitimes, joue sur la vitesse (« ils ferment un centre, en ouvrent un autre ») et exploite l'angle mort du tiers payant intégral.</div><div class="bonus">À surveiller : la détection part de signaux faibles (niveaux de facturation anormaux, signalements de salariés) — le rôle des complémentaires dans le signalement est déterminant.</div><div class="bonus">➕ <b>Complément</b> — reprise presse détaillée (Le Monde, 26/03/2026) : <a href="https://www.lemonde.fr/societe/article/2026/03/26/fraude-a-la-caisse-d-assurance-maladie-58-millions-d-euros-detournes-sept-personnes-mises-en-examen_6674433_3224.html" target="_blank" rel="noopener">lemonde.fr</a></div><div class="src">🔗 <a href="https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-03/2026-03-26%20-%20CP%20JIRS%20fraude%20%C3%A0%20la%20CPAM.pdf" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.laprovence.com/article/economie/13416947382841/crash-for-cash-cest-quoi-cette-arnaque-routiere-qui-cible-votre-assurance" target="_blank" rel="noopener">« Crash for cash » : c'est quoi cette arnaque routière qui cible votre assurance ?</a></h3><div class="meta">La Provence · 26/10/2026</div><p>Depuis le printemps 2026, des réseaux provoquent délibérément des collisions mineures avec des conducteurs innocents sur les axes périurbains français : freinage brutal, fausses blessures, faux témoins, et demande de photographier les papiers d'identité « pour gagner du temps ». La victime est désignée responsable, écope d'un malus, et sert de source de données pour de faux dossiers ou une usurpation d'identité.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Typologie d'attaque en réseau directement transposable : le conducteur piégé devient simultanément victime financière (malus, franchise) et fournisseur involontaire de données pour une fraude en série.</div><div class="bonus">À surveiller : refuser la photographie des documents originaux au bord de la route et noter les faits au constat sont des réflexes à intégrer à la sensibilisation sinistre.</div><div class="bonus">➕ <b>Complément</b> — reprise presse complémentaire (Presse-citron, 15/11/2026, chiffres Direct Assurance) : <a href="https://www.presse-citron.net/une-voiture-vous-touche-volontairement-et-le-piege-se-referme-cest-quoi-larnaque-du-crash-and-cash-qui-fait-des-ravages-en-france/" target="_blank" rel="noopener">presse-citron.net</a></div><div class="src">🔗 <a href="https://www.laprovence.com/article/economie/13416947382841/crash-for-cash-cest-quoi-cette-arnaque-routiere-qui-cible-votre-assurance" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-5"><div class="card-title">🚪 Fraude en entrée en relation <span class="note">— 3 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.archimag.com/demat-cloud/2026/11/19/fraude-deepfake-hausse-90-france-2026" target="_blank" rel="noopener">Fraude par deepfake : une hausse de 90 % en France en 2026</a></h3><div class="meta">Archimag (rapport Sumsub, Identity Fraud Report 2026-2027) · 19/11/2026</div><p>L'Identity Fraud Report 2026-2027 de Sumsub (publié le 18/11/2026) relève une hausse de 90 % de la fraude par deepfake en France en un an, contre +41 % en Europe et +31 % dans le monde, alors même que le taux global de fraude détectée recule de 9 %. Les faux documents d'identité générés par IA sont cités comme première cause de complexité, alors que les dispositifs reposent encore largement sur la seule vérification documentaire.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Chiffre le point de bascule de la fraude d'identité à l'entrée en relation : le contrôle documentaire seul ne suffit plus face aux pièces et identités synthétiques.</div><div class="bonus">À surveiller : plus de la moitié des entreprises européennes déclarent une fraude impliquant un agent d'IA, mais seules 27 % vérifient l'origine des autorisations accordées à ces agents.</div><div class="src">🔗 <a href="https://www.archimag.com/demat-cloud/2026/11/19/fraude-deepfake-hausse-90-france-2026" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.jechange.fr/assurance/mutuelle-sante/news/compte-ameli-pirate-rib-remplace-remboursements-detournes-cpam-durcit" target="_blank" rel="noopener">Compte ameli piraté : un RIB remplacé détourne les remboursements, et la CPAM a durci le changement</a></h3><div class="meta">JeChange · 14/11/2026</div><p>Le scénario : hameçonnage aux couleurs de l'Assurance Maladie, connexion au vrai compte ameli de la victime, puis remplacement du RIB enregistré. Tous les remboursements de soins et les indemnités journalières partent alors vers le compte du fraudeur. Depuis l'automne 2025, la CPAM exige un code à usage unique (valable 15 minutes), le numéro de série de la carte Vitale et un compte bancaire ouvert depuis au moins 10 jours, avec blocage les premiers jours.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Illustre le maillon faible de la relation assuré-assureur : la modification des coordonnées bancaires en cours de contrat, dont la parade (double validation, canal alternatif, délai de sécurité) est directement transposable à l'assurance.</div><div class="bonus">À surveiller : toute confirmation de changement de coordonnées doit être adressée sur les coordonnées antérieurement connues, jamais sur celles portées par la demande.</div><div class="src">🔗 <a href="https://www.jechange.fr/assurance/mutuelle-sante/news/compte-ameli-pirate-rib-remplace-remboursements-detournes-cpam-durcit" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.ouest-france.fr/faits-divers/escroquerie/enquete-on-sest-fait-arnaquer-comment-un-agent-dassurances-a-monte-une-escroquerie-de-plusieurs-millions-deuros-d0cfff88-d879-11f1-b736-5b9907ef0b5a" target="_blank" rel="noopener">ENQUÊTE. « On s'est fait arnaquer » : comment un agent d'assurances a monté une escroquerie de plusieurs millions d'euros</a></h3><div class="meta">Ouest-France · 16/11/2026</div><p>Un ancien agent Swiss Life est soupçonné d'avoir vendu pendant dix ans de faux contrats d'assurance-vie à plusieurs dizaines de victimes, souvent des proches, pour un préjudice estimé à plusieurs millions d'euros. Les souscriptions s'appuyaient sur un statut professionnel légitime et une relation de confiance, sans que les contrats existent réellement.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Rappelle que la fraude en entrée en relation peut venir de l'intérieur : le statut d'agent ou d'apporteur légitime est un vecteur de confiance exploité contre les assurés eux-mêmes.</div><div class="bonus">Impact réglementaire : renforce l'exigence de contrôle des apporteurs et de traçabilité des souscriptions et des flux (DDA, conformité de la distribution).</div><div class="bonus">➕ <b>Complément</b> — reprise accessible du même dossier (La Semaine du Roussillon, 25/09/2026) : <a href="https://www.lasemaineduroussillon.com/a-la-une/stephan-malric-swiss-life-nouvelles-victimes-2-millions-euros-67360/" target="_blank" rel="noopener">lasemaineduroussillon.com</a></div><div class="src">🔗 <a href="https://www.ouest-france.fr/faits-divers/escroquerie/enquete-on-sest-fait-arnaquer-comment-un-agent-dassurances-a-monte-une-escroquerie-de-plusieurs-millions-deuros-d0cfff88-d879-11f1-b736-5b9907ef0b5a" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-6"><div class="card-title">🩺 Fraude à la santé <span class="note">— 3 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.midilibre.fr/2026/11/08/fraudes-a-lassurance-maladie-des-chiffres-records-fruits-dune-vague-de-contrroles-sans-precedent-13633297.php" target="_blank" rel="noopener">Fraudes à l'Assurance maladie : des chiffres records, fruits d'une « vague de contrôles sans précédent »</a></h3><div class="meta">Midi Libre · 08/11/2026</div><p>Le bilan 2025 (723 M€ détectés et stoppés, +15 %, 1 700 agents dédiés) se prolonge par une campagne 2026 ciblant les plus gros prescripteurs d'indemnités journalières, 650 praticiens identifiés. Un rapport IGF/Igas du 29 juillet 2026 préconise de s'appuyer davantage sur la science des données, de couvrir tous les professionnels et d'accroître les échanges avec les complémentaires.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Donne la feuille de route publique du contrôle santé et pointe trois leviers transposables aux complémentaires : ciblage des dossiers à fort enjeu, contrôle automatique avant paiement, échanges de données renforcés.</div><div class="bonus">À surveiller : le rapport IGF/Igas note que le recouvrement des indus ne récupère qu'environ la moitié des sommes — l'enjeu se déplace vers la détection avant paiement.</div><div class="src">🔗 <a href="https://www.midilibre.fr/2026/11/08/fraudes-a-lassurance-maladie-des-chiffres-records-fruits-dune-vague-de-contrroles-sans-precedent-13633297.php" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.midilibre.fr/2026/11/14/des-kits-vendus-pour-frauder-la-cpam-un-gardois-poursuivi-pour-escroquerie-condamne-a-une-amende-de-6-000-euros-avec-sursis-13650504.php" target="_blank" rel="noopener">Des kits vendus pour frauder la CPAM : un Gardois poursuivi pour escroquerie, condamné à une amende de 6 000 euros avec sursis</a></h3><div class="meta">Midi Libre · 14/11/2026</div><p>Un « kit » vendu sur les réseaux sociaux fournissait un faux arrêt maladie et une fausse lettre d'employeur. En centralisant les informations, les CPAM ont identifié 240 dossiers montés au nom d'un même employeur fictif. Le prévenu, qui s'était déclaré en arrêt du 28 octobre 2025 au 10 février 2026, a été condamné à 6 000 € avec sursis et à indemniser la caisse.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Montre la mécanique industrialisée de la fraude aux arrêts maladie — un kit clé en main, un employeur fictif mutualisé entre dossiers — et la force du croisement inter-CPAM pour la démasquer.</div><div class="bonus">À surveiller : la détection des employeurs fictifs par croisement entre caisses est un modèle directement exploitable en prévoyance et indemnités journalières.</div><div class="src">🔗 <a href="https://www.midilibre.fr/2026/11/14/des-kits-vendus-pour-frauder-la-cpam-un-gardois-poursuivi-pour-escroquerie-condamne-a-une-amende-de-6-000-euros-avec-sursis-13650504.php" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://getmeelo.com/articles-blogs/fraude-mutuelle-complementaire-sante" target="_blank" rel="noopener">Fraude à la mutuelle et complémentaire santé : chiffres et détection</a></h3><div class="meta">Meelo · 09/11/2026</div><p>Point complet sur la fraude à la complémentaire santé : 112 M€ détectés en 2025 (+11,8 %), dont 53 % sur l'optique, avec une vulnérabilité structurelle — le tiers payant et le 100 % santé font payer l'organisme complémentaire sans qu'il voie le soin. L'article détaille la loi du 25 juin 2026 (art. 21) qui ouvre un échange bidirectionnel de données avec l'Assurance Maladie, la censure partielle du Conseil constitutionnel (décision n° 2026-904 DC du 18 juin 2026) et l'attente des décrets d'application.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Synthétise les chiffres clés de la fraude à la complémentaire et le nouveau cadre juridique d'échange de données — la base pour arbitrer l'outillage d'un organisme complémentaire.</div><div class="bonus">Impact réglementaire : l'échange de données Assurance Maladie / complémentaires est voté mais inopérant faute de décrets ; un organisme qui rembourse aujourd'hui reste, en pratique, dans le régime antérieur.</div><div class="src">🔗 <a href="https://getmeelo.com/articles-blogs/fraude-mutuelle-complementaire-sante" target="_blank" rel="noopener">Lire la source</a></div></div></div></div><div class="card"><div class="card-head" id="zone-7"><div class="card-title">🧪 Divers — sujet émergent <span class="note">— 2 article(s)</span><a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://itsocial.fr/metiers/metiers-articles/sinistres-cyber-en-hausse-primes-en-baisse-le-marche-de-lassurance-vit-a-contretemps-de-la-menace" target="_blank" rel="noopener">Sinistres cyber en hausse, primes en baisse, le marché de l'assurance vit à contretemps de la menace</a></h3><div class="meta">IT Social (étude AMRAE LUCY 2026) · 14/10/2026</div><p>L'étude LUCY 2026 de l'AMRAE (20 996 polices, 1 251 sinistres) décrit un marché à contre-courant de la menace : les primes reculent pour la troisième année (306 M€ en 2025, −3 %), tandis que les sinistres indemnisés grimpent à 83,2 M€ (+53 %). Le ratio sinistres/primes passe de 17 % à 27,2 %, avec une détente tarifaire marquée pour les grandes entreprises.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Signale un risque de couverture non anticipé : un marché où la prime baisse pendant que la sinistralité explose finit par se retourner, avec un effet direct sur les assureurs comme sur leurs assurés entreprises.</div><div class="bonus">À surveiller : les ETI, cibles d'une fraude par courriel industrialisée par l'IA, concentrent le retournement — l'assurance devient une pièce de la résilience exigée par NIS2 et DORA.</div><div class="src">🔗 <a href="https://itsocial.fr/metiers/metiers-articles/sinistres-cyber-en-hausse-primes-en-baisse-le-marche-de-lassurance-vit-a-contretemps-de-la-menace" target="_blank" rel="noopener">Lire la source</a></div></div><div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h3><a href="https://www.lombardodier.com/fr/insights/2026/august/autonomous-vehicles.html" target="_blank" rel="noopener">Véhicules autonomes et avenir de l'assurance</a></h3><div class="meta">Lombard Odier (source étrangère assumée) · août 2026</div><p>L'analyse décrit le transfert de responsabilité des conducteurs vers les constructeurs et les éditeurs de logiciels à mesure que les véhicules autonomes se généralisent. Or les dommages corporels et le contentieux représentent environ 80 % du coût total des sinistres automobiles : ce transfert contracterait le marché adressable de l'assurance auto et pousserait vers des polices unifiées et des partenariats assureur-constructeur.</p><div class="why"><b>Pourquoi c'est pertinent ?</b> Seule source étrangère de cette édition, retenue faute d'équivalent français sur un sujet émergent : anticiper la recomposition de la responsabilité — donc de la couverture — des sinistres auto à mesure que l'automatisation progresse.</div><div class="bonus">À surveiller : les mises à jour logicielles à distance (OTA) modifient le risque en cours de contrat sans mécanisme standard de réévaluation — un point d'attention en souscription flotte.</div><div class="src">🔗 <a href="https://www.lombardodier.com/fr/insights/2026/august/autonomous-vehicles.html" target="_blank" rel="noopener">Lire la source</a></div></div></div></div>
+<div class="card zoom"><div class="card-head" id="zone-sig"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body"><div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><b>1. La fraude documentaire s'industrialise : un professionnel sur cinq a déjà affronté un document falsifié, et l'IA générative rend la preuve contractuelle contestable — le contrôle visuel ne tient plus.</b><div class="signal-src">Sources : <a href="https://www.journaldunet.com/fintech/1557315-avec-l-ia-la-fraude-documentaire-s-industrialise-les-assureurs-sont-ils-prets/" target="_blank" rel="noopener">journaldunet.com</a> · <a href="https://www.archimag.com/demat-cloud/2026/11/19/fraude-deepfake-hausse-90-france-2026" target="_blank" rel="noopener">archimag.com</a></div></div><div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><b>2. Le point de bascule de l'identité : plus quatre-vingt-dix pour cent de fraude par deepfake en France en un an, alors que les dispositifs s'appuient encore largement sur la seule vérification documentaire.</b><div class="signal-src">Sources : <a href="https://www.archimag.com/demat-cloud/2026/11/19/fraude-deepfake-hausse-90-france-2026" target="_blank" rel="noopener">archimag.com</a> · <a href="https://www.ouest-france.fr/faits-divers/escroquerie/enquete-on-sest-fait-arnaquer-comment-un-agent-dassurances-a-monte-une-escroquerie-de-plusieurs-millions-deuros-d0cfff88-d879-11f1-b736-5b9907ef0b5a" target="_blank" rel="noopener">ouest-france.fr</a></div></div><div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><b>3. La fraude organisée exploite des structures légitimes : dix-huit centres de santé dentaires repris pour facturer des actes fictifs (cinquante-huit millions d'euros) et des filières de « crash for cash » sur les routes françaises.</b><div class="signal-src">Sources : <a href="https://www.tribunal-de-paris.justice.fr/sites/default/files/2026-03/2026-03-26%20-%20CP%20JIRS%20fraude%20%C3%A0%20la%20CPAM.pdf" target="_blank" rel="noopener">tribunal-de-paris.justice.fr</a> · <a href="https://www.laprovence.com/article/economie/13416947382841/crash-for-cash-cest-quoi-cette-arnaque-routiere-qui-cible-votre-assurance" target="_blank" rel="noopener">laprovence.com</a></div></div><div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><b>4. L'échange de données devient le nerf de la lutte anti-fraude : la loi du 25 juin 2026 ouvre les échanges Assurance Maladie / complémentaires mais reste inopérante sans décrets, tandis que les listes noires ACPR/AMF sont exploitables en contrôle automatique.</b><div class="signal-src">Sources : <a href="https://getmeelo.com/articles-blogs/fraude-mutuelle-complementaire-sante" target="_blank" rel="noopener">getmeelo.com</a> · <a href="https://www.abe-infoservice.fr/fr/liste-noire" target="_blank" rel="noopener">abe-infoservice.fr</a></div></div><div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><b>5. Hors périmètre fraude, un risque de couverture se profile : le marché de la cyberassurance baisse ses primes pendant que ses sinistres grimpent de plus de cinquante pour cent, et les véhicules autonomes déplacent la responsabilité vers les constructeurs.</b><div class="signal-src">Sources : <a href="https://itsocial.fr/metiers/metiers-articles/sinistres-cyber-en-hausse-primes-en-baisse-le-marche-de-lassurance-vit-a-contretemps-de-la-menace" target="_blank" rel="noopener">itsocial.fr</a> · <a href="https://www.lombardodier.com/fr/insights/2026/august/autonomous-vehicles.html" target="_blank" rel="noopener">lombardodier.com</a></div></div></div></div>
+<div class="card"><div class="card-head" id="zone-methode-et-perimetre"><div class="card-title">📐 Méthode et périmètre<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div><div class="card-body">
+<p>Fenêtre de recherche : le mois écoulé en priorité, avec tolérance jusqu'à juillet 2025 pour un cas de référence indispensable. Un même événement repris par plusieurs médias compte pour une seule entrée : le rapport annuel de l'ALFA (947 M€ de fraude identifiée en 2025) a été diffusé par Les Échos, Le Figaro, La Tribune, L'Opinion et News Assurances Pro — il n'est donc pas repris ici en entrée propre, la sélection privilégiant les faits nouveaux du mois. Le « crash for cash » a été repris de La Provence (angle complet et chiffré) plutôt que de Presse-citron ou de JeChange, mis en complément.</p>
+<p><b>Ratio de sources.</b> Quinze des seize articles proviennent de sources françaises, conformément à l'exigence de périmètre. La seule source étrangère retenue — Lombard Odier, sur les véhicules autonomes et l'assurance — l'est pour un sujet émergent où il n'existe pas d'équivalent français accessible : elle est assumée comme telle dans la thématique Divers.</p>
+<p><b>Contrôle technique des liens.</b> Chaque URL a été testée une par une : <b>0 lien mort</b> (404). Deux sources refusent l'accès automatisé sans être cassées — Le Monde (statut 402) et Ouest-France (statut 403) : ces pages s'ouvrent normalement dans un navigateur humain. Une reprise accessible du même fait a été ajoutée en complément dans chaque cas (communiqué du parquet de Paris pour l'affaire des 58 M€ de la JIRS de Paris ; La Semaine du Roussillon pour l'affaire de l'agent d'assurances de Perpignan). Les sources habituellement bloquées (L'Argus de l'Assurance, Les Échos, ACPR, Banque de France, Gendarmerie nationale) n'ont pas été utilisées comme entrée principale. Là où une source primaire non bloquée existait, elle a été préférée : le cas des 58 M€ est adossé au communiqué du parquet de Paris (tribunal judiciaire de Paris) et le chiffrage de ROI d'un dispositif anti-fraude santé au communiqué Cegedim Assurances × Shift Technology, tous deux librement consultables. Un seul cas d'usage d'éditeur est retenu par thématique (L'Assurance en mouvement/Tessi sur l'IA documentaire ; Meelo sur la fraude à la complémentaire), et seulement parce qu'il apporte des chiffres ou une méthodologie vérifiable : les pages purement produit sont écartées.</p>
+<p>Les pages de jeu de données (liste noire ACPR/AMF sur ABE Infoservice, démarche « détection de la fraude des entreprises » sur data.gouv.fr) ne figurent que dans la thématique opendata et sont présentées par ce qu'elles permettent de faire — contrôle automatique d'entrée en relation, croisement inter-administrations — et non comme de simples lignes d'inventaire.</p>
+<p class="note">Veille produite par ORAC (Hermes) — profil default. Toutes les URL ont été testées une par une (0 lien mort) ; deux d'entre elles (Le Monde, Ouest-France) refusent l'accès automatisé mais restent ouvertes dans un navigateur, et sont adossées à une reprise accessible du même fait. Chaque date a été relue sur la page source (piège JJ/MM vs MM/JJ).</p>
+</div></div>
+</div>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  function cible_de(h){ return h === HAUT ? null : document.getElementById(h.slice(1)); }
+  function marge(){                                   /* hauteur réelle de la barre, + air */
+    var b = document.getElementById('veille-toc');
+    return (b ? Math.round(b.getBoundingClientRect().height) : 52) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {   /* le moteur a ramené la page : on rejoue */
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest ? e.target.closest('a.retour-haut, #veille-toc a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {                                          /* appui ou balayage ? */
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;     /* balayage : on laisse la page défiler */
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    var c = cible_de(h);
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);          /* après un éventuel rappel de focus */
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative}
+.cp-btn{position:absolute;top:10px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:34px}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
