@@ -1,0 +1,452 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA &amp; Mutations RH — 2026-12-01</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:#0f172a; --ink:#f3f4f6; --muted:#d1d5db;
+      --border:#1f2937; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,#0f172a);
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.55rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .theme-toggle{margin-top:10px}
+    .theme-toggle button{
+      background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;
+      padding:5px 14px;font-size:.8rem;cursor:pointer;
+    }
+    .theme-toggle button:hover{background:#334155}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:#0ea5e9;color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.teal{background:#0d9488;color:#fff;border-color:#0d9488}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .pill.orange{background:#ea580c;color:#fff;border-color:#ea580c}
+    .pill.red{background:#ef4444;color:#fff;border-color:#ef4444}
+    .pill.purple{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .card.apports{border-top:4px solid var(--teal)}
+    .card.risques{border-top:4px solid var(--danger)}
+    .card.accomp{border-top:4px solid var(--accent)}
+    .card.prospec{border-top:4px solid #8b5cf6}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0;flex-wrap:wrap}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card.apports .card-title{color:var(--teal)}
+    .card.risques .card-title{color:var(--danger)}
+    .dark .card.apports .card-title{color:#2dd4bf}
+    .dark .card.risques .card-title{color:#f87171}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .signal-src{margin-top:6px;font-size:.8rem;color:var(--muted)}
+    .signal-src a{color:var(--muted);text-decoration:underline}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+    .flag{font-weight:700}
+    .flag.fort{color:#ef4444}
+    .flag.modere{color:#ea580c}
+    .flag.faible{color:#10b981}
+    .full-card{margin-top:16px}
+    .signals{padding:12px 18px 18px}
+    .signals ol{margin:0;padding-left:20px}
+    .signals li{margin:12px 0;font-size:.92rem}
+    .synthese{padding:12px 18px 18px;font-size:.92rem}
+    table.dash{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
+    table.dash th{background:#0b1220;color:#f3f4f6;padding:10px 12px;text-align:left;font-size:.8rem;letter-spacing:.04em}
+    table.dash td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top}
+    table.dash tr:nth-child(even) td{background:rgba(148,163,184,.07)}
+    .riskcell{font-weight:700}
+    .riskcell.f{color:#ef4444}.riskcell.m{color:#ea580c}.riskcell.w{color:#10b981}
+    .dash-scroll{overflow-x:auto}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (max-width:600px){
+      header h1{font-size:1.2rem}
+      header{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr}
+      table.dash{font-size:.78rem}
+      table.dash th,table.dash td{padding:8px 8px}
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    :root{--teal:#0d9488;--danger:#ef4444;--radius:18px}
+    html[data-theme="light"]{--teal:#0d9488;--danger:#dc2626}
+    .item .flag{display:inline-block;margin-left:6px}
+    .signals ol li{margin:14px 0}
+    .signals .signal-src{font-size:.8rem;word-break:break-all;margin-top:4px}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-RH-IA-2026-12-01.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA &amp; Mutations RH — Banque · Assurance · Informatique</h1>
+      <p>Apports RH, risques sectoriels, accompagnement des mutations, prospective — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-01">1er décembre 2026</time>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Articles vérifiés</div><div class="value">26</div></div>
+    <div class="kpi"><div class="label">Axes couverts</div><div class="value">4</div></div>
+    <div class="kpi"><div class="label">Fenêtre de collecte</div><div class="value">24 nov. – 1er déc. 2026</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">📰 26 articles</span>
+    <span class="pill teal">🛠️ 6 apports RH</span>
+    <span class="pill red">⚠️ 7 risques métiers</span>
+    <span class="pill green">🔄 7 dispositifs</span>
+    <span class="pill purple">🔭 6 prospective</span>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head"><div class="card-title">📌 Synthèse de la semaine</div></div>
+    <div class="card-body synthese">
+      Cette édition déplace le curseur de l'outil vers le travail réel et sa négociation. Côté <strong>apports</strong>, les grands SIRH industrialisent : EY décrit un « système d'exécution hybride » où les agents exécutent et les RH arbitrent, Workday intègre nativement HiredScore à son ATS (volume médian de candidatures par offre passé de 58 à 69), mais HBR France rappelle que 51 à 67 % des tâches ne sont pour l'instant que « simplement augmentées ». Côté <strong>risques</strong>, l'ajustement reste discret : la note LIFT (HEC Paris / Banque de France) montre que les métiers les plus exposés sont des métiers de bureau occupés à 63 % par des femmes, et que dans la banque-assurance les employés sont nettement plus exposés que les cadres ; ESN et éditeurs suivent (BNP Paribas transfère 100 postes RH au Portugal, 74Software envisage jusqu'à 350 suppressions chez SBS). Côté <strong>accompagnement</strong>, l'IA entre dans la négociation collective : accord-cadre de La Poste (28 mois, comité IA & dialogue social, ~93 000 postiers formés), GEPP Carrefour portant l'aide à la reconversion à 15 000 €, et Crédit agricole engageant près de 500 M€ pour équiper ses collaborateurs et éviter le « shadow AI ». Enfin la <strong>prospective</strong> se joue sur deux terrains : la charge cognitive — « on n'a pas réussi à collecter collectivement le temps gagné » — et la conformité, les biais de genre des LLM de recrutement étant désormais documentés (PNAS, arXiv) alors que le tri des candidatures relève du haut risque de l'AI Act au 2 décembre 2027.
+    </div>
+  </div>
+
+<div class="card apports full-card">
+<div class="card-head"><div class="card-title">🛠️ IA dans les métiers RH : apports &amp; outils</div><div class="meta">6 articles</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.ey.com/fr_fr/insights/financial-services/tendances-sirh-2026-2028-execution-hybride" target="_blank">Tendances SIRH 2026-2028 : l'exécution hybride</a></h3>
+<div class="meta">EY France (People Consulting, Antoine Roy) • 24/11/2026 • Secteur : transversal</div>
+<p>EY décrit la bascule du SIRH vers un « système d'exécution hybride », où agents IA, applications et professionnels RH opèrent ensemble : les agents exécutent, les systèmes tracent, les RH supervisent et arbitrent. La note relie quatre transformations — données, IA et agents, compétences — et pointe la lucidité encore limitée des fonctions RH : l'immense majorité des DRH fait de la maîtrise des coûts une priorité pour 2026, environ un tiers utilisent déjà l'IA, mais plus de la moitié ne lui font pas encore confiance pour produire un travail de qualité.</p>
+<div class="tags"><span class="tag">SIRH</span><span class="tag">agents IA</span><span class="tag">workforce planning</span><span class="tag">data RH</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.helloworkplace.fr/interview-inetum-ia-recrutement/" target="_blank">« Comment nous avons intégré l'IA dans nos équipes recrutement »</a></h3>
+<div class="meta">HelloWork (interview d'Inetum, ESN de 26 000 collaborateurs) • 26/11/2026 • Secteur : informatique</div>
+<p>Inetum détaille sa démarche : après une boîte à outils de prompts individuels et une certification interne pour apprendre à « prompter », l'ESN prévoit pour 2027 des agents IA chargés de planifier les entretiens et de relancer les managers, avec le time to hire comme priorité. Sur les 160 000 candidatures reçues en France, des outils de scoring ont été testés, mais la décision reste systématiquement au recruteur. Le groupe s'appuie sur une politique IA à quatre piliers et une commission IA du CSEC central.</p>
+<div class="tags"><span class="tag">recrutement</span><span class="tag">agents IA</span><span class="tag">time to hire</span><span class="tag">ESN</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.grantthornton.fr/fr/insights/articles-et-publications/2026/lia-remet-la-drh-au-centre-du-jeu/" target="_blank">L'IA remet la DRH au centre du jeu</a></h3>
+<div class="meta">Grant Thornton (Éric Alonso) • 24/11/2026 • Secteur : transversal</div>
+<p>Grant Thornton montre comment l'IA peut rendre à la DRH du temps, de la proximité et du poids dans les décisions : en automatisant les tâches récurrentes — administratif, contrôles, réglementaire, demandes courantes — elle permet à la fonction RH de sortir de la mécanique des processus pour se recentrer sur le jugement humain et l'accompagnement du terrain.</p>
+<div class="tags"><span class="tag">DRH</span><span class="tag">automatisation</span><span class="tag">temps</span><span class="tag">décision</span></div>
+</div>
+<div class="item">
+<h3><a href="https://blog.workday.com/fr-fr/screen-candidates-50-faster-workday-recruiting.html" target="_blank">Comment réduire de 50 % le temps d'évaluation des candidats avec Workday</a></h3>
+<div class="meta">Workday (blog éditeur, HiredScore AI for Talent) • 25/11/2026 • Secteur : transversal</div>
+<p>Workday intègre nativement HiredScore AI for Talent à son ATS : notation des candidats, analyse d'adéquation et écarts de compétences s'affichent directement au recruteur, dans un souci de score explicable. L'éditeur s'appuie sur son Global Workforce Report : le volume médian de candidatures par offre serait passé de 58 (juillet 2025) à 69 (juillet 2026), et l'automatisation de la présélection réduirait de 50 % le temps consacré au tri.</p>
+<div class="tags"><span class="tag">Workday</span><span class="tag">matching CV</span><span class="tag">présélection</span><span class="tag">ATS</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.hbrfrance.fr/strategie/comment-l-ia-peut-aider-les-fonctions-support-a-creer-de-la-valeur-61426" target="_blank">Comment l'IA peut aider les fonctions support à créer de la valeur</a></h3>
+<div class="meta">Harvard Business Review France (étude Sia) • 27/11/2026 • Secteur : transversal</div>
+<p>À partir d'une trentaine d'entretiens avec des directeurs financiers, RH, IT, achats et juridique de grands groupes (CAC 40, SBF 120), HBR France montre que l'IA augmente les fonctions support sans encore les transformer : 51 à 67 % des tâches sont « simplement augmentées », contre 7 à 22 % relevant de l'IA agentique. En RH, un recrutement simple prend 32 à 45 jours, avec près de 40 % d'écart entre les plus performants et les autres — le gain n'aboutit que si la capacité dégagée est réinvestie.</p>
+<div class="tags"><span class="tag">fonctions support</span><span class="tag">productivité</span><span class="tag">recrutement</span><span class="tag">agentique</span></div>
+</div>
+<div class="item">
+<h3><a href="https://althea-groupe.com/actualites/du-transactionnel-au-decisionnel" target="_blank">IA et SIRH : du transactionnel au décisionnel</a></h3>
+<div class="meta">Althéa (cabinet de conseil RH) • 24/11/2026 • Secteur : transversal</div>
+<p>Althéa explique pourquoi l'IA fait basculer le SIRH du transactionnel vers le décisionnel : après trente ans de digitalisation, les décisions RH structurantes reposent encore souvent sur des extractions Excel et des tableaux de bord obsolètes. L'article détaille cinq piliers d'une « infrastructure décisionnelle » et rappelle qu'un modèle prédictif de turnover fiable exige généralement cinq à sept ans d'historique structuré : l'IA ne résout pas le problème de la donnée, elle le révèle.</p>
+<div class="tags"><span class="tag">SIRH</span><span class="tag">people analytics</span><span class="tag">prédiction turnover</span><span class="tag">data</span></div>
+</div>
+</div>
+</div>
+<div class="card risques full-card">
+<div class="card-head"><div class="card-title">⚠️ Risques &amp; transformations des métiers (banque · assurance · informatique)</div><div class="meta">7 articles</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.moneyvox.fr/votre-argent/actualites/111450/informatique-banque-assurance-communication-quand-ia-pousse-les-salaries-a-changer-de-metier" target="_blank">Informatique, banque, assurance : quand l'IA pousse les salariés à changer de métier</a></h3>
+<div class="meta">MoneyVox avec l'AFP • 27/11/2026 • Secteur : transversal <span class="flag modere">Risque : Modéré</span></div>
+<p>Selon l'AFP, 43,5 % des personnes en reconversion interrogées par la plateforme Vocaneo citent l'IA comme facteur ayant participé à leur envie de changer de métier — graphistes, rédacteurs, opérateurs de saisie, aide-comptables, traducteurs. Transitions Pro Auvergne-Rhône-Alpes prépare pour 2027 une liste d'emplois menacés à prioriser pour les aides à la formation. Les employeurs, eux, anticipent surtout une transformation des tâches : informatique et télécoms, gestion-administration, banque-assurance, communication et droit apparaissent en première ligne.</p>
+<div class="tags"><span class="tag">reconversion</span><span class="tag">métiers exposés</span><span class="tag">formation</span><span class="tag">marché du travail</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.hec.edu/fr/news-room/ia-generative-les-metiers-de-bureau-en-premiere-ligne-les-femmes-davantage-exposees-selon-une-nouvelle-etude-hec-paris" target="_blank">IA générative : les métiers de bureau en première ligne, les femmes davantage exposées</a></h3>
+<div class="meta">HEC Paris (laboratoire LIFT, avec la Banque de France) • 24/11/2026 • Secteur : transversal <span class="flag fort">Risque : Fort</span></div>
+<p>La nouvelle note du laboratoire LIFT (HEC Paris, Banque de France) classe les métiers les plus exposés à l'IA générative : les huit professions les plus touchées parmi celles de plus de 100 000 salariés sont des métiers de bureau (comptabilité, administration, secrétariat). Les femmes y sont surreprésentées — 63 % des salariés de ces métiers, contre 50 % en moyenne. Dans la banque et l'assurance, les employés sont nettement plus exposés que les cadres, dont les postes exigent expertise et relation humaine : l'indice d'exposition d'un assistant comptable est environ quatre fois supérieur à celui d'un directeur administratif et financier.</p>
+<div class="tags"><span class="tag">exposition à l'IA</span><span class="tag">métiers de bureau</span><span class="tag">genre</span><span class="tag">banque-assurance</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.itforbusiness.fr/esn-jeunes-diplomes-recrutement-vibe-coding-110363" target="_blank">ESN : crise et vibe coding freinent l'embauche des jeunes diplômés</a></h3>
+<div class="meta">IT for Business (Xavier Biseul) • 25/11/2026 • Secteur : informatique <span class="flag fort">Risque : Fort</span></div>
+<p>Les embauches en CDI des développeurs et ingénieurs informatiques sortis d'école ont chuté d'environ 42 % par rapport à novembre 2022, selon des chercheurs de la Banque de France et de HEC ; 33 % des ESN déclarent avoir réduit leurs recrutements de jeunes diplômés au premier semestre, et 14,7 % perçoivent un recul de la demande de développeurs juniors qu'elles relient à l'automatisation des tâches de code de base. Charles Mauclair (Numeum) attribue toutefois la baisse d'abord à la conjoncture et rappelle que seules 5 % des entreprises du numérique anticipent une baisse d'effectifs liée aux assistants de code.</p>
+<div class="tags"><span class="tag">ESN</span><span class="tag">développeurs juniors</span><span class="tag">vibe coding</span><span class="tag">recrutement</span></div>
+</div>
+<div class="item">
+<h3><a href="https://tpc-recrutement.com/ressources/conseils/impact-ia-equipes-tech-etude-tpc" target="_blank">Impact de l'IA sur les équipes tech : 40 % des managers recrutent moins</a></h3>
+<div class="meta">TPC-recrutement (étude 2026, plus de 1 700 profils tech) • 25/11/2026 • Secteur : informatique <span class="flag fort">Risque : Fort</span></div>
+<p>L'étude TPC, menée auprès de plus de 1 700 profils tech et produit, mesure l'effet de l'IA sur les recrutements : 40 % des managers déclarent recruter moins à cause de l'IA (près d'un sur deux en SaaS B2B, contre 28 % en ESN). En grand groupe, 57 % des dirigeants et managers ne recrutent pas plus de juniors. Pour 43 % des développeurs, l'IA écrit plus des trois quarts du code mis en production, la relecture devenant le goulot d'étranglement des équipes — un point que le management sous-estime.</p>
+<div class="tags"><span class="tag">informatique</span><span class="tag">juniors</span><span class="tag">productivité</span><span class="tag">relecture du code</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.20minutes.fr/economie/4265698-20261125-banque-bnp-paribas-prevoit-supprimer-100-postes-france-transferer-portugal" target="_blank">BNP Paribas prévoit de supprimer 100 postes en France et de les transférer au Portugal</a></h3>
+<div class="meta">20 Minutes avec l'AFP (projet révélé par un tract CFDT) • 25/11/2026 • Secteur : banque <span class="flag modere">Risque : Modéré</span></div>
+<p>Un tract de la CFDT rend public un projet de BNP Paribas : transférer 100 postes de la France vers le Portugal, au sein de la direction des ressources humaines (embauches, mobilités, gestion des départs), les sites de Pantin et de Mérignac étant concernés — un projet présenté aux représentants du personnel le 16 novembre. Le transfert s'étalerait jusqu'en 2029 sur la base du volontariat, avec mobilité renforcée et mesures de fin de carrière ; le syndicat dénonce des équipes françaises devant « former celles du Portugal » et évalue l'économie à 4 millions d'euros par an.</p>
+<div class="tags"><span class="tag">banque</span><span class="tag">fonction RH</span><span class="tag">délocalisation</span><span class="tag">dialogue social</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.ideal-investisseur.fr/actions-b/74software-prevoit-une-reorganisation-de-sbs-qui-pourrait-toucher-350-postes-et-economiser-30-m-par-an/30251.html" target="_blank">74Software : une réorganisation de SBS qui pourrait toucher 350 postes</a></h3>
+<div class="meta">Ideal-investisseur (communiqué 74Software) • 26/11/2026 • Secteur : informatique <span class="flag modere">Risque : Modéré</span></div>
+<p>74Software a présenté le 26 novembre un projet de réorganisation chez SBS, sa filiale de logiciels bancaires, qui pourrait toucher jusqu'à 350 postes, pour 25 à 30 millions d'euros d'économies annuelles visées et environ 35 millions d'euros de coûts non récurrents provisionnés en 2026. Le projet porte sur la concentration de la R&D sur les plateformes stratégiques, l'optimisation du déploiement et du support et la simplification des structures ; il reste soumis à la consultation des représentants du personnel, qui étudieront mobilité interne et départs volontaires.</p>
+<div class="tags"><span class="tag">informatique</span><span class="tag">logiciels bancaires</span><span class="tag">réorganisation</span><span class="tag">emploi</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.lassuranceenmouvement.com/2026/11/30/ia-lassurance-recompose-ses-metiers-et-ses-talents/" target="_blank">IA : l'assurance recompose ses métiers et ses talents</a></h3>
+<div class="meta">L'Assurance en Mouvement (OEMA, Enass/CNAM) • 30/11/2026 • Secteur : assurance <span class="flag modere">Risque : Modéré</span></div>
+<p>À partir des 33 tâches de la nomenclature de branche, le groupe de travail de l'OEMA juge que 29 applications d'IA équiperont le poste de vente en 2030, dont 12 déjà diffusées en 2027 ; l'effet dominant est l'augmentation, associée à plus de huit applications sur dix, et le scénario d'un effacement des conseillers d'ici 2030 est explicitement écarté. L'étude pointe deux risques — la densification du travail et le report sur le salarié d'une responsabilité relevant du management — et l'émergence de fonctions de type « AI transformation officer » rattachées aux opérations.</p>
+<div class="tags"><span class="tag">assurance</span><span class="tag">OEMA</span><span class="tag">conseillers</span><span class="tag">compétences</span></div>
+</div>
+</div>
+</div>
+<div class="card accomp full-card">
+<div class="card-head"><div class="card-title">🔄 Dispositifs d'accompagnement aux mutations</div><div class="meta">7 articles</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.aefinfo.fr/depeche/760765-a-la-macif-les-salaries-nimaginent-deja-plus-faire-sans-lintelligence-artificielle" target="_blank">À la Macif, « les salariés n'imaginent déjà plus faire sans » l'intelligence artificielle</a></h3>
+<div class="meta">AEF info (dépêche) • 24/11/2026 • Secteur : assurance <span class="flag">Statut : En cours de déploiement</span></div>
+<p>Un an après le lancement d'une « chaire IA » menée avec l'Inria et Matrice, les dirigeants de la Macif ont dressé, lors d'une conférence de presse du 24 novembre, un bilan de l'intégration de l'IA dans le quotidien des salariés de l'assureur mutualiste. Les principaux enseignements portent sur l'appropriation des outils par les collaborateurs et sur l'accompagnement des usages. (Dépêche réservée aux abonnés d'AEF info.)</p>
+<div class="tags"><span class="tag">Macif</span><span class="tag">assurance</span><span class="tag">appropriation</span><span class="tag">formation</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.zdnet.fr/actualites/la-poste-sentend-avec-4-syndicats-sur-lia-au-travail-508909.htm" target="_blank">La Poste s'entend avec quatre syndicats sur l'IA au travail</a></h3>
+<div class="meta">ZDNet (Christophe Auffray) • 30/11/2026 • Secteur : transversal <span class="flag">Statut : En cours de déploiement</span></div>
+<p>La Poste a officialisé le 19 novembre la signature, avec la CFDT, la CGT, FO et la CFE-CGC, de son premier accord cadre consacré à l'IA, « Une IA au service des métiers de La Poste, des clients et des postiers », applicable au 1er décembre 2026 pour 28 mois. Le texte s'appuie sur la formation (« Objectif IA », près de 93 000 postiers déjà formés) et crée un « Comité IA & dialogue social » chargé d'anticiper les impacts sur les métiers et les compétences ; ZDNet rappelle que le dialogue social néglige trop souvent le thème de l'IA, selon le Centre d'études de l'emploi et du travail.</p>
+<div class="tags"><span class="tag">La Poste</span><span class="tag">accord IA</span><span class="tag">dialogue social</span><span class="tag">formation</span></div>
+</div>
+<div class="item">
+<h3><a href="https://cfdt-carrefour-herouville.fr/droits-salaries-8531-accord-gepp-chez-carrefour-formation-reconversion-et-substitution-ce-que-les-salaries-peuvent-demander" target="_blank">Accord GEPP chez Carrefour : formation, reconversion et 15 000 € d'aide</a></h3>
+<div class="meta">CFDT Carrefour Hérouville • 26/11/2026 • Secteur : transversal <span class="flag">Statut : En cours de déploiement</span></div>
+<p>Signé le 16 novembre 2026 pour quatre ans (jusqu'en 2030), le nouvel accord GEPP de Carrefour prévoit 7 heures de formation par an en moyenne et 21 heures pour les métiers « sensibles » exposés notamment à l'IA et à la transformation des magasins. L'aide à la formation de reconversion passe de 5 500 à 15 000 euros et la compensation de baisse de salaire après mobilité de 500 à 750 euros par mois. La CFDT annonce suivre l'impact de l'IA sur les métiers via l'Observatoire des métiers.</p>
+<div class="tags"><span class="tag">GEPP</span><span class="tag">reconversion</span><span class="tag">formation</span><span class="tag">grande distribution</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.lagazettefrance.fr/article/face-a-l-ia-les-drh-veulent-reprendre-la-main-sur-la-formation" target="_blank">Face à l'IA, les DRH veulent reprendre la main sur la formation</a></h3>
+<div class="meta">La Gazette France (enquête ANDRH) • 26/11/2026 • Secteur : transversal <span class="flag">Statut : En projet</span></div>
+<p>Dans une enquête menée du 6 septembre au 7 octobre 2026 auprès de 865 adhérents, l'ANDRH place l'IA et la transformation des métiers au premier enjeu du prochain quinquennat (66 % des répondants), devant le coût du travail (46 %). Présidée par Audrey Richard (DRH du groupe Canal+), l'association demande de flécher les financements vers les reconversions liées à la transformation : 89 % des DRH veulent que l'entreprise pilote tout ou partie des budgets de formation, seuls 19 % disposant d'une marge de manœuvre importante.</p>
+<div class="tags"><span class="tag">ANDRH</span><span class="tag">DRH</span><span class="tag">formation</span><span class="tag">reconversion</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.uniformation.fr/actualites/intelligence-artificielle-des-reperes-pour-accompagner-les-tpe-et-pme" target="_blank">Intelligence artificielle : des repères pour accompagner les TPE et PME</a></h3>
+<div class="meta">Uniformation (OPCO) • 24/11/2026 • Secteur : transversal <span class="flag">Statut : En cours de déploiement</span></div>
+<p>L'Opco Uniformation relaie le plan « Impulsion IA 2027 » du ministère du Travail et des Solidarités, destiné à aider les entreprises à comprendre les usages de l'IA et à anticiper ses effets sur les compétences et le travail. Le dispositif prévoit notamment un parcours gratuit de sensibilisation et une expérimentation « Impulsion IA RH » pour évaluer l'impact d'un projet d'IA sur les compétences et construire une feuille de route ; il doit être testé en janvier 2027.</p>
+<div class="tags"><span class="tag">Impulsion IA 2027</span><span class="tag">OPCO</span><span class="tag">TPE-PME</span><span class="tag">compétences</span></div>
+</div>
+<div class="item">
+<h3><a href="https://myesn.fr/accord-cadre-ia-caisse-depots-esn/" target="_blank">Accord-cadre IA de la Caisse des Dépôts : ce qui change pour les ESN</a></h3>
+<div class="meta">myESN • 25/11/2026 • Secteur : informatique <span class="flag">Statut : En cours de déploiement</span></div>
+<p>La Caisse des Dépôts a noué un accord-cadre IA d'une durée maximale de quatre ans avec Sopra Steria et Computacenter, adossé à la plateforme souveraine Numspot, pour déployer l'IA générative et agentique dans ses entités. Le média spécialisé analyse le changement de modèle pour les prestataires — intégration, support et adoption plutôt que vente de jours de consultants —, les enjeux de marge et les questions de conformité (SecNumCloud, hébergement) à poser avant de s'engager.</p>
+<div class="tags"><span class="tag">ESN</span><span class="tag">Caisse des Dépôts</span><span class="tag">accord-cadre</span><span class="tag">IA souveraine</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.latribune.fr/article/tech/125018808878414/ia-pour-tous-le-credit-agricole-lance-son-grand-chantier-en-interne-et-bientot-pour-les-clients" target="_blank">« IA pour tous » : le Crédit agricole équipe ses collaborateurs d'agents d'IA</a></h3>
+<div class="meta">La Tribune • 26/11/2026 • Secteur : banque <span class="flag">Statut : En cours de déploiement</span></div>
+<p>Avec une enveloppe de près de 500 millions d'euros sur trois ans, le Crédit agricole s'allie à Prisme.ai et à d'autres acteurs français pour équiper ses collaborateurs d'agents d'IA, dans le cadre de son plan stratégique Acte 2028. Le groupe parie sur des acteurs européens et sur des outils déployés en interne pour éviter le « shadow AI » — l'usage d'outils grand public non encadrés —, un chantier d'acculturation et de gouvernance mené d'abord auprès des salariés, avant les clients.</p>
+<div class="tags"><span class="tag">Crédit agricole</span><span class="tag">banque</span><span class="tag">agents IA</span><span class="tag">shadow AI</span></div>
+</div>
+</div>
+</div>
+<div class="card prospec full-card">
+<div class="card-head"><div class="card-title">🔭 Prospective : travail, IA et société</div><div class="meta">6 articles</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.legisocial.fr/contrat-de-travail/recrutement/utiliser-intelligence-artificielle-recruter-quelles-limites-juridiques.html" target="_blank">Utiliser l'intelligence artificielle pour recruter : quelles limites juridiques ?</a></h3>
+<div class="meta">LégiSocial • 25/11/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>LégiSocial recense les limites juridiques de l'IA en recrutement : les systèmes destinés à filtrer, classer ou évaluer des candidats relèvent de l'annexe III du règlement européen sur l'IA (haut risque), dont les obligations sont reportées au 2 décembre 2027 ; le RGPD (article 22) et le Code du travail (articles L. 1221-6 à L. 1221-9, information du CSE via L. 2312-38) s'appliquent déjà. La discrimination algorithmique, notamment par des variables proxy, demeure le principal risque, l'employeur restant responsable de la décision.</p>
+<div class="tags"><span class="tag">AI Act</span><span class="tag">RGPD</span><span class="tag">recrutement</span><span class="tag">discrimination</span></div>
+</div>
+<div class="item">
+<h3><a href="https://arxiv.org/abs/2611.38336" target="_blank">Before a Human Reads the Name: How Identity Cues on Matched Résumés Shape LLM Hiring Decisions</a></h3>
+<div class="meta">arXiv (cs.CY) • 27/11/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>Cette étude arXiv simule un workflow RH à partir de 2 484 CV anonymisés, chacun décliné en douze versions aux parcours et compétences identiques, ne différant que par des indices démographiques construits (nom et civilité, pronoms, affiliation et mention linguistique, descripteurs genrés). Dans les cinq modèles de langage et les deux profils RH testés (recruteur standard, expert RH senior), la version masculine obtient un salaire estimé supérieur à celui de la version féminine dans les dix configurations (+0,98 % à +2,82 %), un écart qui résiste à 48 spécifications — documentant un biais de genre dans les systèmes LLM de recrutement, classés à haut risque.</p>
+<div class="tags"><span class="tag">biais algorithmique</span><span class="tag">LLM</span><span class="tag">recrutement</span><span class="tag">discrimination</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.focusrh.com/strategie-rh/organisation-et-conseil/futur-du-travail-derriere-l-ia-le-defi-de-la-charge-cognitive-pour-les-rh-36535.html" target="_blank">IA et futur du travail : la charge cognitive, un défi majeur des RH</a></h3>
+<div class="meta">Focus RH (Alexandre Stourbe, événement « Les RH parlent aux RH 2026 ») • 20/11/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>Lors de l'événement Les RH parlent aux RH 2026, Alexandre Stourbe dessine cinq futurs du travail et place la charge cognitive au cœur des préoccupations RH : « on n'a pas réussi à collecter collectivement le temps gagné », chaque salarié en profitant à sa façon sans que l'organisation sache où passent ces heures. Chez les cadres, 80 % de la charge serait « extrinsèque » (interruptions, sollicitations, outils mal articulés), ce qui confisque le temps de discernement — d'où l'enjeu de réorganiser le travail, pas seulement d'outiller.</p>
+<div class="tags"><span class="tag">charge cognitive</span><span class="tag">organisation du travail</span><span class="tag">cadres</span><span class="tag">managers</span></div>
+</div>
+<div class="item">
+<h3><a href="https://iarh.ai/observatoire-emplois-ia.html" target="_blank">Emplois et métiers de l'IA en France : le marché construit la machine avant son pilotage</a></h3>
+<div class="meta">IARH (Observatoire des emplois et métiers de l'IA) • 21/11/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>Sur 476 947 offres balayées au 31 octobre 2026, l'observatoire IARH relève que 89 % des annonces dont le corps mentionne l'IA ne la nomment pas dans leur intitulé, et que les postes de gouvernance, de conformité et d'éthique de l'IA restent rarissimes : 28 postes construisent l'IA pour un seul qui l'organise. La tendance au 21 novembre confirme la hausse sur 14 semaines ; l'observatoire souligne que les entreprises recrutent celles et ceux qui feront fonctionner la technologie avant celles qui décideront de son usage.</p>
+<div class="tags"><span class="tag">nouveaux métiers</span><span class="tag">gouvernance de l'IA</span><span class="tag">conformité</span><span class="tag">offres d'emploi</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.science-et-vie.com/societe/les-intelligences-artificielles-pourraient-automatiser-les-inegalites-entre-les-sexes-en-redigeant-un-cv-pour-une-femme-lia-mettrait-davantage-en-avant-les-taches-peu-propice-267804.html" target="_blank">« Les intelligences artificielles pourraient automatiser les inégalités entre les sexes »</a></h3>
+<div class="meta">Science et Vie (étude publiée dans les PNAS) • 29/11/2026 • Secteur : transversal <span class="flag">Horizon : Moyen 2-5 ans</span></div>
+<p>Une étude publiée dans les PNAS a soumis six systèmes d'IA à 98 métiers du marché américain en générant 35 280 CV dont le sexe était attribué au hasard. Les modèles reproduisent les inégalités du marché du travail par deux canaux : ils rédigent des CV stéréotypés et attribuent aux femmes des scores et des salaires recommandés inférieurs dans les métiers à forte domination masculine — un risque « d'amplification algorithmique », les biais se renforçant d'une étape à l'autre du parcours de candidature.</p>
+<div class="tags"><span class="tag">biais de genre</span><span class="tag">CV</span><span class="tag">IA générative</span><span class="tag">inégalités</span></div>
+</div>
+<div class="item">
+<h3><a href="https://www.science-et-vie.com/technos-et-futur/une-etude-alerte-sur-les-risques-dutiliser-lia-pour-recruter-ou-evaluer-des-salaries-267365.html" target="_blank">Une étude alerte sur les risques d'utiliser l'IA pour recruter ou évaluer des salariés</a></h3>
+<div class="meta">Science et Vie • 26/11/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>L'article relaie une étude alertant sur l'usage de l'IA pour recruter ou évaluer les salariés : les systèmes qui croisent productivité, absentéisme ou divers indicateurs pour signaler les personnes passant sous un seuil ignorent le contexte humain qu'un manager peut, lui, prendre en compte. Les chercheurs plaident pour un encadrement strict de ces décisions automatisées, alors que le recrutement et l'évaluation des salariés figurent parmi les usages à haut risque du règlement européen sur l'IA.</p>
+<div class="tags"><span class="tag">évaluation</span><span class="tag">décisions automatisées</span><span class="tag">éthique</span><span class="tag">surveillance</span></div>
+</div>
+</div>
+</div>
+
+  <div class="card full-card">
+    <div class="card-head"><div class="card-title">🖼️ Images &amp; schémas analysés</div></div>
+    <div class="card-body synthese">
+      Aucun schéma de données directement réutilisable cette semaine : les visuels des sources retenues sont majoritairement des illustrations de presse et des encarts d'annonceurs. Cinq éléments chiffrés méritent en revanche d'être reconstruits en support DRH : le classement des métiers les plus exposés à l'IA générative (HEC Paris / Banque de France) — huit métiers de bureau en tête, 63 % de femmes, employés plus exposés que cadres dans la banque-assurance ; la pyramide de la relecture en ESN — 43 % des développeurs voient l'IA écrire plus des trois quarts du code, la revue devenant le goulot d'étranglement (TPC) ; la carte des 33 tâches de la vente en assurance à l'horizon 2030 (OEMA), 29 équipées par l'IA dont 12 dès 2027, à dominante « augmentation » ; la courbe du transfert d'emplois dans les fonctions support — 100 postes RH de BNP Paribas vers le Portugal, jusqu'à 350 postes chez l'éditeur SBS ; et le tableau de bord GEPP en deux colonnes — emplois exposés / dispositifs déjà contractualisés (accord-cadre IA de La Poste signé le 19 novembre, GEPP Carrefour à 15 000 € d'aide à la reconversion, plan « Impulsion IA 2027 » pour les TPE-PME).
+    </div>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head"><div class="card-title">📊 Synthèse — 5 signaux faibles à surveiller</div></div>
+    <div class="card-body signals">
+      <ol>
+<li><strong>1. L'ajustement passe par le gel des recrutements, la délocalisation et la réorganisation — plus que par le licenciement sec</strong> — 43,5 % des personnes en reconversion citent l'IA comme facteur de leur changement de métier, la liste des emplois « menacés » s'installe (graphiste, rédacteur, opérateur de saisie, aide-comptable, traducteur), et la fonction RH elle-même est touchée : BNP Paribas transfère 100 postes de France vers le Portugal quand 74Software envisage jusqu'à 350 suppressions chez sa filiale de logiciels bancaires SBS — le mouvement couvre aussi bien le back-office bancaire que les fonctions support et le logiciel.
+<div class="signal-src">Sources : <a href="https://www.moneyvox.fr/votre-argent/actualites/111450/informatique-banque-assurance-communication-quand-ia-pousse-les-salaries-a-changer-de-metier" target="_blank">https://www.moneyvox.fr/votre-argent/actualites/111450/informatique-banque-assurance-communication-quand-ia-pousse-les-salaries-a-changer-de-metier</a> · <a href="https://www.20minutes.fr/economie/4265698-20261125-banque-bnp-paribas-prevoit-supprimer-100-postes-france-transferer-portugal" target="_blank">https://www.20minutes.fr/economie/4265698-20261125-banque-bnp-paribas-prevoit-supprimer-100-postes-france-transferer-portugal</a> · <a href="https://www.ideal-investisseur.fr/actions-b/74software-prevoit-une-reorganisation-de-sbs-qui-pourrait-toucher-350-postes-et-economiser-30-m-par-an/30251.html" target="_blank">https://www.ideal-investisseur.fr/actions-b/74software-prevoit-une-reorganisation-de-sbs-qui-pourrait-toucher-350-postes-et-economiser-30-m-par-an/30251.html</a></div></li>
+<li><strong>2. L'exposition à l'IA se lit par le niveau de qualification et le type de tâche, pas par le secteur</strong> — Les huit métiers les plus exposés à l'IA générative (HEC Paris / Banque de France) sont des métiers de bureau — comptabilité, administration, secrétariat — occupés à 63 % par des femmes ; dans la banque et l'assurance, les employés sont nettement plus exposés que les cadres, tandis que dans l'industrie les ouvriers le sont moins que les ingénieurs. La hiérarchie s'inverse selon que le poste repose sur de l'information écran ou sur du contact et du geste — un critère de cartographie plus utile qu'un découpage par secteur.
+<div class="signal-src">Sources : <a href="https://www.hec.edu/fr/news-room/ia-generative-les-metiers-de-bureau-en-premiere-ligne-les-femmes-davantage-exposees-selon-une-nouvelle-etude-hec-paris" target="_blank">https://www.hec.edu/fr/news-room/ia-generative-les-metiers-de-bureau-en-premiere-ligne-les-femmes-davantage-exposees-selon-une-nouvelle-etude-hec-paris</a> · <a href="https://www.moneyvox.fr/votre-argent/actualites/111450/informatique-banque-assurance-communication-quand-ia-pousse-les-salaries-a-changer-de-metier" target="_blank">https://www.moneyvox.fr/votre-argent/actualites/111450/informatique-banque-assurance-communication-quand-ia-pousse-les-salaries-a-changer-de-metier</a></div></li>
+<li><strong>3. L'IA entre dans la négociation collective : le rythme des accords devient le facteur limitant</strong> — La Poste signe son premier accord-cadre IA (28 mois, comité IA & dialogue social, ~93 000 postiers formés), Carrefour porte l'aide à la reconversion à 15 000 € pour 21 heures de formation sur les métiers sensibles, et l'ANDRH fait de la formation à l'IA son premier enjeu pour le prochain quinquennat — pendant que la CFDT dénonce chez BNP Paribas des équipes RH devant former leurs successeurs portugais : le déploiement de l'IA se négocie désormais avec les partenaires sociaux, pas seulement avec la DSI.
+<div class="signal-src">Sources : <a href="https://www.zdnet.fr/actualites/la-poste-sentend-avec-4-syndicats-sur-lia-au-travail-508909.htm" target="_blank">https://www.zdnet.fr/actualites/la-poste-sentend-avec-4-syndicats-sur-lia-au-travail-508909.htm</a> · <a href="https://cfdt-carrefour-herouville.fr/droits-salaries-8531-accord-gepp-chez-carrefour-formation-reconversion-et-substitution-ce-que-les-salaries-peuvent-demander" target="_blank">https://cfdt-carrefour-herouville.fr/droits-salaries-8531-accord-gepp-chez-carrefour-formation-reconversion-et-substitution-ce-que-les-salaries-peuvent-demander</a> · <a href="https://www.lagazettefrance.fr/article/face-a-l-ia-les-drh-veulent-reprendre-la-main-sur-la-formation" target="_blank">https://www.lagazettefrance.fr/article/face-a-l-ia-les-drh-veulent-reprendre-la-main-sur-la-formation</a></div></li>
+<li><strong>4. L'accompagnement se joue à trois niveaux : groupe, branche et État</strong> — Le Crédit agricole engage près de 500 M€ sur trois ans pour équiper ses collaborateurs d'agents d'IA et éviter le « shadow AI », la Caisse des Dépôts structure un accord-cadre IA de quatre ans (Sopra Steria, Computacenter) sur la plateforme souveraine Numspot, et le plan « Impulsion IA 2027 » du ministère du Travail outille les TPE-PME via les OPCO : l'acculturation à l'IA suppose une politique de groupe, un cadre de branche et un soutien public coordonnés.
+<div class="signal-src">Sources : <a href="https://www.latribune.fr/article/tech/125018808878414/ia-pour-tous-le-credit-agricole-lance-son-grand-chantier-en-interne-et-bientot-pour-les-clients" target="_blank">https://www.latribune.fr/article/tech/125018808878414/ia-pour-tous-le-credit-agricole-lance-son-grand-chantier-en-interne-et-bientot-pour-les-clients</a> · <a href="https://myesn.fr/accord-cadre-ia-caisse-depots-esn/" target="_blank">https://myesn.fr/accord-cadre-ia-caisse-depots-esn/</a> · <a href="https://www.uniformation.fr/actualites/intelligence-artificielle-des-reperes-pour-accompagner-les-tpe-et-pme" target="_blank">https://www.uniformation.fr/actualites/intelligence-artificielle-des-reperes-pour-accompagner-les-tpe-et-pme</a></div></li>
+<li><strong>5. Les biais de genre des systèmes de recrutement sont documentés, et le cadre juridique se durcit</strong> — Une étude PNAS montre que six IA reproduisent les inégalités de sexe en rédigeant et évaluant 35 280 CV, une étude arXiv mesure un salaire estimé supérieur de 0,98 % à 2,82 % pour la version masculine d'un même CV dans dix configurations, et le tri des candidatures relève du « haut risque » de l'AI Act (obligations au 2 décembre 2027) comme de l'article 22 du RGPD : la conformité du recrutement automatisé devient une obligation documentée, pas une intention.
+<div class="signal-src">Sources : <a href="https://www.science-et-vie.com/societe/les-intelligences-artificielles-pourraient-automatiser-les-inegalites-entre-les-sexes-en-redigeant-un-cv-pour-une-femme-lia-mettrait-davantage-en-avant-les-taches-peu-propice-267804.html" target="_blank">https://www.science-et-vie.com/societe/les-intelligences-artificielles-pourraient-automatiser-les-inegalites-entre-les-sexes-en-redigeant-un-cv-pour-une-femme-lia-mettrait-davantage-en-avant-les-taches-peu-propice-267804.html</a> · <a href="https://arxiv.org/abs/2611.38336" target="_blank">https://arxiv.org/abs/2611.38336</a> · <a href="https://www.legisocial.fr/contrat-de-travail/recrutement/utiliser-intelligence-artificielle-recruter-quelles-limites-juridiques.html" target="_blank">https://www.legisocial.fr/contrat-de-travail/recrutement/utiliser-intelligence-artificielle-recruter-quelles-limites-juridiques.html</a></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head"><div class="card-title">🗺️ Tableau de bord des métiers à risque</div></div>
+    <div class="card-body">
+      <div class="dash-scroll">
+        <table class="dash">
+          <thead>
+            <tr><th>Secteur</th><th>Métier</th><th>Niveau de risque IA</th><th>Horizon</th><th>Piste de reconversion prioritaire</th></tr>
+          </thead>
+          <tbody>
+<tr><td>Banque</td><td>Conseillers de réseau, directeurs d'agence</td><td class="riskcell m">Modéré</td><td>&lt; 2 ans</td><td>Conseil patrimonial, relation client, expertise — la valeur se déplace vers le conseil quand le client arrive avec des certitudes issues de l'IA</td></tr>
+<tr><td>Banque</td><td>Fonctions support / RH, administration du personnel, paie</td><td class="riskcell m">Modéré</td><td>&lt; 2 ans</td><td>Mobilité interne, data RH, contrôle de conformité — BNP Paribas transfère 100 postes RH de France vers le Portugal</td></tr>
+<tr><td>Banque</td><td>Employés (accueil, chargés de clientèle, conformité LCB-FT)</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Supervision des outils, relation conseil, détection de fraude — chez HEC/BdF, les employés sont nettement plus exposés que les cadres</td></tr>
+<tr><td>Assurance</td><td>Gestionnaires de sinistres, souscription standardisée</td><td class="riskcell m">Modéré</td><td>2-5 ans</td><td>Sinistres complexes, expertise fraude, relation assuré — l'OEMA voit surtout une « augmentation » (29 applications d'IA sur 33 au poste de vente en 2030)</td></tr>
+<tr><td>Assurance</td><td>Conseillers commerciaux, forces de vente</td><td class="riskcell w">Faible à modéré</td><td>&lt; 2 ans</td><td>Formation continue, relation client, culture IA — le scénario d'un effacement des conseillers est écarté par l'OEMA</td></tr>
+<tr><td>Assurance</td><td>Formation et montée en compétences (fonction RH)</td><td class="riskcell w">Faible</td><td>&lt; 2 ans</td><td>Ingénierie pédagogique augmentée, coaching digital — Macif (chaire IA), La Poste (~93 000 formés), Générali (35 000 formés au prompting)</td></tr>
+<tr><td>Informatique / ESN</td><td>Développeurs et ingénieurs juniors, testeurs QA</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Pilotage, revue de code, orchestration d'agents — −42 % d'embauches juniors pour les développeurs depuis nov. 2022 (BdF/HEC) et 40 % des managers qui recrutent moins (TPC)</td></tr>
+<tr><td>Informatique / Éditeurs</td><td>Éditeurs de logiciels verticaux (banque, assurance)</td><td class="riskcell m">Modéré</td><td>&lt; 2 ans</td><td>Support produit, intégration, sécurité — SBS (74Software) envisage jusqu'à 350 suppressions de postes</td></tr>
+<tr><td>Informatique / ESN</td><td>Consultants d'intégration, administrateurs systèmes, support</td><td class="riskcell m">Modéré</td><td>2-5 ans</td><td>Architecture IA, MLOps, gouvernance des fournisseurs — la Caisse des Dépôts accorde un accord-cadre IA de 4 ans à deux ESN</td></tr>
+<tr><td>Transversal RH</td><td>Recrutement et tri des candidatures</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Sourcing fondé sur les compétences, contrôle des biais, réel contrôle humain (art. 22 RGPD) — le recrutement est classé « haut risque » par l'AI Act</td></tr>
+<tr><td>Transversal RH</td><td>Administration du personnel, reporting, people analytics</td><td class="riskcell m">Modéré</td><td>2-5 ans</td><td>Gouvernance des données RH, modèles prédictifs, formation au discernement — l'IA révèle la dette de données du SIRH plus qu'elle ne la comble</td></tr>
+<tr><td>Transversal</td><td>Métiers de bureau (comptabilité, administration, secrétariat)</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Recomposition vers les cas complexes et la relation — 63 % de femmes parmi les salariés des métiers les plus exposés</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Généré le 1er décembre 2026 par Hermes (skill veille-rh-ia). Fichiers : veille-RH-IA-2026-12-01.md + .html</p>
+    <p>Corpus : 26 articles, 4 axes, dates de publication vérifiées page par page (HTTP 200 + métadonnée de publication).</p>
+    <p>Destinataire du thème : reynald.chapuis@creditmutuel.fr (CCI : dorninem@e-i.com)</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+</body></html>
