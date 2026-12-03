@@ -1,0 +1,340 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA global — 3 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:var(--ink); --ink:#f3f4f6; --muted:#d1d5db;
+      --border:var(--ink); --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,var(--panel));
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .arxiv-empty{border:1px dashed var(--border);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.92rem;background:var(--panel)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (min-width: 1080px){
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal{background:rgba(64,220,255,.05);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:10px 0}
+    .signal h4{margin:0 0 6px;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--accent)}
+    .signal p{margin:4px 0;font-size:14.5px;color:var(--ink)}
+    .signal .src{margin-top:8px;font-size:12px;word-break:break-all}
+    .signal .src a{color:var(--accent-2);text-decoration:none}
+    .signal .src a:hover{text-decoration:underline}
+    .pill.tricolor{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+    .flag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+          text-transform:uppercase;color:#ffd9a0;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.45);
+          border-radius:999px;padding:2px 9px;margin-bottom:6px}
+    .intro{background:rgba(179,255,71,.05);border:1px solid rgba(64,220,255,.3);border-left:3px solid var(--accent);
+           border-radius:10px;padding:13px 18px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+    .intro p{margin:0}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-IA-2026-12-03.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA global</h1>
+      <p>Sources FR/EU + Monde — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-03">3 décembre 2026</time>
+  </header>
+  <div class="intro"><p>Édition normale. La fenêtre de recherche couvre les faits du 27 novembre au 3 décembre 2026 (7 jours glissants), sans reprise d'un article déjà publié dans l'édition du 30 novembre ; l'exception de rattrapage datée du 19 novembre est sans effet. Deux rubriques structurantes accompagnent les actualités : « Focus Mistral », qui suit le laboratoire français, et « IA auto-hébergée : Java &amp; Jira », consacrée à l'outillage développeur exécuté sur infrastructure propre.</p></div>
+  <div class="kpis">
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-france');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-europe');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌍 Europe hors France"><div class="label">🌍 Europe hors France</div><div class="value">4</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-monde');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">6</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 22 articles</span>
+    <span class="pill green">📅 3 décembre 2026</span>
+    <span class="pill tricolor">🇫🇷 Focus Mistral : 3</span>
+    <span class="pill yellow">🧭 5 signaux faibles</span>
+    <span class="pill blue">🏢 Java &amp; Jira : 4</span>
+  </div>
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.capital.fr/economie-politique/sommet-tech-creators-le-plan-de-l-europe-pour-rattraper-les-etats-unis-dans-l-ia-1532355" target="_blank">Tech Creators : huit industriels européens s'engagent à l'Élysée sur des projets d'IA</a></h3>
+<div class="meta">Capital / AFP • 02/12/2026</div>
+<p>Réunis le 2 décembre à l'Élysée autour d'Emmanuel Macron et du Premier ministre néerlandais Rob Jetten, les dirigeants de huit groupes européens — Airbus, ASML, BMW, Ericsson, Mistral AI, Nokia, SAP et Siemens — se sont engagés à coopérer sur des projets d'IA industrielle. La présidence française chiffre l'enjeu : jusqu'à 150 milliards d'euros de PIB supplémentaire à l'horizon 2030-2035. La coalition, qui emploie près de 958 000 personnes, veut peser sur les semi-conducteurs, les modèles et les logiciels industriels, et la Commission travaille en parallèle à un fonds européen de souveraineté technologique (STEF) susceptible de prendre des participations. Arthur Mensch (Mistral), Christophe Fouquet (ASML) et Roland Busch (Siemens) figuraient parmi les signataires. Reste la question qui décide : transformer des déclarations en commandes, en déploiements et en revenus récurrents. Compte rendu : <a href="https://www.capital.fr/economie-politique/sommet-tech-creators-le-plan-de-l-europe-pour-rattraper-les-etats-unis-dans-l-ia-1532355" target="_blank">Capital, 02/12/2026</a> ; dépêche : <a href="https://www.france24.com/en/live-news/20261202-eight-firms-back-joint-projects-to-help-europe-compete-in-ai-race" target="_blank">France 24/AFP, 02/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://mesinfos.fr/75000-paris/choose-vendome-2-l-ia-passe-a-l-echelle-dans-la-justice-344422.html" target="_blank">Choose Vendôme 2 : la Chancellerie généralise l'IA dans la Justice</a></h3>
+<div class="meta">Affiches Parisiennes • 02/12/2026</div>
+<p>Le ministère de la Justice a tenu le 1er décembre la deuxième édition de Choose Vendôme, consacrée au passage de l'IA du pilote au déploiement. Gérald Darmanin a présenté plusieurs chantiers déjà opérationnels ou en cours : transcription automatique des auditions et des échanges pour réduire la rédaction des procès-verbaux, expérimentée dans les services pénitentiaires d'insertion et de probation du Var et destinée à être généralisée ; outils de traduction, notamment pour les langues rares, à destination du renseignement pénitentiaire ; numérisation des procédures civiles et pénales et outils d'aide aux magistrats et greffiers. Une deuxième phase, envisagée dès janvier, doit ouvrir certaines fonctionnalités aux justiciables, comme le suivi de l'avancement d'une affaire et une meilleure compréhension des réponses du parquet. La ligne revendiquée reste la souveraineté et la place du juge. Compte rendu : <a href="https://mesinfos.fr/75000-paris/choose-vendome-2-l-ia-passe-a-l-echelle-dans-la-justice-344422.html" target="_blank">Affiches Parisiennes, 02/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.journaldugeek.com/2026/12/01/avant-noel-la-france-veut-faire-interdire-les-jouets-ia/" target="_blank">Jouets IA : la France demande aux plateformes de suspendre les ventes avant Noël</a></h3>
+<div class="meta">Journal du Geek / CommentCaMarche • 01/12/2026</div>
+<p>La haute-commissaire à l'Enfance, Sarah El Haïry, a demandé le 30 novembre aux plateformes de suspendre la vente des jouets conversationnels dotés d'IA « tant que leur innocuité pour les enfants n'est pas démontrée ». Son communiqué cite des peluches capables de tenir des propos à caractère sexuel, de collecter des données personnelles ou de créer une dépendance affective, et refuse de faire des enfants des « cobayes de l'intelligence artificielle ». La demande fait écho à une lettre de plus de 150 organisations adressée le 23 novembre à Amazon et eBay. Mais elle ne contraint personne : aucun contrôle de la DGCCRF ni mesure réglementaire n'a été annoncé, et les places de marché restent libres d'ignorer l'appel. Le calendrier européen laisse un vide : les règles « haut risque » de l'AI Act pour les jouets n'arrivent qu'au 2 août 2028, le règlement sur la sécurité des jouets qu'au 1er août 2030. Article : <a href="https://www.journaldugeek.com/2026/12/01/avant-noel-la-france-veut-faire-interdire-les-jouets-ia/" target="_blank">Journal du Geek, 01/12/2026</a> ; décryptage : <a href="https://www.commentcamarche.net/securite/protection/39487-alerte-jouets-ia/" target="_blank">CommentCaMarche, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.francenum.gouv.fr/magazine-du-numerique/ia-ou-en-sont-les-tpe-pme-et-comment-montent-elles-en-competences" target="_blank">TPE-PME : 38 % des établissements utilisent ou testent l'IA, la formation reste le maillon faible</a></h3>
+<div class="meta">France Num / France Travail • 02/12/2026</div>
+<p>France Travail a interrogé plus de 16 000 établissements employeurs pour son étude « L'intelligence artificielle dans les entreprises et les métiers », publiée en novembre 2026. Résultat principal : 38 % des établissements utilisent ou testent l'IA, un déploiement tiré par l'IA générative. Parmi les utilisateurs, 85 % recourent à des outils génératifs — ChatGPT, Mistral, Claude — pour chercher et synthétiser de l'information, rédiger ou aider à coder, ce qui représente 32 % de l'ensemble des établissements interrogés. Les besoins de compétences se concentrent sur l'usage : identifier les situations où l'IA peut servir (61 %), connaître les règles juridiques, RGPD et AI Act (60 %), maîtriser les enjeux environnementaux (43 %). Les compétences techniques restent minoritaires (programmer ou concevoir des algorithmes, 19 %). La formation, elle, n'est pas encore généralisée : c'est le point de blocage pour les TPE-PME. Étude : <a href="https://www.francenum.gouv.fr/magazine-du-numerique/ia-ou-en-sont-les-tpe-pme-et-comment-montent-elles-en-competences" target="_blank">France Num, 02/12/2026</a> ; rapport : <a href="https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/E%26S/es_90_ia_entreprises_metiers.pdf" target="_blank">France Travail, novembre 2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.frenchweb.fr/breaking-news/qubit-pharmaceuticals-mis-en-liquidation-judiciaire-faute-d-avoir-boucle-une-nouvelle-levee/3bb0d38e-4672-4532-8e63-9df864277da9" target="_blank">Qubit Pharmaceuticals liquidée : la deeptech française qui mêlait IA et chimie quantique s'arrête</a></h3>
+<div class="meta">FrenchWeb / Challenges • 02/12/2026</div>
+<p>Qubit Pharmaceuticals a annoncé sa fermeture le 2 décembre. Fondée à Paris en 2020, la société combinait simulation moléculaire, IA et émulation quantique pour découvrir des médicaments ; elle avait levé 16,1 millions d'euros en 2022 auprès de XAnge, Omnes, Quantonation et Octave Klaba, puis obtenu 8 millions d'euros de France 2030 en 2024 avec Sorbonne Université pour Hyperion-1, un logiciel émulant un ordinateur quantique sur machines classiques. Le tribunal des activités économiques de Paris a prononcé la liquidation judiciaire le 10 novembre, sur une cessation des paiements fixée au 22 juin ; le jugement a été publié au BODACC le 26 novembre. La société cherchait des fonds depuis plus d'un an et un tour de table n'aurait pu se conclure qu'au premier trimestre 2027. Le cas illustre la tension entre les cycles longs de la deeptech et la discipline de financement. Article : <a href="https://www.frenchweb.fr/breaking-news/qubit-pharmaceuticals-mis-en-liquidation-judiciaire-faute-d-avoir-boucle-une-nouvelle-levee/3bb0d38e-4672-4532-8e63-9df864277da9" target="_blank">FrenchWeb, 02/12/2026</a> ; contexte : <a href="https://www.challenges.fr/entreprise/tech-numerique/une-grande-frustration-a-court-de-fonds-la-start-up-qubit-pharmaceuticals-est-placee-en-liquidation-judiciaire_647326" target="_blank">Challenges, 01/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🌍 Europe hors France</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.dpo-partage.fr/ai-act-2-decembre-2026-marquage-des-contenus-ia-le-guide/" target="_blank">AI Act : le marquage lisible par machine des contenus générés devient obligatoire</a></h3>
+<div class="meta">DPO Partage / Commission européenne • 02/12/2026</div>
+<p>Depuis le 2 décembre, les fournisseurs de systèmes d'IA générative mis sur le marché avant le 2 août 2026 n'ont plus de délai de grâce : ils doivent insérer dans leurs contenus un marquage lisible par machine, conformément à l'article 50, paragraphe 2, du règlement sur l'IA. Le règlement omnibus 2026/1744 avait accordé quatre mois supplémentaires pour ces systèmes ; les outils lancés après le 2 août n'ont jamais bénéficié de ce sursis. Le texte ne choisit pas la technique — filigrane imperceptible, métadonnées signées, empreinte — mais exige un signal efficace, interopérable, robuste et fiable. Deux confusions persistent : le marquage technique incombe au fournisseur, pas au déployeur, et il ne remplace pas l'étiquetage visible des hypertrucages et des textes d'intérêt public, applicable depuis le 2 août. Le code de bonnes pratiques retient un seuil de 200 jetons pour le texte ; une capture d'écran ou une compression peuvent effacer les métadonnées, d'où l'intérêt de conserver le fichier d'origine. Dossier suivi depuis notre édition du 30 novembre : il s'agit cette fois de l'entrée en application. Analyse : <a href="https://www.dpo-partage.fr/ai-act-2-decembre-2026-marquage-des-contenus-ia-le-guide/" target="_blank">DPO Partage, 02/12/2026</a> ; calendrier : <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia" target="_blank">Commission européenne</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply" target="_blank">L'UE interdit les applications de « nudification » et presse les magasins d'applications de rendre des comptes</a></h3>
+<div class="meta">Commission européenne • 02/12/2026</div>
+<p>Depuis le 2 décembre, les systèmes d'IA qui génèrent ou manipulent des contenus intimes ou sexuellement explicites d'une personne identifiable sans son consentement, ainsi que du matériel d'abus sexuel sur enfants, ne peuvent plus être mis sur le marché, mis en service ni utilisés dans l'Union. Les sanctions peuvent atteindre 35 millions d'euros ou 7 % du chiffre d'affaires mondial. Le jour même, la Commission a ouvert une procédure au titre du Digital Services Act : elle a envoyé des demandes d'information à Google Play, à l'App Store, à Google Search et à Meta sur la disponibilité de ces applications, l'évaluation des risques de violences fondées sur le genre et les mesures prises pour empêcher les mineurs de les télécharger. Une consultation sur les lignes directrices d'application est ouverte jusqu'au 8 janvier 2027. Communiqué : <a href="https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply" target="_blank">Commission, 02/12/2026</a> ; cadre général : <a href="https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence" target="_blank">page AI Act de la Commission</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank">Royaume-Uni : Burnham veut un « compact de Manchester » pour garder l'humain aux commandes de l'IA</a></h3>
+<div class="meta">GOV.UK / Xinhua • 30/11/2026</div>
+<p>Devant la commission de liaison de la Chambre des communes, le 30 novembre, le Premier ministre britannique Andy Burnham a averti que l'IA approche d'un « point de bascule dangereux » avec l'auto-amélioration récursive, et appelé les nations à poser une ligne rouge : l'humain doit conserver le contrôle. Il a annoncé un comité ministériel dédié à l'IA qu'il présidera, quatre garde-fous — contrôle humain, transparence et déclaration des incidents, vérification indépendante, usage bénéfique et hors des mains des acteurs malveillants — et l'ouverture de l'expertise de l'AI Security Institute à d'autres pays. Le Royaume-Uni, qui prend la présidence du G20 en 2027, veut y faire adopter un « Manchester Compact » sur la sécurité de l'IA. Le budget ajoute 500 millions de livres pour tester les modèles de frontière et la cyberdéfense assistée par IA ; un plan national de cybersécurité est attendu le 9 décembre. Burnham a aussi affirmé que le NCSC avait reçu en novembre plus d'attaques assistées par IA que durant les six mois précédents cumulés. Communiqué : <a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank">GOV.UK, 30/11/2026</a> ; reprise : <a href="https://english.news.cn/europe/20261201/03a540e836c14e2b9f11a463f04253f2/c.html" target="_blank">Xinhua, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://2eu.brussels/index.php/en/news/european-commission-plans-new-guidelines-for-january-to-protect-elections-from-digital-platform-risks" target="_blank">DSA : Bruxelles reporte à janvier 2027 ses lignes directrices sur les risques électoraux</a></h3>
+<div class="meta">2EU.brussels / Commission européenne • 02/12/2026</div>
+<p>La Commission européenne prévoit finalement d'adopter en janvier 2027 ses lignes directrices révisées sur les risques électoraux des plateformes, au titre du Digital Services Act. La vice-présidente Henna Virkkunen a annoncé ce calendrier le 2 décembre, après la clôture de la consultation le 1er décembre ; l'adoption était auparavant attendue avant la fin 2026. Les cinq axes de révision couvrent la manipulation de l'information, les systèmes de recommandation, les contenus générés par IA, la protection des candidats et la responsabilité des plateformes. Le report laisse donc les plateformes traverser un cycle électoral de plus sans lignes directrices définitives, alors que la Commission dispose déjà d'enquêtes ouvertes au titre du DSA. Pour les équipes conformité, la conséquence est pratique : les obligations de fond ne disparaissent pas, seule la doctrine d'application est repoussée. Article : <a href="https://2eu.brussels/index.php/en/news/european-commission-plans-new-guidelines-for-january-to-protect-elections-from-digital-platform-risks" target="_blank">2EU.brussels, 02/12/2026</a> ; cadre DSA : <a href="https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence" target="_blank">Commission</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente" target="_blank">OpenAI et Anthropic réclament à leur tour des limites au développement de l'IA de pointe</a></h3>
+<div class="meta">Euronews / Axios / TechCrunch • 01/12/2026</div>
+<p>Dans deux billets publiés le lundi 30 novembre, OpenAI et Anthropic ont appelé à encadrer le rythme de développement des modèles de frontière, avec des approches différentes. Dario Amodei détaille cinq principes législatifs — évaluations de risque, audits, évaluateurs internes disposant d'un accès complet, limite de vitesse contre l'auto-amélioration récursive, « rythmer la frontière » — et révèle que le pré-entraînement du prochain modèle d'Anthropic est repoussé d'au moins six semaines, jusqu'en janvier, sans incident à l'origine. L'entreprise instaure aussi une période d'attente expérimentale de 14 jours avant d'utiliser un nouveau modèle de frontière pour améliorer ses successeurs, alors qu'Amodei réclame une loi imposant 60 à 90 jours. Plus de 100 salariés techniques ont été réaffectés à la sûreté et 18 000 problèmes de sécurité internes corrigés. OpenAI, de son côté, propose des plafonds dynamiques de sophistication et des standards communs ; sa pause d'entraînement de septembre, elle, faisait suite à un incident, selon TechCrunch. Dossier : <a href="https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente" target="_blank">Euronews, 01/12/2026</a> ; analyse : <a href="https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay" target="_blank">Axios, 30/11/2026</a> ; contexte : <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank">TechCrunch, 30/11/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.tao.media/amazon-enters-ai-race-with-ergo-a-1-1-trillion-parameter-open-weights-coding-model/" target="_blank">Amazon lance Ergo, un modèle à poids ouverts de 1 100 milliards de paramètres pour le code</a></h3>
+<div class="meta">AWS / TAO Media • 01/12/2026</div>
+<p>Amazon a présenté le 1er décembre, à l'occasion de re:Invent, Ergo, son premier modèle à poids ouverts développé en interne par Amazon Frontier Model Research. L'architecture est un mélange d'experts de 1 100 milliards de paramètres, dont 55 milliards actifs par jeton, avec une fenêtre de contexte d'un million de jetons et jusqu'à 128 000 jetons en sortie ; le modèle est texte uniquement et raisonne toujours, sans interrupteur pour désactiver le raisonnement. Les poids sont téléchargeables sur Hugging Face, de 626 Go en MXFP4 à 2,2 To en BF16, ce qui permet de l'exécuter sur sa propre infrastructure. Sur Bedrock, Amazon le facture 1 dollar par million de jetons en entrée et 3 dollars en sortie, avec plus de 400 jetons par seconde ; un mode turbo atteint 2 200 jetons par seconde sur Trainium3SR, en préversion limitée. Amazon revendique des performances supérieures aux modèles ouverts testés et à GPT-5.5 comme à Opus 4.8, une affirmation non vérifiée indépendamment. Présentation : <a href="https://www.tao.media/amazon-enters-ai-race-with-ergo-a-1-1-trillion-parameter-open-weights-coding-model/" target="_blank">TAO Media, 01/12/2026</a> ; fiche éditeur : <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank">Amazon</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.journaldugeek.com/2026/12/01/claude-na-pas-casse-le-chiffrement-rsa-2048-voici-ce-quanthropic-a-reellement-decouvert/" target="_blank">Anthropic publie quatre papiers de cryptanalyse : une avancée théorique, pas une faille pratique</a></h3>
+<div class="meta">Anthropic / MIT Technology Review / Journal du Geek • 01/12/2026</div>
+<p>Dans la nuit du 30 novembre, Anthropic a publié quatre papiers de recherche sur la cryptographie sur réseau, accompagnés d'une formalisation en Lean. Le résultat principal est un algorithme quantique qui résout plus vite que les méthodes connues certains problèmes mathématiques derrière ML-KEM et ML-DSA, deux standards post-quantiques du NIST, mais seulement pour de très grandes tailles de clés. Les cryptographes indépendants sont catégoriques : l'attaque exige un ordinateur quantique d'au moins 2^1000 qubits, soit plus d'atomes que l'univers observable, et une complexité « galactique » sans portée pratique. Le chiffrement RSA-2048 n'a pas été cassé, contrairement à une rumeur. Le NCSC britannique, Cloudflare et IBM recommandent de poursuivre la migration vers la cryptographie post-quantique ; Anthropic reconnaît seulement une baisse de confiance à long terme dans les réseaux structurés. Décryptage : <a href="https://www.journaldugeek.com/2026/12/01/claude-na-pas-casse-le-chiffrement-rsa-2048-voici-ce-quanthropic-a-reellement-decouvert/" target="_blank">Journal du Geek, 01/12/2026</a> ; analyse : <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank">MIT Technology Review, 01/12/2026</a> ; avis : <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank">NCSC, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank">GTC Washington : NVIDIA dévoile la famille Nemotron 4 et un modèle de décision 8B</a></h3>
+<div class="meta">NVIDIA Newsroom / CNBC • 01/12/2026</div>
+<p>À GTC Washington, le 1er décembre, NVIDIA a annoncé la famille Nemotron 4, dont le premier membre, Nemotron 4 Super, est attendu début 2027. Le modèle est présenté comme un modèle ouvert multimodal pour les agents de code et de connaissance d'entreprise, avec une nouvelle architecture qui maintient la vitesse quand le contexte grandit et revendique jusqu'à cinq fois le débit des modèles de sa catégorie sur des benchmarks de code, de mathématiques et de multilingue — une comparaison dont NVIDIA ne publie pas les bases. Ultra et Lightning suivront. Le même jour, NVIDIA a annoncé Nemotron 3.5 Decision, un modèle ouvert de 8 milliards de paramètres pour choisir un outil, classer une demande ou escalader vers un modèle plus grand, prévu à la mi-décembre et exécutable localement avec vLLM sur DGX Spark, DGX Station et RTX PRO 6000. La coalition Nemotron inclut désormais Mistral, Nous Research et Perplexity, et les poids seront disponibles sur Hugging Face et OpenRouter. Annonce : <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank">NVIDIA, 01/12/2026</a> ; analyse : <a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html" target="_blank">CNBC, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" target="_blank">Apple paie des éditeurs pour nourrir les réponses de Siri AI</a></h3>
+<div class="meta">Apple Newsroom / Reuters • 30/11/2026</div>
+<p>Apple a annoncé le 30 novembre des accords commerciaux avec un large ensemble d'éditeurs — Associated Press, BBC, CNN, The Guardian, The Washington Post, Condé Nast, Axios, Hearst, Los Angeles Times, USA Today et d'autres — pour intégrer leurs contenus, passés et en temps réel, dans les réponses de Siri AI. Les réponses renvoient vers les articles sources, et les éditeurs sont rémunérés selon l'usage de leurs contenus, rapporte Nieman Lab, même si Apple ne détaille pas les montants. L'opération intervient alors que le trafic de référence des moteurs de recherche décline et que les éditeurs multiplient les procès contre les laboratoires d'IA. Siri AI est en bêta en anglais, français, japonais, coréen, portugais et espagnol, mais reste indisponible dans l'UE sur iOS, iPadOS et watchOS, le temps de trouver un terrain d'entente avec Bruxelles. Communiqué : <a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" target="_blank">Apple, 30/11/2026</a> ; dépêche : <a href="https://www.investing.com/news/stock-market-news/apple-taps-news-publishers-to-power-responses-from-siri-ai-5056380" target="_blank">Reuters, 30/11/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank">Les attaques assistées par IA débordent les sociétés de cybersécurité</a></h3>
+<div class="meta">Reuters • 30/11/2026</div>
+<p>Une enquête de Reuters publiée le 30 novembre auprès de seize entreprises de réponse aux incidents, de technologie et d'assurance décrit une pression inédite : la plupart ont constaté en octobre davantage de violations qu'un an plus tôt, avec des hausses de 30 % à 100 %, et certaines refusent désormais de nouveaux clients faute de capacité de réponse. Les outils d'IA agentique, capables de mener des opérations longues et complexes de façon quasi autonome, sont mis en cause ; le mois a été surnommé « Black October » dans le secteur. Microsoft dit observer une hausse des incidents « sur tous les fronts », tandis que Rapid7 nuance : les intrusions de faible niveau explosent, mais le nombre d'incidents graves est resté stable. Le goulot d'étranglement n'est donc plus seulement la détection, mais la capacité humaine et industrielle de répondre. Enquête : <a href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank">Reuters, 30/11/2026</a> ; reprise : <a href="https://www.investing.com/news/stock-market-news/exclusiveoverwhelmed-cyber-firms-turn-away-hack-victims-as-aipowered-attacks-surge-5055355" target="_blank">Investing.com</a>.</p>
+</div>
+</div>
+</div>
+  </div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller</div></div>
+<div class="card-body">
+<div class="signal"><h4>1. Le marquage des contenus devient un marché de la preuve, pas seulement une obligation technique</h4><p>L'échéance du 2 décembre a transformé l'article 50 en sujet d'achat : les fournisseurs doivent produire un marquage lisible par machine, et Mistral a mis en ligne le jour même un dispositif combinant filigrane et métadonnées C2PA, avec une API et une page de vérification. Mais la détection reste statistique — faux positifs, faux négatifs, textes courts, documents partiellement générés — et les métadonnées disparaissent à la première capture d'écran. L'implication concrète pour un acheteur est de traiter la conformité comme une clause : demander par écrit la technique employée, l'accès à un outil de détection, la conservation des fichiers d'origine et la procédure en cas de contestation. Un rapport de conformité sans capacité de vérification ne vaut pas mieux qu'une case cochée.</p><div class="src"><a href="https://www.dpo-partage.fr/ai-act-2-decembre-2026-marquage-des-contenus-ia-le-guide/" target="_blank">https://www.dpo-partage.fr/ai-act-2-decembre-2026-marquage-des-contenus-ia-le-guide/</a> · <a href="https://mistral.ai/news/content-authenticity/" target="_blank">https://mistral.ai/news/content-authenticity/</a> · <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia" target="_blank">https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia</a></div></div>
+<div class="signal"><h4>2. La capacité de réponse, et non le modèle, devient le goulot d'étranglement de la cybersécurité</h4><p>Deux mesures convergentes décrivent la même contrainte. Reuters rapporte que la plupart des seize entreprises interrogées ont vu leurs violations augmenter de 30 % à 100 % en octobre, certaines refusant de nouveaux clients faute d'équipes de réponse ; le Royaume-Uni indique que le NCSC a reçu en novembre plus d'attaques assistées par IA que durant les six mois précédents cumulés. Le facteur n'est plus seulement la sophistication de l'attaque, mais le volume et la vitesse que permettent les agents. L'implication concrète est budgétaire et organisationnelle : capacité de rétention contractualisée, automatisation du triage, cloisonnement des accès et exercices de crise — pas un énième outil de détection.</p><div class="src"><a href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank">https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/</a> · <a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank">https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai</a></div></div>
+<div class="signal"><h4>3. Les laboratoires demandent eux-mêmes un frein, et préparent le terrain réglementaire</h4><p>Anthropic repousse de six semaines le pré-entraînement de son prochain modèle, instaure une attente de 14 jours avant de réutiliser un modèle de frontière pour améliorer ses successeurs et réclame une loi imposant 60 à 90 jours ; OpenAI propose des plafonds dynamiques et des standards communs. Ce n'est pas un renoncement commercial : c'est la construction d'une doctrine que les laboratoires veulent voir codifier, et un argument de vente pour les clients enterprise. L'implication pour une organisation qui achète de l'IA de frontière est de demander un calendrier de sortie, une clause d'audit et une description des mesures de sécurité — et de ne pas confondre communication de crise et preuve.</p><div class="src"><a href="https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente" target="_blank">https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente</a> · <a href="https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay" target="_blank">https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay</a> · <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank">https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/</a></div></div>
+<div class="signal"><h4>4. Les poids ouverts montent en gamme, mais la question devient l'exploitation</h4><p>Amazon sort Ergo, un modèle ouvert de 1 100 milliards de paramètres, NVIDIA annonce Nemotron 4 pour début 2027 et Mistral publie Clipstral. La liberté de télécharger ne dit rien du coût de possession : les poids d'Ergo vont de 626 Go à 2,2 To, un modèle de 1 100 milliards de paramètres ne tient pas sur un poste de travail, et les débits annoncés par les éditeurs ne sont pas des benchmarks indépendants. L'implication concrète est de chiffrer le GPU, la mémoire, l'énergie et l'exploitation avant de célébrer l'ouverture — et de garder un modèle hébergé comme référence de coût par tâche.</p><div class="src"><a href="https://www.tao.media/amazon-enters-ai-race-with-ergo-a-1-1-trillion-parameter-open-weights-coding-model/" target="_blank">https://www.tao.media/amazon-enters-ai-race-with-ergo-a-1-1-trillion-parameter-open-weights-coding-model/</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank">https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries</a> · <a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank">https://mistral.ai/news/mistral-multimodal-embed/</a></div></div>
+<div class="signal"><h4>5. L'IA entre dans les procédures publiques avant que le cadre ne soit complet</h4><p>La Justice généralise la transcription d'audiences et prépare l'ouverture de services aux justiciables ; la haute-commissaire à l'Enfance demande de suspendre la vente de jouets IA sans pouvoir l'imposer ; France Travail mesure 38 % d'établissements utilisateurs mais une formation encore rare. Trois vitesses pour un même mouvement : les usages précèdent les règles, et les règles applicables arrivent parfois en 2028 ou 2030. L'implication concrète pour une administration ou une TPE est de ne pas attendre le texte pour documenter la supervision humaine, la traçabilité des décisions et la formation des agents — c'est ce qui permettra de répondre le jour où le contrôle arrivera.</p><div class="src"><a href="https://mesinfos.fr/75000-paris/choose-vendome-2-l-ia-passe-a-l-echelle-dans-la-justice-344422.html" target="_blank">https://mesinfos.fr/75000-paris/choose-vendome-2-l-ia-passe-a-l-echelle-dans-la-justice-344422.html</a> · <a href="https://www.journaldugeek.com/2026/12/01/avant-noel-la-france-veut-faire-interdire-les-jouets-ia/" target="_blank">https://www.journaldugeek.com/2026/12/01/avant-noel-la-france-veut-faire-interdire-les-jouets-ia/</a> · <a href="https://www.francenum.gouv.fr/magazine-du-numerique/ia-ou-en-sont-les-tpe-pme-et-comment-montent-elles-en-competences" target="_blank">https://www.francenum.gouv.fr/magazine-du-numerique/ia-ou-en-sont-les-tpe-pme-et-comment-montent-elles-en-competences</a></div></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🔮 Prospective</div></div>
+<div class="card-body">
+<div class="item"><p>La semaine concentre la mise en scène politique de l'IA européenne : après le sommet Tech Creators du 2 décembre à l'Élysée, Emmanuel Macron et Ursula von der Leyen interviennent le <strong>3 décembre</strong> à Adopt AI, au Grand Palais, sur le déploiement dans les entreprises, l'industrie et les services publics (<a href="https://www.capital.fr/economie-politique/sommet-tech-creators-le-plan-de-l-europe-pour-rattraper-les-etats-unis-dans-l-ia-1532355" target="_blank">contexte</a>). Côté produit, NVIDIA doit livrer Nemotron 3.5 Decision à la mi-décembre (<a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries" target="_blank">annonce</a>). Deux échéances réglementaires structurent la suite : le <strong>9 décembre</strong>, le Royaume-Uni publie son plan national de cybersécurité (<a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank">GOV.UK</a>) ; le <strong>8 janvier 2027</strong>, la consultation de la Commission sur les interdictions de contenus intimes se referme, avec des lignes directrices attendues ensuite (<a href="https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence" target="_blank">cadre AI Act</a>). En janvier 2027, Anthropic décidera s'il prolonge le report de son prochain modèle (<a href="https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente" target="_blank">Euronews</a>) et Bruxelles adoptera ses lignes directrices électorales (<a href="https://2eu.brussels/index.php/en/news/european-commission-plans-new-guidelines-for-january-to-protect-elections-from-digital-platform-risks" target="_blank">2EU</a>). La question de fond reste la même : les organisations sauront-elles produire la preuve — marquage vérifiable, journal d'audit, capacité de réponse — que les textes et les clients commencent à exiger ?</p></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🇫🇷 Focus Mistral</div></div>
+<div class="card-body">
+<div class="item"><p>Semaine chargée pour Mistral : un modèle d'embedding multimodal ouvert, un dispositif complet de marquage et de détection mis en service le jour de l'échéance AI Act, et la recherche qui le sous-tend. Trois mouvements qui répondent à la même logique — des briques exécutables chez le client, avec la preuve de conformité en prime.</p></div>
+<div class="item">
+<h3><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank">Clipstral : Mistral ouvre un modèle d'embedding multimodal de 1,24 milliard de paramètres</a></h3>
+<div class="meta">Mistral AI / The Decoder • 30/11/2026</div>
+<p>Mistral a publié le 30 novembre Mistral Multimodal Embed, surnommé Clipstral, un modèle d'embedding à poids ouverts de 1,24 milliard de paramètres qui place images, vidéos et texte multilingue dans un même espace vectoriel de 1 024 dimensions. L'architecture combine un encodeur visuel de 409 millions de paramètres, un module vidéo de 50 millions et un encodeur texte de 783 millions ; les poids, le code et le rapport technique sont sous licence Apache 2.0 sur Hugging Face. Le modèle traite images et vidéos à leur résolution native et n'impose pas de limite fixe de longueur de texte, ce qui le distingue de nombreux encodeurs ouverts limités à quelques dizaines de jetons et à l'anglais. Mistral revendique les meilleures performances de recherche image et vidéo parmi les modèles ouverts jusqu'à 4 milliards de paramètres, sur 37 tests internes ; seul Qwen3-VL-Embedding, plus gros, fait mieux sur certaines tâches. Il tourne sur un seul H100 ou H200, donc chez le client. Annonce : <a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank">Mistral, 30/11/2026</a> ; analyse : <a href="https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size" target="_blank">The Decoder, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://mistral.ai/news/content-authenticity/" target="_blank">Marquage et détection : Mistral met ses contenus générés en conformité avec l'AI Act</a></h3>
+<div class="meta">Mistral AI • 02/12/2026</div>
+<p>Le 2 décembre, jour de l'échéance européenne, Mistral a activé le marquage et la détection des contenus générés dans ses produits et sa couche d'inférence. Le dispositif combine deux techniques indépendantes : un filigrane imperceptible inséré dans les jetons produits, et des métadonnées signées et horodatées au format C2PA pour les fichiers qui le supportent. Le marquage est actif par défaut dans Vibe, tandis que les utilisateurs de l'API et de Studio peuvent l'activer ; une API de détection et une page publique de vérification, mistral.ai/verify, permettent de contrôler la provenance. Sont exclus les modèles OCR et de transcription vocale, pour des raisons légales ou techniques. Les clients auto-hébergés peuvent utiliser le dispositif, mais doivent gérer eux-mêmes les secrets de filigrane, les certificats et la conservation des clés. La détection reste statistique : faux positifs, faux négatifs, textes courts moins fiables, et un document partiellement généré peut être signalé en entier. Annonce : <a href="https://mistral.ai/news/content-authenticity/" target="_blank">Mistral, 02/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://mistral.ai/news/keyrings-textorca-watermark/" target="_blank">Keyrings et TextOrca : le filigrane qui ne déforme pas la distribution</a></h3>
+<div class="meta">Mistral AI / MLQ.ai • 02/12/2026</div>
+<p>Mistral a publié le 2 décembre le volet scientifique de son dispositif de marquage. Keyrings est un filigrane appliqué à l'échantillonnage : chaque jeton est tiré par la méthode du Gumbel-max avec un bruit issu d'une clé secrète dépendant des jetons précédents, si bien que la distribution du modèle reste exactement inchangée — pas de biais sur les logits, pas de repondération. Plusieurs « porte-clés » tirés au hasard par requête préservent la diversité des réponses, et une option de copule gaussienne permet d'arbitrer entre diversité et puissance de détection. Le détecteur TextOrca calcule une p-valeur conservatrice sans calibration, et le dispositif fonctionne avec le décodage spéculatif. Mistral revendique 91 à 95 % de détection à 0,1 % de faux positifs sur 256 jetons, sans dégradation significative sur GPQA, MMLU-Pro, HealthBench et IFEval, avec un débit d'environ 0,82 fois vLLM standard à forte concurrence ; les modèles à faible entropie restent plus difficiles à marquer. Article : <a href="https://mistral.ai/news/keyrings-textorca-watermark/" target="_blank">Mistral, 02/12/2026</a> ; synthèse : <a href="https://mlq.ai/news/mistral-watermarks-ai-output-and-opens-a-public-detection-tool/" target="_blank">MLQ.ai, 02/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-java"><div class="card-title">🏢 IA auto-hébergée : Java &amp; Jira</div></div>
+<div class="card-body">
+<div class="item"><p>Rubrique outillage développeur : intégration des LLM côté JVM, assistants et modèles exécutés sur ses propres serveurs, et IA greffée sur une instance Jira/Confluence Data Center. Hors périmètre : Atlassian Cloud et Rovo (sauf comparaison explicite, ici sur le connecteur Cloud-only), les annonces produit Mistral, traitées dans « Focus Mistral », et l'IA de plateforme.</p></div>
+<div class="item">
+<h3><a href="https://github.com/langchain4j/langchain4j/releases/tag/1.24.1" target="_blank">LangChain4j 1.24.1 : correctifs de sécurité sur le garde-fou anti-injection et les parseurs</a></h3>
+<div class="meta">LangChain4j (dépôt GitHub) • 27/11/2026</div>
+<p>LangChain4j 1.24.1 est sorti le 27 novembre, avec une série de correctifs de sécurité rétroportés sur la branche 1.24.x. Trois changements comptent pour une application qui ingère des documents utilisateurs : la récursion regex profonde est évitée sur les entrées longues dans le garde-fou contre l'injection de prompt et dans l'outil de sessions Azure ACA ; les URL de médias sont transmises au fournisseur au lieu d'être téléchargées localement ; et le texte extrait par les parseurs Apache Tika et PDFBox est désormais borné. Ce dernier point est un contrôle de déni de service : un PDF ou un fichier bureautique volumineux ne peut plus faire exploser la mémoire ou le contexte du modèle. Les versions 1.19.7 et 1.11.14 ont reçu les mêmes correctifs pour les équipes restées sur les branches précédentes. Pour un RAG Java exposé à des fichiers externes, la mise à jour est prioritaire. Notes : <a href="https://github.com/langchain4j/langchain4j/releases/tag/1.24.1" target="_blank">LangChain4j 1.24.1</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://github.com/quarkiverse/quarkus-langchain4j/releases/tag/2.0.0" target="_blank">Quarkus LangChain4j 2.0.0 : la base Quarkus 4 devient la référence</a></h3>
+<div class="meta">Quarkiverse (dépôt GitHub) • 28/11/2026</div>
+<p>L'extension Quarkus LangChain4j est passée en 2.0.0 le 28 novembre, une version majeure alignée sur Quarkus 4 et sur LangChain4j 1.24. Les changements intéressent directement une application d'agents hébergée sur ses propres serveurs : les classes annotées `@RegisterAiService` sont désormais injectables comme beans CDI, ce qui simplifie les tests et la composition ; les points de terminaison Azure OpenAI v1 sont pris en charge pour le chat et les embeddings ; le streaming Ollama passe par le chat par défaut de LangChain4j pour les écouteurs ; les appels d'outils Mistral sont remontés via `onPartialToolCall` et `onCompleteToolCall` ; et les embeddings Ollama sont regroupés en requêtes `/api/embed`. La montée de version depuis la 1.x demande de vérifier les ruptures de Quarkus 4 et les dépendances de test. Notes : <a href="https://github.com/quarkiverse/quarkus-langchain4j/releases/tag/2.0.0" target="_blank">Quarkus LangChain4j 2.0.0</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026" target="_blank">This Week in Spring : Spring AI 2.1, DecisionModel et voix locale</a></h3>
+<div class="meta">Spring (blog officiel) • 01/12/2026</div>
+<p>La revue hebdomadaire de Josh Long du 1er décembre met en avant trois briques utiles aux équipes Java qui déploient des agents sur leur infrastructure. Spring AI 2.1 fournit ChatClient, le RAG, l'appel d'outils, la mémoire de session, le support MCP et l'observabilité dans l'écosystème Spring Boot. L'API DecisionModel permet de poser des questions typées — oui/non, choix, score — et d'obtenir des probabilités en un appel, ce qui convient aux garde-fous, au modèle-juge et aux branchements déterministes. Enfin, la recette Spring AI Voice I/O avec Qxotic montre comment ajouter synthèse et reconnaissance vocales à une application JVM sans dépendre d'un service cloud, un point important pour un déploiement air-gapped. La lettre revient aussi sur la consommation de jetons des agents qui lisent du bytecode et sur les pièges des méthodes dépréciées. Billet : <a href="https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026" target="_blank">Spring, 01/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Jira Data Center 11.3.15 : l'écosystème IA suit, mais Rovo reste dans le cloud</a></h3>
+<div class="meta">Atlassian / Marketplace • 02/12/2026</div>
+<p>Jira Software 11.3.15 est sorti le 2 décembre, une maintenance corrective de la branche LTS 11.3. Pour une instance auto-hébergée qui greffe de l'IA, la question immédiate n'est pas la nouveauté fonctionnelle mais la compatibilité : l'application AI for Jira 3.0.11, publiée le 17 novembre, déclare prendre en charge Jira Data Center 11.0.0 à 11.3.15, et le serveur communautaire mcp-atlassian 0.24.8, sorti le 23 novembre, gère Jira Server et Data Center via un jeton personnel. La maintenance ne change pas la règle de fond : Rovo reste réservé au Cloud, et le connecteur Data Center transfère le contenu de l'instance vers le graphe de connaissances cloud ; l'échéance du 28 mars 2029 n'est pas déplacée. Avant de mettre à jour, il faut donc tester les apps IA sur une instance de recette et vérifier leur matrice de compatibilité, pas seulement les notes de version d'Atlassian. Notes : <a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Jira 11.3.x</a> ; apps : <a href="https://marketplace.atlassian.com/apps/1234138/ai-for-jira/version-history" target="_blank">AI for Jira</a> ; MCP : <a href="https://github.com/sooperset/mcp-atlassian/releases" target="_blank">mcp-atlassian</a>.</p>
+</div>
+</div>
+</div>
+  <footer>
+    <p>Généré le 3 décembre 2026 par Hermes (veille IA global). Template moderne inline (dark theme, KPIs, cartes responsive). Fichiers : veille-IA-2026-12-03.md + .html</p>
+    <p>Corpus : 15 articles d'actualité (France 5 / Europe 4 / Monde 6) + 3 articles Focus Mistral + 4 entrées Java &amp; Jira. Fenêtre 27/11 → 03/12/2026. Dates de publication vérifiées sur chaque page source.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+</body></html>
