@@ -1,0 +1,556 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA global — 7 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:var(--ink); --ink:#f3f4f6; --muted:#d1d5db;
+      --border:var(--ink); --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,var(--panel));
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .arxiv-empty{border:1px dashed var(--border);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.92rem;background:var(--panel)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (min-width: 1080px){
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal{background:rgba(64,220,255,.05);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:10px 0}
+    .signal h4{margin:0 0 6px;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--accent)}
+    .signal p{margin:4px 0;font-size:14.5px;color:var(--ink)}
+    .signal .src{margin-top:8px;font-size:12px;word-break:break-all}
+    .signal .src a{color:var(--accent-2);text-decoration:none}
+    .signal .src a:hover{text-decoration:underline}
+    .pill.tricolor{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+    .flag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+          text-transform:uppercase;color:#ffd9a0;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.45);
+          border-radius:999px;padding:2px 9px;margin-bottom:6px}
+    .intro{background:rgba(179,255,71,.05);border:1px solid rgba(64,220,255,.3);border-left:3px solid var(--accent);
+           border-radius:10px;padding:13px 18px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+    .intro p{margin:0}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ padding:10px 160px 10px 18px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.92);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.14em;
+ text-transform:uppercase;opacity:.55;margin-right:4px;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;animation:vtGlow 2.6s ease-in-out infinite;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+@keyframes vtGlow{0%,100%{box-shadow:0 0 4px rgba(64,220,255,.18);}50%{box-shadow:0 0 14px rgba(64,220,255,.45);}}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+/* Ancre du sommaire : une VRAIE boîte (1 px, invisible) et non un span vide — certains moteurs
+   ignorent le défilement vers un élément sans boîte. */
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+/* sous la barre collante : sans cela, le titre visé arrive caché derrière elle */
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+/* TÉLÉPHONE : la barre tient sur UNE ligne et se balaie du doigt. Sans cela les pastilles
+   passent à la ligne (mesuré le 27/11/2026, écran 390 × 844 : 5 lignes, 229 px de haut, soit
+   27 % de l'écran) et, comme la barre est collante, elle ne s'efface jamais pour rendre la
+   place. Une seule ligne, défilante horizontalement, garde le sommaire accessible et discret. */
+@media (max-width:700px){
+  /* Le bouton de thème est FIXE en haut à droite (124 px de large sur un écran de 390 px) et
+     se superposait à la barre : les appuis à droite tombaient dessus au lieu de la pastille —
+     d'où « sur mon Safari mobile le bloc du sommaire ne défile pas ». On lui réserve sa place
+     dans la barre (comme les 160 px du bureau) et on le réduit à son icône. */
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  #veille-toc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+   scrollbar-width:none;padding:7px 64px 7px 10px;margin-bottom:10px;}
+  #veille-toc::-webkit-scrollbar{display:none}
+  #veille-toc a.vt{flex:0 0 auto;font-size:.76rem;padding:6px 11px;}
+  #veille-toc .vt-lab{font-size:.66rem;margin-right:2px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc a.vt{animation:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-IA-2026-12-07.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><span class="vt-lab">Sommaire</span><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🌍 Europe hors France</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-synthese">🧭 Synthèse</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-focus-mistral">🇫🇷 Focus Mistral</a><a class="vt" href="#zone-java">🏢 IA auto-hébergée</a></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA global</h1>
+      <p>Sources FR/EU + Monde — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-07">7 décembre 2026</time>
+  </header>
+  <div class="intro"><p>Édition normale. La fenêtre de recherche couvre les faits du 1er au 7 décembre 2026 (7 jours glissants), sans reprise d'un article déjà publié dans l'édition du 3 décembre ; l'exception de rattrapage datée du 19 novembre est sans effet. Deux rubriques structurantes accompagnent les actualités : « Focus Mistral », qui suit le laboratoire français, et « IA auto-hébergée : Java &amp; Jira », consacrée à l'outillage développeur exécuté sur infrastructure propre.</p></div>
+  <div class="kpis">
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-france');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-europe');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌍 Europe hors France"><div class="label">🌍 Europe hors France</div><div class="value">3</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-monde');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">6</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 21 articles</span>
+    <span class="pill green">📅 7 décembre 2026</span>
+    <span class="pill tricolor">🇫🇷 Focus Mistral : 4</span>
+    <span class="pill yellow">🧭 5 signaux faibles</span>
+    <span class="pill blue">🏢 Java &amp; Jira : 3</span>
+  </div>
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.economie.gouv.fr/actualites/un-premier-bilan-positif-pour-le-plan-notre-ia" target="_blank">Plan « Notre IA » : six mois après, l'État affiche ses chiffres et lance un « club Mistral »</a></h3>
+<div class="meta">Ministère de l'Économie / Acteurs Publics • 03-04/12/2026</div>
+<p>Au salon Adopt AI, au Grand Palais, David Amiel a présenté le 3 décembre le bilan à six mois du plan « Notre IA » : 45 000 heures de réunions retranscrites et résumées avec Transcripts, et 80 000 agents ayant utilisé « L'Assistant », l'assistant conversationnel souverain de l'État. Trois priorités ont été fixées avec Mistral AI — cybersécurité, lutte contre la fraude, justice — et un « club » des utilisateurs de Mistral dans l'administration verra le jour, avec une première réunion le 9 décembre pilotée par la DINUM, appelée à devenir l'Autorité de référence de l'IA et du numérique de l'État (ARIANE) au 1er janvier 2027. Huit nouveautés ont été annoncées, dont la génération de diapositives, les projets partagés, l'analyse de tableaux et, au premier semestre 2027, la connexion avec Fichiers ; une version bêta de Transcript intégrant les modèles premium de pyannoteAI ; et un kit de code assisté par IA pour les développeurs de l'État. Deux doctrines internes encadrent désormais l'usage : l'une fixe le cap d'une IA de frontière souveraine construite avec Mistral et borne l'expérimentation des modèles du marché pour le développement logiciel, l'autre les règles de mutualisation des infrastructures. Le coût effectif du socle d'IA de l'État sera publié chaque trimestre. Bilan : <a href="https://www.economie.gouv.fr/actualites/un-premier-bilan-positif-pour-le-plan-notre-ia" target="_blank">Ministère de l'Économie, 04/12/2026</a> ; analyse : <a href="https://acteurspublics.fr/articles/letat-lance-son-club-des-utilisateurs-mistral-ai-dans-ladministration/" target="_blank">Acteurs Publics, 03/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://presse.economie.gouv.fr/plan-osez-lia-roland-lescure-et-anne-le-henanff-mobilisent-les-275-meur-du-fonds-de-garantie-francenum-afin-de-soutenir-plus-de-130-meur-de-prets-aux-entreprises/" target="_blank">TPE-PME : Bercy mobilise 27,5 millions d'euros pour garantir 130 millions de prêts à l'IA</a></h3>
+<div class="meta">Ministère de l'Économie / Alliancy • 02-03/12/2026</div>
+<p>Réunis aux Rencontres IA de Bercy le 2 décembre, Roland Lescure, Anne Le Hénanff, Philippe Baptiste et Jean-Pierre Farandou ont annoncé la mobilisation des 27,5 millions d'euros du fonds de garantie FranceNum pour soutenir plus de 130 millions d'euros de prêts bancaires aux entreprises de moins de 250 salariés. Le dispositif, opérationnel au premier trimestre 2027 dans le cadre du plan « Osez l'IA », partage le risque des banques avec un effet de levier proche de cinq ; il répond au coût de l'adoption, cité comme un frein par environ 40 % des entreprises. Le bilan du plan lancé en juillet 2025 reste cependant modeste : sur les 5 000 diagnostics Diag Data IA annoncés et cofinancés à 40 % par l'État, 70 seulement avaient été engagés un an plus tard, selon l'état d'avancement de septembre. Pour 2027, le gouvernement vise 100 000 nouvelles entreprises sensibilisées, 2 000 diagnostics supplémentaires déployés par Bpifrance et trois promotions d'Accélérateurs IA. Philippe Baptiste a reconnu que l'IA bouscule déjà l'insertion des jeunes diplômés, et Jean-Pierre Farandou a proposé aux partenaires sociaux un accord national interprofessionnel, en complément du plan « Impulsion IA 2027 » doté de 80 millions d'euros. Communiqué : <a href="https://presse.economie.gouv.fr/plan-osez-lia-roland-lescure-et-anne-le-henanff-mobilisent-les-275-meur-du-fonds-de-garantie-francenum-afin-de-soutenir-plus-de-130-meur-de-prets-aux-entreprises/" target="_blank">Ministère de l'Économie, 02/12/2026</a> ; compte rendu : <a href="https://alliancy.fr/le-gouvernement-relance-son-plan-ia-pour-les-pme-malgre-un-demarrage-poussif-e9ed9446-1ad3-4a3f-b199-5a561569cc5f" target="_blank">Alliancy, 03/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lemonde.fr/pixels/article/2026/12/04/dans-les-hautes-alpes-une-election-annulee-a-cause-d-un-deepfake_6818295_4408996.html" target="_blank">Vars : le Conseil d'État annule une élection municipale à cause d'un deepfake</a></h3>
+<div class="meta">Le Monde • 04/12/2026</div>
+<p>Dans un arrêt du 4 décembre, le Conseil d'État a annulé l'élection municipale de Vars, dans les Hautes-Alpes, en raison d'une vidéo générée par IA diffusée avant le scrutin. Le film de quarante secondes, reçu par SMS et sur WhatsApp entre le 9 et le 15 mars, mettait en scène le maire sortant Dominique Laudré avec des billets de banque, une voiture de luxe et des propos insultants envers la Cour des comptes et ses électeurs ; il a été vu plus de 1 000 fois dans une commune de 600 habitants, une diffusion jugée « très large » par la juridiction. Le scrutin s'était joué à six voix : 255 pour la liste de Jérôme Hosszu, 249 pour celle du maire sortant. L'identité de l'auteur de la vidéo n'est pas établie. La décision ne repose pas seulement sur la nature synthétique du contenu, mais sur la manière dont il a été ciblé et diffusé — un point qui déplace le contentieux électoral de la véracité de l'image vers la preuve de sa circulation. Article : <a href="https://www.lemonde.fr/pixels/article/2026/12/04/dans-les-hautes-alpes-une-election-annulee-a-cause-d-un-deepfake_6818295_4408996.html" target="_blank">Le Monde, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.01net.com/actualites/face-a-nvidia-la-france-et-les-pays-bas-degainent-leur-serveur-dia-souverain.html" target="_blank">IA souveraine : SiPearl et Axelera livrent un serveur européen, à la mesure d'une A100 de 2020</a></h3>
+<div class="meta">01net • 05/12/2026</div>
+<p>SiPearl, concepteur français de processeurs, et le néerlandais Axelera AI ont annoncé le 3 décembre les premières livraisons de ce qu'ils présentent comme le premier serveur d'IA réellement souverain d'Europe, après une vitrine au sommet des Tech Creators à l'Élysée. La machine associe le processeur Rhea1 — 80 cœurs Arm, 61 milliards de transistors — et quatre accélérateurs Europa au format PCIe. Le centre de calcul allemand de Jülich sera le premier gros client, avec plus de 2 600 puces Rhea1 dans environ 1 300 nœuds. La prudence reste de mise sur la performance : chaque carte Europa offre un ordre de grandeur comparable à une A100 de 2020, avec 80 % de sa mémoire et un dixième de sa bande passante, pour environ 45 watts, soit un dixième de la consommation de la référence américaine. Les futurs accélérateurs Titania, assemblés par huit, viseraient 20 pétaflops en calcul dense 8 bits, 1 téraoctet de mémoire et 20 téraoctets par seconde, de quoi loger un modèle de 1 600 milliards de paramètres en précision réduite dans un seul serveur — soit à peu près une puce Rubin de Nvidia, avec 3,5 fois plus de mémoire et presque le double de consommation. Les premiers exemplaires doivent partir d'ici une semaine, la distribution élargie courant 2027. Article : <a href="https://www.01net.com/actualites/face-a-nvidia-la-france-et-les-pays-bas-degainent-leur-serveur-dia-souverain.html" target="_blank">01net, 05/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html" target="_blank">Présidentielle 2027 : les candidats s'accordent sur le besoin d'une IA « souveraine »</a></h3>
+<div class="meta">Le Monde • 04/12/2026</div>
+<p>Marine Le Pen, Bruno Retailleau, Gabriel Attal, Édouard Philippe et Raphaël Glucksmann ont débattu de l'intelligence artificielle sur BFM-TV le vendredi 4 décembre, à l'occasion du rendez-vous Adopt AI. Le Monde relève un accord de fond sur la nécessité d'une IA « souveraine » et quelques divergences sur les moyens : Marine Le Pen a salué les progrès de Mistral tout en lui attribuant « six à huit mois de retard » sur les Américains et en plaidant pour un renforcement massif des capacités de calcul françaises. Le débat montre que la souveraineté numérique est devenue un thème consensuel ; il ne dit pas encore ce que chaque camp financerait. Article : <a href="https://www.lemonde.fr/politique/article/2026/12/04/presidentielle-2027-les-candidats-s-accordent-sur-le-besoin-d-une-ia-souveraine-malgre-quelques-divergences_6818293_823448.html" target="_blank">Le Monde, 04/12/2026</a> ; vérification du chiffre : <a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3354511_mistral-ai-face-a-openai-google-et-anthropic-marine-le-pen-parle-de-6-a-8-mois-de-retard-voici-ce-que-disent-vraiment-les-chiffres" target="_blank">Frandroid, 05/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🌍 Europe hors France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://agenceurope.eu/fr/bulletin/article/13997/15/ai-act-henna-virkkunen-presse-les-pays-de-lue-de-designer-leurs-autorites-nationales-de-controle" target="_blank">AI Act : Bruxelles menace d'infractions, 17 États membres n'ont pas encore tout transposé</a></h3>
+<div class="meta">Agence Europe / Cybersecurity Database • 03-04/12/2026</div>
+<p>Auditionnée le 3 décembre par la commission des droits des femmes du Parlement européen, la vice-présidente exécutive Henna Virkkunen a pressé les États membres d'appliquer l'AI Act, au lendemain de l'entrée en vigueur des nouvelles interdictions visant les contenus intimes non consentis. « Selon nos informations, 17 États membres n'ont pas pleinement mis en œuvre l'AI Act dans leur législation ni veillé à mettre en place toutes les autorités nécessaires », a-t-elle déclaré, en rappelant la consigne donnée aux ministres des Télécoms le 1er décembre : agir vite. La Commission se dit prête à engager des procédures d'infraction. Un recensement indépendant au 4 décembre confirme le diagnostic : 10 États sur 27 ont des mesures nationales en vigueur, un seul partiellement, cinq n'ont présenté aucun acte, et la France en est encore au stade du projet de loi, avec une désignation d'autorités en attente. La conséquence est pratique : l'interdiction du 2 décembre et les obligations de transparence ne sont pas appliquées de la même façon selon le pays, et les fournisseurs doivent cartographier autorité par autorité. Dépêche : <a href="https://agenceurope.eu/fr/bulletin/article/13997/15/ai-act-henna-virkkunen-presse-les-pays-de-lue-de-designer-leurs-autorites-nationales-de-controle" target="_blank">Agence Europe, 04/12/2026</a> ; état des lieux : <a href="https://www.cybersecuritydatabase.org/fr/reports/ai-act-dora/" target="_blank">Cybersecurity Database, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://fr.euronews.com/2026/12/03/lia-menace-le-chiffrement-gouvernements-et-geants-tech-pressent-le-passage-au-post-quantiq" target="_blank">Cryptographie : l'UE, le Royaume-Uni et l'Allemagne pressent le passage au post-quantique</a></h3>
+<div class="meta">Euronews / AFP • 03/12/2026</div>
+<p>Le 2 décembre, Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI et Oracle ont publié une déclaration commune soutenant l'appel du gouvernement américain à accélérer la migration vers la cryptographie post-quantique. Le même mouvement est relayé par les gouvernements des États-Unis, du Royaume-Uni et d'Allemagne. Matthew Prince, cofondateur de Cloudflare, a résumé l'enjeu sur X : les normes à venir devraient être « plus justement qualifiées de post-IA », ajoutant que les entreprises ont été informées de quelque chose d'important sans pouvoir en dire plus. Le contexte est la publication par Anthropic de travaux mathématiques sur les fondements de certaines formes de cryptographie de nouvelle génération, qui alimentent la crainte que des modèles avancés ne cassent un jour les échanges chiffrés. Pour les organisations, la conséquence est un inventaire : localiser les algorithmes et les durées de vie des secrets, puis planifier une migration par étapes plutôt que d'attendre un signal d'urgence. Article : <a href="https://fr.euronews.com/2026/12/03/lia-menace-le-chiffrement-gouvernements-et-geants-tech-pressent-le-passage-au-post-quantiq" target="_blank">Euronews, 03/12/2026</a> ; déclaration : <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank">OpenAI, 02/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/leurope-lance-efai-une-initiative-public-prive-historique-pour-faire-progresser-la-recherche-europeenne-en-ia-souveraine" target="_blank">EFAI : sept pays et la Commission lancent un laboratoire européen d'IA à but non lucratif</a></h3>
+<div class="meta">Élysée / Commission européenne • 02/12/2026</div>
+<p>À l'initiative de la Finlande, de la France, de l'Allemagne, de l'Italie, du Luxembourg, des Pays-Bas et de la Pologne, avec la Commission européenne, l'European Future AI Initiative (EFAI) a été lancée le 2 décembre au sommet des Tech Creators. Le projet mutualise des capacités publiques de calcul, des données, des compétences d'ingénierie et des investissements privés pour créer un laboratoire de recherche en IA ouvert, à but non lucratif et de classe mondiale. Il prendra la forme d'une société européenne (Societas Europaea) dont l'EDIC sera actionnaire, avec l'ambition de retenir les talents sur le continent et de faire émerger des spin-off lorsque les résultats auront atteint une maturité suffisante. EFAI vise explicitement des travaux de long terme, au-delà des grands modèles de langage, que le seul capital-risque ne financerait pas. La difficulté sera l'exécution : un laboratoire de cette nature suppose des moyens de calcul effectivement disponibles, une gouvernance scientifique indépendante et des règles de propriété intellectuelle claires pour les industriels qui contribuent. Annonce : <a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/leurope-lance-efai-une-initiative-public-prive-historique-pour-faire-progresser-la-recherche-europeenne-en-ia-souveraine" target="_blank">Élysée, 02/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">Google lance Gemini 4 Live et Live Translate : 0,39 seconde avant le premier son</a></h3>
+<div class="meta">Google / La Minute IA • 02-04/12/2026</div>
+<p>Google a présenté le 2 décembre deux modèles audio natifs. Gemini 4 Live réduit le délai avant le premier son à 0,39 seconde, contre plus d'une seconde pour Gemini 3.8 Live, et fait passer le score Tau Voice v2 de 65,1 % à 79,6 % au niveau de réflexion élevé ; les développeurs peuvent régler ce niveau selon la complexité de la tâche, et le modèle ajoute le clonage de voix et la vidéo proactive. Gemini 4 Live Translate réduit de près de moitié le délai de démarrage de la traduction, sous deux secondes, dans plus de 70 langues, avec réduction d'écho pour les écouteurs et les objets portables. Plus de 2 000 voix prédéfinies sont disponibles dans AI Studio et l'API Gemini Live, et chaque flux audio porte un filigrane SynthID inaudible. Les deux modèles arrivent dans l'application Gemini, Search Live, Google Translate et Meet, et sur les lunettes connectées de Google, en vente le 10 décembre. Annonce : <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">Google, 02/12/2026</a> ; synthèse : <a href="https://la-minute-ia.fr/articles/gemini-4-live-google-repond-en-0-39-seconde" target="_blank">La Minute IA, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.jls42.org/fr/news/ia-actualites-02-dec-2026" target="_blank">OpenAI ouvre ses agents « dots » à ChatGPT Plus et à l'Espace économique européen</a></h3>
+<div class="meta">OpenAI / jls42 • 02/12/2026</div>
+<p>OpenAI a ouvert le 2 décembre ses « dots », assistants proactifs lancés fin septembre pour les offres Pro et Business Premium, à beaucoup plus d'utilisateurs : déploiement progressif dans ChatGPT Plus, inclusion dans toutes les licences Business et activation par défaut dans Enterprise. L'Espace économique européen, le Royaume-Uni et la Suisse, exclus au lancement, sont désormais concernés. Une vue « Activité » montre ce que l'agent fait, ce qu'il a terminé et ce qu'il surveille en arrière-plan ; avec l'accord de l'utilisateur, il se connecte aux sites pris en charge via le gestionnaire de mots de passe de ChatGPT, un coffre 1Password connecté ou le gestionnaire local, et avec 1Password le mot de passe n'est pas montré au modèle. Le portefeuille ChatGPT Wallet, réservé aux abonnés Pro américains, s'ouvre aux offres Plus et Pro éligibles aux États-Unis dès qu'elles disposent d'un dot. Pour Enterprise, l'accès est sans frais jusqu'au 13 janvier 2027 inclus, la facturation commençant le 14 janvier. Le point de vigilance est le même que pour tout agent proactif : périmètre d'action, journal des décisions et révocation des accès. Billet : <a href="https://www.jls42.org/fr/news/ia-actualites-02-dec-2026" target="_blank">jls42, 02/12/2026</a> ; notes : <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank">OpenAI</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://huggingface.co/blog/qwen4" target="_blank">Alibaba publie Qwen4-35B-A3B : un modèle ouvert multimodal à contexte d'un million de jetons</a></h3>
+<div class="meta">Qwen / Hugging Face / The Decoder • 04/12/2026</div>
+<p>Alibaba a publié le 4 décembre Qwen4-35B-A3B, premier modèle ouvert de la série Qwen4, sous licence Apache 2.0. L'architecture est un mélange d'experts multimodal de 35 milliards de paramètres principaux, dont environ 3,8 milliards actifs par jeton, auxquels s'ajoutent quelque 20,5 milliards de paramètres d'embeddings n-gram par couche, soit environ 56 milliards au total. Le modèle accepte nativement texte, image et vidéo, avec une fenêtre de contexte d'un million de jetons, et il est pris en charge dès le premier jour par transformers, llama.cpp, vLLM, SGLang, MLX et Ollama. D'après Artificial Analysis, il obtient 25 points à l'Indice d'intelligence, le meilleur score pour un modèle de moins de 150 milliards de paramètres, et The Decoder chiffre son coût à environ 0,55 dollar par tâche, six fois moins que Qwen3.8-27B. La nuance importante : le gain de vitesse vient de l'activation creuse, pas d'une réduction du coût mémoire, et les 56 milliards de paramètres totaux imposent de dimensionner correctement la machine avant de promettre du « local » sur un portable. Article : <a href="https://huggingface.co/blog/qwen4" target="_blank">Hugging Face, 04/12/2026</a> ; analyse : <a href="https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor" target="_blank">The Decoder, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.strategies.fr/actualites/culture-tech/LQ7030538C/les-ia-des-entreprises-nouvelle-cible-des-hackers.html" target="_blank">Les attaques contre les IA d'entreprise ont été multipliées par neuf en six mois, selon AWS</a></h3>
+<div class="meta">Stratégies / AFP / AWS • 03-04/12/2026</div>
+<p>Une étude publiée le 3 décembre par Amazon Web Services, à partir de faux serveurs installés sur Internet pour attirer et observer les attaquants, mesure une progression des tentatives de piratage visant les programmes d'IA des entreprises : 700 000 au premier trimestre, 6,2 millions au troisième, soit neuf fois plus en six mois. Les attaques contre les autres cibles — sites, objets connectés, applications — n'ont progressé que de 80 % sur la même période. Sur l'un des leurres, un programme d'IA a enchaîné une centaine d'actions en treize minutes sans erreur, en comprenant seul le fonctionnement de systèmes inventés pour l'occasion ; il lui a fallu 348 millisecondes pour utiliser son premier système, plus vite qu'un humain ne peut lire. Eric Brandwine, ingénieur sécurité chez AWS, souligne que les failles exploitées restent « traditionnelles » : ce qui change, c'est la vitesse et la capacité. L'étude cite aussi le sabotage des frigos de quelque 700 supermarchés français mi-octobre, attribué par Paris à l'Iran, et rappelle que l'Établissement français du sang n'a perdu aucun stock début novembre grâce à des alarmes de température. Article : <a href="https://www.strategies.fr/actualites/culture-tech/LQ7030538C/les-ia-des-entreprises-nouvelle-cible-des-hackers.html" target="_blank">Stratégies, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.meta.com/blog/meet-muse-charm-the-first-device-made-for-your-muse/" target="_blank">Meta met en vente Muse Charm, un appareil à 299 dollars dédié à son agent</a></h3>
+<div class="meta">Meta / Reuters • 03/12/2026</div>
+<p>Meta a commencé le 3 décembre à vendre Muse Charm, un appareil de poche destiné à son agent Muse, au prix de 299 dollars, dans les boutiques Meta Lab et en série limitée. L'objet, présenté en septembre à Connect, est équipé d'un écran OLED de 2 pouces, d'un bouton à capteur d'empreintes, du Wi-Fi et du Bluetooth, de caméras frontale de 5 mégapixels et arrière de 9 mégapixels, et d'une autonomie allant jusqu'à 24 heures ; il inclut douze mois de service cellulaire 5G Verizon. L'usage est volontairement limité : on appuie, on dit ou on montre ce que l'on veut, et l'agent exécute la tâche sans application ni notification de téléphone. Mark Zuckerberg présente cette gamme comme un pas vers la « superintelligence personnelle », et Muse revendique déjà des millions d'utilisateurs pour prendre des rendez-vous, remplir un panier ou suivre des prix. L'appareil n'est vendu qu'aux États-Unis, pour les 18 ans et plus ; aucune commercialisation européenne n'est annoncée. Annonce : <a href="https://www.meta.com/blog/meet-muse-charm-the-first-device-made-for-your-muse/" target="_blank">Meta, 03/12/2026</a> ; dépêche : <a href="https://www.investing.com/news/stock-market-news/meta-starts-selling-299-muse-charm-ai-device-5064930" target="_blank">Reuters, 03/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3356000_youtube-coupe-une-partie-revenus-des-musiques-generees-par-ia" target="_blank">YouTube exclut les morceaux entièrement générés par IA des revenus d'abonnement</a></h3>
+<div class="meta">YouTube / Frandroid • 04-06/12/2026</div>
+<p>Dans un billet publié le vendredi 4 décembre, YouTube annonce que les titres entièrement générés par IA ne touchent plus rien sur les revenus des abonnements YouTube Premium et YouTube Music : la part de l'abonnement reversée aux ayants droit des morceaux écoutés sort désormais de la répartition pour ces contenus. La plateforme revendiquait en octobre plus de 150 millions d'abonnés Premium et Music. YouTube et YouTube Music vont aussi mettre en avant la musique faite par des humains et freiner la diffusion des morceaux IA de faible qualité, tout en laissant la possibilité d'inclure des titres entièrement IA dans des playlists éditoriales s'ils apportent une approche créative nouvelle. Le dispositif de détection de ressemblance, qui repérait déjà les vidéos générées avec le visage d'un artiste, est étendu à la voix chantée : l'artiste peut demander le retrait ou laisser la vidéo en ligne. La mesure transforme la question de l'IA musicale en question de répartition de valeur, pas seulement d'étiquetage. Article : <a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3356000_youtube-coupe-une-partie-revenus-des-musiques-generees-par-ia" target="_blank">Frandroid, 06/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  </div>
+  <div class="card">
+<div class="card-head" id="zone-synthese"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>1. La souveraineté se déplace du modèle vers le silicium et le calcul</h4><p>Trois annonces de la semaine dessinent la même chaîne : SiPearl et Axelera livrent un serveur dont les accélérateurs valent une A100 de 2020, EFAI mutualise le calcul public et privé de sept pays, et l'État français structure son socle d'IA avec Mistral et un club d'utilisateurs. La souveraineté n'est plus une propriété du modèle mais une capacité d'exécution : puces, mémoire, énergie, réseau et compétences d'exploitation. L'implication concrète pour une DSI est de chiffrer le coût par inférence et la réversibilité de chaque couche, et de ne pas confondre une annonce politique avec une capacité disponible : les premiers serveurs partent cette semaine, la distribution élargie n'arrive qu'en 2027, et la performance reste en retrait de Nvidia.</p><div class="src"><a href="https://www.01net.com/actualites/face-a-nvidia-la-france-et-les-pays-bas-degainent-leur-serveur-dia-souverain.html" target="_blank">https://www.01net.com/actualites/face-a-nvidia-la-france-et-les-pays-bas-degainent-leur-serveur-dia-souverain.html</a> · <a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/leurope-lance-efai-une-initiative-public-prive-historique-pour-faire-progresser-la-recherche-europeenne-en-ia-souveraine" target="_blank">https://www.elysee.fr/emmanuel-macron/2026/12/02/leurope-lance-efai-une-initiative-public-prive-historique-pour-faire-progresser-la-recherche-europeenne-en-ia-souveraine</a> · <a href="https://www.economie.gouv.fr/actualites/un-premier-bilan-positif-pour-le-plan-notre-ia" target="_blank">https://www.economie.gouv.fr/actualites/un-premier-bilan-positif-pour-le-plan-notre-ia</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>2. Le deepfake entre dans le contentieux électoral par la preuve de sa diffusion</h4><p>Le Conseil d'État annule l'élection de Vars non parce que la vidéo était fausse, mais parce qu'elle a été ciblée par SMS et WhatsApp, vue plus de 1 000 fois dans une commune de 600 habitants et qu'elle a fait basculer un scrutin joué à six voix. Le raisonnement déplace la charge de la preuve : il ne suffit plus de démontrer qu'une image est synthétique, il faut documenter sa circulation, ses destinataires et son effet. L'implication pour les campagnes, les plateformes et les régulateurs est de conserver les traces de diffusion et les métadonnées de provenance, et de traiter le marquage prévu par l'article 50 de l'AI Act comme une pièce utile au contentieux, pas comme une formalité.</p><div class="src"><a href="https://www.lemonde.fr/pixels/article/2026/12/04/dans-les-hautes-alpes-une-election-annulee-a-cause-d-un-deepfake_6818295_4408996.html" target="_blank">https://www.lemonde.fr/pixels/article/2026/12/04/dans-les-hautes-alpes-une-election-annulee-a-cause-d-un-deepfake_6818295_4408996.html</a> · <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia" target="_blank">https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>3. L'AI Act se heurte à l'exécution nationale</h4><p>La Commission menace d'engager des procédures d'infraction alors que 17 États membres n'ont pas pleinement mis en œuvre le règlement ni désigné toutes leurs autorités, et qu'un recensement indépendant compte 10 États sur 27 avec des mesures en vigueur. Le calendrier européen est pourtant déjà passé à l'application : interdictions du 2 décembre, marquage des contenus, obligations de transparence. L'implication pour un fournisseur est de cartographier les autorités compétentes pays par pays et de documenter la conformité au-delà du marquage CE ; pour un acheteur, de demander des preuves vérifiables plutôt qu'une déclaration de conformité, car le niveau de contrôle variera fortement selon la juridiction.</p><div class="src"><a href="https://agenceurope.eu/fr/bulletin/article/13997/15/ai-act-henna-virkkunen-presse-les-pays-de-lue-de-designer-leurs-autorites-nationales-de-controle" target="_blank">https://agenceurope.eu/fr/bulletin/article/13997/15/ai-act-henna-virkkunen-presse-les-pays-de-lue-de-designer-leurs-autorites-nationales-de-controle</a> · <a href="https://www.cybersecuritydatabase.org/fr/reports/ai-act-dora/" target="_blank">https://www.cybersecuritydatabase.org/fr/reports/ai-act-dora/</a> · <a href="https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence" target="_blank">https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>4. L'agent quitte l'écran et devient un objet, avec un périmètre d'action à définir</h4><p>OpenAI ouvre ses dots à Plus et à l'EEE, Meta vend à 299 dollars un appareil entièrement dédié à Muse, et Google met Gemini 4 Live dans ses lunettes le 10 décembre. Le point commun n'est pas le matériel mais le déplacement de l'agent hors de l'application : il agit en arrière-plan, se connecte à des sites avec les identifiants de l'utilisateur et peut payer. L'implication concrète est de traiter ces agents comme des comptes à privilèges : inventaire des accès, journal des actions, révocation, plafonds de dépense et consentement explicite. Sans cela, un appareil de 299 dollars devient un porteur de credentials que personne n'administre.</p><div class="src"><a href="https://www.jls42.org/fr/news/ia-actualites-02-dec-2026" target="_blank">https://www.jls42.org/fr/news/ia-actualites-02-dec-2026</a> · <a href="https://www.meta.com/blog/meet-muse-charm-the-first-device-made-for-your-muse/" target="_blank">https://www.meta.com/blog/meet-muse-charm-the-first-device-made-for-your-muse/</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>5. Les modèles ouverts de taille moyenne deviennent le format du déploiement local</h4><p>Qwen4-35B-A3B offre un contexte d'un million de jetons, du multimodal et environ 3,8 milliards de paramètres actifs pour 56 milliards au total, sous licence Apache 2.0 ; Ollama l'intègre le jour même, vLLM documente un checkpoint FP8 qui tient sur une carte, et The Decoder mesure un coût par tâche six fois inférieur à celui du modèle précédent. Le seuil de faisabilité du « local » baisse, mais la contrainte se déplace vers la mémoire et la quantification. L'implication pour une équipe qui veut sortir du cloud est de tester le modèle sur son propre corpus, de mesurer la latence réelle après quantification et de garder un modèle hébergé comme référence de coût et de qualité.</p><div class="src"><a href="https://huggingface.co/blog/qwen4" target="_blank">https://huggingface.co/blog/qwen4</a> · <a href="https://github.com/ollama/ollama/releases/tag/v0.40.21" target="_blank">https://github.com/ollama/ollama/releases/tag/v0.40.21</a> · <a href="https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor" target="_blank">https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor</a></div></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>La semaine qui s'ouvre est celle des suites administratives. Le <strong>9 décembre</strong>, le club des utilisateurs de Mistral dans l'État tient sa première réunion, pilotée par la DINUM (<a href="https://acteurspublics.fr/articles/letat-lance-son-club-des-utilisateurs-mistral-ai-dans-ladministration/" target="_blank">Acteurs Publics</a>), et le Royaume-Uni doit publier son plan national de cybersécurité, annoncé par Andy Burnham (<a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" target="_blank">GOV.UK</a>). Le <strong>10 décembre</strong>, les lunettes connectées de Google, qui embarquent Gemini 4 Live et Live Translate, arrivent en rayon (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">Google</a>). Côté modèles, Mistral doit publier les poids de Crashtral en <strong>janvier 2027</strong> (<a href="https://mistral.ai/news/mistral-crash-dynamics" target="_blank">Mistral</a>) et Anthropic décidera s'il prolonge le report du pré-entraînement de son prochain modèle (<a href="https://fr.euronews.com/2026/12/01/openai-et-anthropic-plaident-pour-freiner-lia-superintelligente" target="_blank">Euronews</a>). Deux échéances réglementaires encadrent le début d'année : le <strong>8 janvier 2027</strong>, la consultation de la Commission sur les lignes directrices relatives aux contenus intimes non consentis se referme, et Bruxelles doit adopter en janvier ses lignes directrices électorales (<a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/timeline/calendrier-de-mise-en-oeuvre-de-la-legislation-de-lue-sur-lia" target="_blank">calendrier AI Act</a>). Enfin, les organisations encore sur Jira 10.3 ont désormais un problème daté, pas un projet : la fin de support est acquise depuis le 5 décembre, et la migration vers 11.3 doit être testée avec les applications IA avant d'être planifiée (<a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Atlassian</a>).</p></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-focus-mistral"><div class="card-title">🇫🇷 Focus Mistral<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Semaine de rupture pour Mistral : un modèle de fondation physique qui sort du texte, un cloud qui héberge désormais un modèle chinois sur infrastructure européenne, une gamme de transcription enrichie et une mesure froide de l'écart avec la frontière. Quatre mouvements qui disent la même chose — la valeur se déplace vers les charges de travail spécialisées et le contrôle de l'exécution.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://mistral.ai/news/mistral-crash-dynamics" target="_blank">Crashtral : Mistral transpose l'architecture des LLM à la simulation de crash automobile</a></h3>
+<div class="meta">Mistral AI / arXiv • 03/12/2026</div>
+<p>Mistral a dévoilé le 3 décembre Mistral Crash Dynamics, dit Crashtral, son premier modèle de fondation physique et le troisième membre de la famille « Forged » après Timestral et Clipstral. Le modèle prédit en quelques secondes la trajectoire complète d'un véhicule lors d'un choc frontal et généralise la physique du crash d'un véhicule à l'autre, là où une simulation par éléments finis peut demander jusqu'à 24 heures. Il est entraîné sur plus de 40 000 simulations couvrant huit conceptions de véhicules, avec une précision millimétrique sur des crashes jamais vus à l'entraînement selon Mistral, et prédit le déplacement des nœuds, la contrainte de von Mises et la déformation plastique à un pas de cinq millisecondes. La version présentée compte 1,5 milliard de paramètres ; la famille descend jusqu'à 29 et 358 millions. Les poids seront publiés sur Hugging Face en janvier 2027, et l'accès passe d'ici là par une démonstration et des évaluations partenaires : Stellantis évalue le modèle sur ses propres données de crash, Tata Consultancy Services étudie des cas industriels, et Mistral travaille avec BMW et Nvidia. Les limites sont explicites : choc frontal uniquement, véhicules de base publics souvent anciens, pas de véhicules électriques, et le modèle accompagne la simulation et les essais physiques plutôt qu'il ne les remplace. Annonce : <a href="https://mistral.ai/news/mistral-crash-dynamics" target="_blank">Mistral, 03/12/2026</a> ; analyse : <a href="https://forkast.news/mistrals-crashtral-puts-a-physics-model-inside-an-engineering-agent-preview/" target="_blank">Forkast, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.briefia.fr/article/mistral-cloud-accueille-glm-5-4-a-1-4-en-entree" target="_blank">Mistral Cloud héberge GLM-5.4, le modèle chinois de Z.ai, sur son infrastructure européenne</a></h3>
+<div class="meta">Brief IA / Mistral Cloud • 02/12/2026</div>
+<p>Mistral Cloud a mis en ligne GLM-5.4 dès son lancement, à 1,4 dollar par million de jetons en entrée et 4,4 dollars en sortie, avec les entrées déjà en cache facturées 0,14 dollar. Le modèle de Z.ai revendique 750 milliards de paramètres, une fenêtre d'un million de jetons, la prise en charge des images et une architecture « Loop Transformer » conçue pour approfondir le raisonnement sans augmenter le nombre de paramètres. L'accès passe par des points régionaux situés dans l'Union européenne, les données ne sont pas conservées et le service bénéficie d'un débit prioritaire, selon Mistral. Les utilisateurs de GLM-5.3 peuvent migrer sans changer d'API. Le mouvement est stratégique : Mistral transforme son cloud en place de marché de modèles tiers tout en vendant la localisation européenne et les garanties de traitement comme différenciateur. Pour un client, la question devient moins « quel modèle » que « quelles garanties contractuelles accompagnent son hébergement ». Article : <a href="https://www.briefia.fr/article/mistral-cloud-accueille-glm-5-4-a-1-4-en-entree" target="_blank">Brief IA, 02/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive" target="_blank">Voxtral Transcribe 3 : 53 langues, diarisation et biais contextuel pour la transcription</a></h3>
+<div class="meta">Mistral AI • 01/12/2026</div>
+<p>Mistral a publié le 1er décembre le détail technique de Voxtral Transcribe 3 et Voxtral Transcribe Realtime 3, une famille de modèles de reconnaissance vocale présentée comme à l'état de l'art en transcription et en diarisation. La version Small est construite sur Mistral Small 4, la version Mini sur Ministral 3B et permet de transcrire des audios allant jusqu'à 60 minutes pour 0,003 dollar la minute. Les modèles couvrent 53 langues, dont les 22 langues officielles de l'Union européenne et de nombreuses langues asiatiques et indiennes peu dotées, et prennent en charge le biais contextuel par mots-clés ou texte libre, utile pour les vocabulaires métier. Mistral publie aussi en open source son normaliseur multilingue et documente les limites des métriques de diarisation fondées sur le temps, auxquelles il préfère des mesures fondées sur la transcription. Le variant temps réel s'appuie sur un encodeur causal et une tête de détection de fin de tour, pensée pour les agents vocaux. Article : <a href="https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive" target="_blank">Mistral, 01/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3354511_mistral-ai-face-a-openai-google-et-anthropic-marine-le-pen-parle-de-6-a-8-mois-de-retard-voici-ce-que-disent-vraiment-les-chiffres" target="_blank">Le retard de Mistral sur les Américains se mesure entre 6 et 11 mois, selon les référentiels</a></h3>
+<div class="meta">Frandroid / QUELLE IA • 05/12/2026</div>
+<p>Après le débat présidentiel du 4 décembre, Frandroid a vérifié l'affirmation de Marine Le Pen selon laquelle Mistral accuserait « six à huit mois de retard » sur les géants américains. La réponse dépend du thermomètre : Mistral Large 4, présenté en préversion le 6 octobre et téléchargeable le 29 octobre, obtient 85,0 sur l'échelle de QUELLE IA, un niveau que Claude Opus 4.6 avait atteint le 5 février 2026 et que GPT-5.2 frôlait en décembre 2025, soit environ huit à dix mois et demi de décalage ; Artificial Analysis situe l'écart autour de sept mois, l'indice d'Epoch AI à onze mois, et la fourchette crédible s'étend donc de 6 à 11 mois. L'analyse oublie cependant la concurrence chinoise : 11 des 13 modèles qui devancent Large 4 dans les classements viennent de Chine, et Kimi K3 avait franchi la barre des 85 points dès la mi-juillet. En 2026, les modèles fermés américains ont battu neuf fois leur record quand Mistral n'a sorti qu'un seul grand modèle, dix mois après Large 3. La conséquence pour un acheteur est de ne pas confondre retard de benchmark et écart de performance sur ses propres tâches : un modèle plus ancien peut suffire, à condition de mesurer. Article : <a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3354511_mistral-ai-face-a-openai-google-et-anthropic-marine-le-pen-parle-de-6-a-8-mois-de-retard-voici-ce-que-disent-vraiment-les-chiffres" target="_blank">Frandroid, 05/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-java"><div class="card-title">🏢 IA auto-hébergée : Java &amp; Jira<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Rubrique outillage développeur : intégration des LLM côté JVM, assistants et modèles exécutés sur ses propres serveurs, et IA greffée sur une instance Jira/Confluence Data Center. Hors périmètre : Atlassian Cloud et Rovo (sauf comparaison explicite, ici sur la limite Cloud-only de Rovo), les annonces produit Mistral, traitées dans « Focus Mistral », et l'IA de plateforme.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/" target="_blank">Spring AI Agent : des agents typés pour Java et Kotlin, avec JetBrains</a></h3>
+<div class="meta">Spring (blog officiel) • 03/12/2026</div>
+<p>Sébastien Deleuze a présenté le 3 décembre Spring AI Agent, un nouveau projet qui apporte des fondations d'agents typées à Java et Kotlin. Un agent y est défini comme un modèle plus un harnais : le projet ajoute une abstraction Agent<I, O> où l'entrée et la sortie sont des records Java ou des data classes Kotlin, des graphes typés pour composer et orchestrer plusieurs agents, des fonctions de durabilité pour l'entreprise et l'interopérabilité avec le protocole A2A. ChatClientAgent permet d'exposer un ChatClient existant comme un Agent<String, O>, avec sortie structurée lorsque O n'est pas une chaîne. Le projet est développé en collaboration avec JetBrains, qui a apporté son expérience de Koog, et il incube pour quelques mois dans spring-projects-experimental avant une fusion prévue dans Spring AI 3.0 en mai 2027. Pour une équipe qui héberge ses agents sur ses propres serveurs, l'intérêt est double : les contrats sont vérifiés à la compilation, et l'orchestration cesse de reposer sur des chaînes de prompts non testables. Billet : <a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/" target="_blank">Spring, 03/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://github.com/ollama/ollama/releases/tag/v0.40.21" target="_blank">Ollama 0.40.21 : Qwen4-35B-A3B disponible en local, contexte d'un million de jetons</a></h3>
+<div class="meta">Ollama (dépôt GitHub) • 04/12/2026</div>
+<p>Ollama a publié le 4 décembre la version 0.40.21, qui ajoute le support de Qwen4-35B-A3B, le modèle ouvert publié le même jour par Alibaba. Le serveur local expose désormais un modèle multimodal de 35 milliards de paramètres principaux, dont environ 3,8 milliards actifs par jeton, avec un contexte natif d'un million de jetons ; les versions quantifiées permettent de le faire tourner sur une seule carte graphique, et vLLM documente un checkpoint FP8 de 39,7 Go accompagné d'une table n-gram de 20,5 Go en mémoire hôte. La version 0.40.22, encore en préversion, ajoute l'exposition des niveaux d'effort de raisonnement de Qwen4 et accélère Inkling 2 Mini sur Metal. Pour un poste de développement ou un pilote air-gapped, l'intérêt est de pouvoir tester un modèle de contexte long sans dépendre d'un fournisseur cloud ; la limite est matérielle, car les 56 milliards de paramètres totaux et la table d'embeddings imposent de la mémoire et une quantification adaptée. Notes : <a href="https://github.com/ollama/ollama/releases/tag/v0.40.21" target="_blank">Ollama 0.40.21</a> ; recette : <a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" target="_blank">vLLM, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Jira 10.3 LTS : la fin de support est effective depuis le 5 décembre</a></h3>
+<div class="meta">Atlassian • 05/12/2026</div>
+<p>La branche Jira Software 10.3 LTS a atteint sa date de fin de vie le 5 décembre 2026, conformément à la politique d'Atlassian : plus de correctifs de sécurité, de stabilité ou de performance pour les instances restées sur cette version. Un dernier correctif, 10.3.29, est bien sorti le 1er décembre, mais il ne prolonge pas le support. La voie de migration est la branche 11.3 LTS, supportée jusqu'au 3 décembre 2027 et dont le dernier correctif, 11.3.15, date du 2 décembre ; Jira 11.3 impose Java 21, retire le support de JDK 17 et de plusieurs bases de données, et nécessite une réindexation complète. Pour une instance Data Center qui greffe de l'IA, la migration doit intégrer la compatibilité des applications : AI for Jira 3.0.11 déclare prendre en charge Jira Data Center 11.0.0 à 11.3.15, et le serveur communautaire mcp-atlassian 0.24.8 gère Jira Server et Data Center via un jeton personnel. La règle de fond ne change pas : Rovo reste réservé au Cloud, et l'échéance de fin de vie de l'ensemble des produits Data Center reste fixée au 28 mars 2029. Notes : <a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Jira 11.3.x</a> ; politique : <a href="https://www.atlassian.com/software/jira/download-archives" target="_blank">Atlassian</a> ; apps : <a href="https://marketplace.atlassian.com/apps/1234138/ai-for-jira/version-history" target="_blank">AI for Jira</a> ; MCP : <a href="https://github.com/sooperset/mcp-atlassian/releases" target="_blank">mcp-atlassian</a>.</p>
+</div>
+</div>
+</div>
+  <footer>
+    <p>Généré le 7 décembre 2026 par Hermes (veille IA global). Template moderne inline (dark theme, KPIs, cartes responsive). Fichiers : veille-IA-2026-12-07.md + .html</p>
+    <p>Corpus : 14 articles d'actualité (France 5 / Europe 3 / Monde 6) + 4 articles Focus Mistral + 3 entrées Java &amp; Jira. Fenêtre 01/12 → 07/12/2026. Dates de publication vérifiées sur chaque page source.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  function cible_de(h){ return h === HAUT ? null : document.getElementById(h.slice(1)); }
+  function marge(){                                   /* hauteur réelle de la barre, + air */
+    var b = document.getElementById('veille-toc');
+    return (b ? Math.round(b.getBoundingClientRect().height) : 52) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {   /* le moteur a ramené la page : on rejoue */
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest ? e.target.closest('a.retour-haut, #veille-toc a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {                                          /* appui ou balayage ? */
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;     /* balayage : on laisse la page défiler */
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    var c = cible_de(h);
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);          /* après un éventuel rappel de focus */
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative}
+.cp-btn{position:absolute;top:10px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:34px}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
