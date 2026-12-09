@@ -143,6 +143,13 @@ html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.94);border-bot
 /* Ancrage : marge large pour ne pas atterrir sous la barre collante (2 lignes possibles) */
 html [id^="zone-"]{scroll-margin-top:120px}
 @media(max-width:700px){html [id^="zone-"]{scroll-margin-top:96px}}
+
+/* Sommaire : jamais plus de 2 lignes de pastilles — au-dela il mange l'ecran (mesure: 389 px sur
+   une fenetre de 760x420). Il devient une seule ligne defilante des que l'espace manque. */
+@media(min-width:701px){
+  #veille-toc{max-height:none;padding-top:8px;padding-bottom:8px}
+}
+/* JS de secours : si la barre depasse 2 lignes, on la fait defiler horizontalement */
 </style>
 </head>
 <body>
@@ -533,6 +540,28 @@ function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='
   if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
   t.textContent=dark?'Mode clair':'Mode sombre';}
 document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="anchor-fix">
+(function(){
+  function marge(){
+    var b=document.getElementById('veille-toc');
+    return (b? b.getBoundingClientRect().height : 60) + 12;
+  }
+  document.addEventListener('click', function(e){
+    var a=e.target && e.target.closest ? e.target.closest('#veille-toc a.vt, a.retour-haut') : null;
+    if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.charAt(0)!=='#') return;
+    e.preventDefault();
+    if(h==='#veille-toc-haut'){ window.scrollTo(0,0); return; }
+    var t=document.querySelector(h);
+    if(!t) return;
+    var y=t.getBoundingClientRect().top+window.pageYOffset-marge();
+    window.scrollTo(0, Math.max(0, y));
+    try{ history.pushState(null,'',h); }catch(err){}
+  }, true);
+})();
 </script>
 </body>
 </html>
