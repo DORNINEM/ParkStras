@@ -150,6 +150,13 @@ html [id^="zone-"]{scroll-margin-top:120px}
   #veille-toc{max-height:none;padding-top:8px;padding-bottom:8px}
 }
 /* JS de secours : si la barre depasse 2 lignes, on la fait defiler horizontalement */
+
+/* SOMMAIRE : une seule ligne defilante sur TOUS les ecrans. Mesure du 9/12 : avec 11 pastilles
+   et un flex-wrap, la barre collante montait a 385 px de haut sur une fenetre de 756x421, soit
+   92 % de la hauteur visible, et masquait le contenu ancre. Une seule ligne = jamais ce probleme. */
+#veille-toc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;max-height:none}
+#veille-toc::-webkit-scrollbar{display:none}
+#veille-toc .vt{flex:0 0 auto}
 </style>
 </head>
 <body>
