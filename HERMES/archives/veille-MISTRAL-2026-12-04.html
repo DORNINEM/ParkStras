@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Mistral AI · 4 décembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+    :root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --radius:18px;
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+    .wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
+    h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
+    h1::after{content:'';display:block;width:120px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent),transparent)}
+    header p{margin:6px 0 0;color:var(--muted)}
+    time{color:var(--accent-2);font-weight:600;white-space:nowrap}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi .value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+    .kpi-click{cursor:pointer;transition:border-color .2s,transform .15s}
+    .kpi-click:hover{border-color:rgba(64,220,255,.55);transform:translateY(-2px)}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+    .pill{border-radius:999px;padding:6px 14px;font-size:.85rem;border:1px solid var(--border)}
+    .pill.blue{background:rgba(64,220,255,.12);border-color:rgba(64,220,255,.4)}
+    .pill.green{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+    .pill.amber{background:rgba(255,179,71,.12);border-color:rgba(255,179,71,.4)}
+    .synthese{background:linear-gradient(90deg,rgba(64,220,255,.10),rgba(64,220,255,.02));border:1px solid rgba(64,220,255,.35);border-radius:var(--radius);padding:14px 18px;margin:16px 0 8px}
+    .synthese strong{color:var(--accent)}
+    .section-title{margin:34px 0 4px;color:var(--accent);font-size:1.35rem;letter-spacing:.5px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+    .card{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card-head{padding:12px 18px;border-bottom:1px solid var(--border)}
+    .card-title{font-weight:700;letter-spacing:.3px}
+    .card-body{padding:8px 18px 14px}
+    .item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .item:last-child{border-bottom:none}
+    .item h3{margin:0 0 4px;font-size:1.02rem}
+    .item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(64,220,255,.5)}
+    .item h3 a:hover{color:var(--accent)}
+    .meta{font-size:.8rem;color:var(--accent-2);margin-bottom:6px;letter-spacing:.03em}
+    .item p{margin:0;color:var(--muted)}
+    .jalons{margin:0;padding-left:20px;color:var(--muted)}
+    .jalons li{margin:9px 0}
+    .jalons b{color:var(--accent-2)}
+    .jalons a{color:var(--accent);text-decoration:none}
+    .jalons a:hover{text-decoration:underline}
+    .weak .w-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .weak .w-item:last-child{border-bottom:none}
+    .weak .w-item p{margin:0 0 6px;color:var(--muted)}
+    .weak .w-item p strong{color:var(--ink)}
+    .weak .w-item ul{margin:0;padding-left:18px}
+    .weak .w-item li{font-size:.8rem;word-break:break-all;margin:3px 0}
+    .weak .w-item li a{color:var(--accent);text-decoration:none}
+    .weak .w-item li a:hover{text-decoration:underline}
+    .tarifs{background:linear-gradient(90deg,rgba(255,179,71,.10),rgba(64,220,255,.03));border:1px solid rgba(255,179,71,.35);border-radius:var(--radius);padding:14px 18px;margin:24px 0 8px}
+    .tarifs h2{margin:0 0 8px;color:var(--accent-2);font-size:1.25rem;letter-spacing:.5px}
+    .tarifs p{margin:6px 0;color:var(--muted)}
+    .tarifs ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+    .tarifs li{margin:7px 0}
+    .tarifs b, .tarifs strong{color:var(--ink)}
+    .illus{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .illus img{display:block;width:100%;height:auto}
+    .illus figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:rgba(15,23,42,.6)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:26px}
+    footer p{margin:4px 0}
+    footer a{color:var(--accent);text-decoration:none}
+    .zone-flash{box-shadow:0 0 0 2px var(--accent),var(--shadow);transition:box-shadow .3s}
+    @media (max-width:700px){
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#f3f4f6);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#40dcff;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,#veille-audio-banner .vab-ico{animation:none;}}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ padding:10px 160px 10px 18px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.92);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.14em;
+ text-transform:uppercase;opacity:.55;margin-right:4px;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;animation:vtGlow 2.6s ease-in-out infinite;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+@keyframes vtGlow{0%,100%{box-shadow:0 0 4px rgba(64,220,255,.18);}50%{box-shadow:0 0 14px rgba(64,220,255,.45);}}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+/* Ancre du sommaire : une VRAIE boîte (1 px, invisible) et non un span vide — certains moteurs
+   ignorent le défilement vers un élément sans boîte. */
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+/* sous la barre collante : sans cela, le titre visé arrive caché derrière elle */
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+/* TÉLÉPHONE : la barre tient sur UNE ligne et se balaie du doigt. Sans cela les pastilles
+   passent à la ligne (mesuré le 27/11/2026, écran 390 × 844 : 5 lignes, 229 px de haut, soit
+   27 % de l'écran) et, comme la barre est collante, elle ne s'efface jamais pour rendre la
+   place. Une seule ligne, défilante horizontalement, garde le sommaire accessible et discret. */
+@media (max-width:700px){
+  /* Le bouton de thème est FIXE en haut à droite (124 px de large sur un écran de 390 px) et
+     se superposait à la barre : les appuis à droite tombaient dessus au lieu de la pastille —
+     d'où « sur mon Safari mobile le bloc du sommaire ne défile pas ». On lui réserve sa place
+     dans la barre (comme les 160 px du bureau) et on le réduit à son icône. */
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  #veille-toc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+   scrollbar-width:none;padding:7px 64px 7px 10px;margin-bottom:10px;}
+  #veille-toc::-webkit-scrollbar{display:none}
+  #veille-toc a.vt{flex:0 0 auto;font-size:.76rem;padding:6px 11px;}
+  #veille-toc .vt-lab{font-size:.66rem;margin-right:2px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc a.vt{animation:none;}}
+</style></head>
+<body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><span class="vt-lab">Sommaire</span><a class="vt" href="#zone-france-2">🇫🇷 France</a><a class="vt" href="#zone-europe-monde">🌍 Europe & Monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">💼 Usages & cas d'usage entreprises</a><a class="vt" href="#zone-prospective-2">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">💰 Tarifs du moment</a></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-04.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;}
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🇫🇷 Veille Mistral AI</h1>
+      <p>France · Europe &amp; Monde · Usages entreprises</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
+      <p>Fenêtre : 27 novembre – 4 décembre 2026 · 12 articles · sources France / Europe / Monde</p>
+    </div>
+    <time datetime="2026-12-04">4 décembre 2026</time>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi kpi-click" onclick="jumpTo('zone-france')"><div class="label">🇫🇷 France</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-europe')"><div class="label">🌍 Europe &amp; Monde</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-usages')"><div class="label">💼 Usages entreprises</div><div class="value">4</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">📰 12 articles</span>
+    <span class="pill green">📅 04/12/2026</span>
+    <span class="pill amber">🪟 Fenêtre 27/11–04/12/2026</span>
+    <span class="pill">📡 5 signaux faibles</span>
+  </div>
+
+  <div class="synthese">
+    <p><strong>Synthèse.</strong> la semaine marque un changement d'échelle politique. Réunis à l'Élysée le 2 décembre, huit industriels européens — Airbus, ASML, BMW, Ericsson, Mistral, Nokia, SAP et Siemens — ont lancé cinq chantiers communs, dont une infrastructure de calcul de 1 GW portée avec ASML et l'IA de la prochaine génération d'avions avec Airbus et l'ESA ; l'Élysée chiffre l'ensemble à <strong>150 Md€ de PIB européen par an</strong> à l'horizon 2030-2035, appuyés par 80 entreprises et 30 projets représentant plus de 3 Md€. Le même jour, sept États et la Commission lançaient <strong>EFAI</strong>, laboratoire public-privé de recherche doté de plus d'1 Md€. Sur le terrain industriel, Mistral publie <strong>Crashtral</strong>, son premier modèle de physique, que Stellantis évalue sur ses propres données de crash, et ouvre son cloud au modèle chinois <strong>GLM-5.4</strong> le jour de sa sortie — la tension entre souveraineté affichée et dépendance aux modèles tiers reste entière. Côté produits, <strong>Voxtral Transcribe 3</strong> (53 langues, 4,0 % d'erreur) et les agents managés de Studio poursuivent la descente vers les usages.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="zone-france">
+      <div class="card-head" id="zone-france-2"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.franceinfo.fr/internet/intelligence-artificielle/huit-geants-industriels-europeens-s-engagent-sur-des-projets-pour-gagner-la-course-a-l-ia-annonce-emmanuel-macron_8311716.html" target="_blank" rel="noopener">À l'Élysée, huit industriels européens s'allient autour de Mistral pour accélérer l'IA du continent</a></h3>
+          <div class="meta">franceinfo (avec AFP) • 02/12/2026</div>
+          <p>Le 2 décembre, <strong>Emmanuel Macron</strong> et le Premier ministre néerlandais <strong>Rob Jetten</strong> ont réuni à l'Élysée les dirigeants de la <strong>Tech Creators Coalition</strong> : <strong>Airbus, ASML, BMW, Ericsson, Mistral, Nokia, SAP et Siemens</strong>. Cinq chantiers communs en sont sortis : une infrastructure européenne de calcul et de cloud portée par <strong>Mistral et ASML</strong> (1 GW à l'horizon 2029, premières capacités dès 2028), de grands centres de conception de puces, l'IA de l'<strong>IA physique</strong> pour l'automobile et la robotique, des agents pour l'industrie, et la conception des <strong>prochains avions bas carbone</strong> avec Airbus et l'ESA.</p>
+          <p>La présidence française évalue l'ensemble à <strong>« jusqu'à 150 milliards d'euros de PIB européen supplémentaire par an »</strong> à l'horizon 2030-2035. Aucun montant engagé n'est en revanche attaché aux cinq chantiers : la coalition fixe des directions et un calendrier, pas un budget. Pour Mistral, l'opération vaut surtout comme <strong>légitimation industrielle</strong> : le laboratoire n'est plus seulement le champion français soutenu par l'État, il devient le fournisseur de modèles d'un cartel d'industriels européens.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.elysee.fr/admin/upload/default/0001/21/275b8faaf5fbbb7a3e2cf6c804aa8f65682c0487.pdf" target="_blank" rel="noopener">80 entreprises, 30 projets et plus de 3 Md€ : l'écosystème derrière la coalition</a></h3>
+          <div class="meta">Élysée (dossier de presse) • 02/12/2026</div>
+          <p>Derrière les huit signataires, le dossier de presse de l'Élysée recense <strong>80 entreprises et une trentaine de projets pour plus de 3 milliards d'euros</strong> présentés le même jour. Les huit groupes de la coalition pèsent ensemble <strong>417 Md€ de chiffre d'affaires, 40 Md€ de R&amp;D, près d'un million d'emplois et plus de 200 000 brevets</strong>.</p>
+          <p>Le pack détaille aussi les briques : <strong>Orange, Deutsche Telekom, Telefónica et Vodafone</strong> travaillent sur des services communs ; <strong>SiPearl</strong> et <strong>Axelera AI</strong> préparent un serveur associant un processeur français et un accélérateur IA néerlandais. Côté financement, l'Élysée cite le <strong>Scaleup Europe Fund</strong> piloté par <strong>EQT</strong> (cible de 5 Md€) et un fonds européen de compétitivité que Macron a appelé de ses vœux à <strong>50 Md€</strong>.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://alliancy.fr/transformations-numeriques/emmanuel-macron-presse-les-entreprises-dadopter-lia-sans-cesser-dembaucher-des-juniors-6677ee7c-227d-49fb-a501-6c52afb17660" target="_blank" rel="noopener">Adopt AI au Grand Palais : 20 000 participants, Macron presse les entreprises d'adopter l'IA sans sacrifier les juniors</a></h3>
+          <div class="meta">Alliancy • 03/12/2026</div>
+          <p>Le sommet <strong>Adopt AI</strong>, organisé les 3 et 4 décembre au <strong>Grand Palais</strong> devant <strong>20 000 participants</strong>, a servi de caisse de résonance à la séquence de l'Élysée. <strong>Emmanuel Macron</strong> y a pressé les entreprises françaises d'adopter l'IA <strong>sans cesser de recruter des juniors</strong>, en réponse aux craintes d'un assèchement de l'emploi débutant — argument repris dans la veille RH de la semaine.</p>
+          <p>Mistral y occupait <strong>trois sessions</strong>, dont une table ronde avec <strong>Capgemini</strong> sur l'IA souveraine dans l'aéronautique. L'Élysée a par ailleurs utilisé l'engagement d'<strong>ASML</strong> au capital de Mistral comme preuve du partenariat franco-néerlandais — un actionnaire industriel présenté comme le socle du projet de calcul commun.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.actuia.com/veille/2026-11-28/#breve-6874" target="_blank" rel="noopener">La Banque des Territoires finance des assistants IA métier coconstruits sur Mistral</a></h3>
+          <div class="meta">ActuIA • 28/11/2026</div>
+          <p>La <strong>Banque des Territoires</strong> et <strong>Les Interconnectés</strong> ont ouvert le <strong>25 novembre</strong> un appel à manifestation d'intérêt pour doter les collectivités d'<strong>assistants IA métier</strong>. Huit défis sont proposés, dont <strong>quatre assistants</strong> à coconstruire ; <strong>Mistral</strong> est désigné <strong>opérateur unique de l'IA Factory</strong> du dispositif, avec Numspot et Sopra Steria dans l'écosystème d'exécution. Clôture des candidatures : <strong>mi-mars 2027</strong>.</p>
+          <p>Le montage est révélateur d'une méthode : plutôt que d'acheter des licences, les collectivités cofinancent le développement d'outils sur mesure, hébergés en France. C'est le même schéma que le club des utilisateurs de l'État (voir plus bas) — l'administration devient <strong>prescripteur et co-développeur</strong>, pas seulement client.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="zone-europe">
+      <div class="card-head" id="zone-europe-monde"><div class="card-title">🌍 Europe & Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://actualite.challenges.fr/entreprise/tech-numerique/macron-convaincu-que-lue-peut-gagner-la-course-a-lia-huit-geants-europeens-vont-collaborer-sur-des-projets-tech-mistral-a-lhonneur_647363" target="_blank" rel="noopener">ASML a mis 1,3 Md€ puis 3 Md€ dans Mistral et veut bâtir le calcul européen avec lui</a></h3>
+          <div class="meta">Challenges • 03/12/2026</div>
+          <p>Devant les dirigeants réunis à l'Élysée, <strong>Emmanuel Macron</strong> a chiffré publiquement l'engagement d'<strong>ASML</strong> : « quelque <strong>1,3 milliard d'euros</strong> » investis « l'année dernière », puis <strong>3 milliards d'euros en septembre</strong>, <strong>Scaleup Europe Fund</strong> compris. Le premier montant correspond à la part du néerlandais dans la Série C de 1,7 Md€, qu'il avait menée en septembre 2025 ; le second au tour de 3 Md€ clos en septembre 2026, conduit par <strong>Samsung</strong>.</p>
+          <p>Le projet commun va plus loin qu'un investissement : <strong>ASML et Mistral portent ensemble une infrastructure de calcul et de cloud de 1 GW à l'horizon 2029</strong>, détenue et exploitée par des acteurs européens, avec <strong>Nokia</strong> pour la connectivité. L'actionnaire devient fournisseur de capacité — et le calculateur devient le produit.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="http://www.frenchweb.fr/breaking-news/efai-l-europe-veut-mutualiser-le-calcul-pour-inventer-les-prochaines-architectures-d-ia/a152d08f-f5c1-46c5-b664-c2c664d3de36" target="_blank" rel="noopener">EFAI : sept pays et 800 M€ privés pour un laboratoire européen d'IA publique-privée</a></h3>
+          <div class="meta">FrenchWeb (d'après l'Élysée) • 02/12/2026</div>
+          <p>La <strong>Finlande, la France, l'Allemagne, l'Italie, le Luxembourg, les Pays-Bas et la Pologne</strong>, avec la Commission européenne, ont lancé le 2 décembre à Paris l'<strong>European Future AI Initiative (EFAI)</strong> : un laboratoire de recherche <strong>ouvert, à but non lucratif</strong>, chargé d'explorer les architectures d'après les grands modèles de langage — modèles du monde physique, environnements de simulation.</p>
+          <p>La première phase mobilise <strong>plus d'1 Md€</strong>, dont <strong>800 M€ d'engagements privés sur cinq ans</strong> (<strong>AMD</strong>, <strong>Schwarz Digits</strong>), auxquels s'ajoutent <strong>100 millions d'heures GPU par an pendant cinq ans</strong> sur les infrastructures publiques des États. Le laboratoire prendra la forme d'une <strong>société européenne</strong> dont le consortium public (EDIC) sera actionnaire ; les prochains contributeurs seront annoncés au <strong>démarrage des opérations, au deuxième trimestre 2027</strong> — et non fin 2026 comme certaines reprises l'ont écrit.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://mistral.ai/fr/news/glm-5-4/" target="_blank" rel="noopener">GLM-5.4 de Z.ai débarque sur Mistral Cloud le jour de sa sortie</a></h3>
+          <div class="meta">Mistral AI • 02/12/2026</div>
+          <p>Mistral a mis en ligne <strong>GLM-5.4</strong>, le modèle du laboratoire chinois <strong>Z.ai</strong>, sur son propre cloud <strong>le jour de sa publication</strong>, servi depuis son infrastructure européenne. Tarifs affichés : <strong>1,40 $ /M de tokens en entrée</strong>, <strong>0,14 $/M</strong> en cache et <strong>4,40 $/M en sortie</strong>, avec un contexte d'<strong>1 million de tokens</strong>.</p>
+          <p>L'opération n'est pas une première — Mistral hébergeait déjà GLM 5.3 Flash — mais son calendrier interroge l'argument souverain : le même jour, <strong>SFEIR</strong> publiait une analyse demandant si un <strong>endpoint européen suffit à faire de la souveraineté</strong>. Réponse de l'intéressé : oui pour la résidence des données, non pour la maîtrise du modèle — le poids et l'entraînement restent chinois.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://mistral.ai/fr/news/voxtral-transcribe-3-tech-deep-dive/" target="_blank" rel="noopener">Voxtral Transcribe 3 : 53 langues dont 22 de l'UE, 4,0 % d'erreur, 0,0035 $ la minute</a></h3>
+          <div class="meta">Mistral AI • 01/12/2026</div>
+          <p>Mistral a publié le 1er décembre la fiche technique de <strong>Voxtral Transcribe 3</strong>, sa nouvelle famille de transcription audio : <strong>53 langues</strong>, dont <strong>22 langues officielles de l'Union européenne</strong>, et un taux d'erreur de <strong>4,0 % sur FLEURS</strong> pour la version Small, contre <strong>14,9 %</strong> annoncés pour Whisper large-v3.</p>
+          <p>Le prix reste l'argument massue : <strong>0,0035 $ la minute</strong> pour la version Mini, <strong>0,008 $ la minute</strong> en temps réel. Le multilinguisme européen devient un argument commercial explicite — transcription de réunions, sous-titrage, conformité — dans un marché où les modèles américains restent plus faibles sur les langues à faibles ressources.</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-04-1.png" alt="Salle de calcul européenne la nuit : allées de baies serveurs éclairées en cyan, flux de données ambre, silhouette d'un bâtiment industriel au fond" loading="lazy"><figcaption>🌍 Europe — la coalition du 2 décembre fait du calcul le cœur du projet : 1 GW visé avec ASML, premières capacités en 2028 (illustration)</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card" id="zone-usages">
+      <div class="card-head" id="zone-usages-cas-d-usage-entreprises"><div class="card-title">💼 Usages & cas d'usage entreprises<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://acteurspublics.fr/articles/letat-lance-son-club-des-utilisateurs-mistral-ai-dans-ladministration/" target="_blank" rel="noopener">L'État crée son « club » des utilisateurs de Mistral : 39 000 agents actifs en novembre</a></h3>
+          <div class="meta">Acteurs Publics • 03/12/2026</div>
+          <p>La <strong>Dinum</strong> structure un <strong>club des utilisateurs de Mistral AI</strong> dans l'administration. Les chiffres publiés donnent la mesure du déploiement : <strong>39 000 utilisateurs actifs en novembre</strong> sur l'<strong>Assistant IA de l'État</strong>, et <strong>80 000 agents</strong> l'ayant testé depuis juin 2026.</p>
+          <p>La première réunion est fixée au <strong>9 décembre</strong>, autour de trois chantiers : <strong>cybersécurité</strong>, <strong>contentieux de masse</strong> et <strong>fraude</strong>. Le club transforme un contrat de fourniture en <strong>communauté de pratique</strong> — avec ce que cela suppose de dépendance : plus les administrations codéveloppent leurs agents sur un même modèle, plus le coût de sortie augmente.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://mistral.ai/fr/news/mistral-crash-dynamics/" target="_blank" rel="noopener">Crashtral : Stellantis premier partenaire, un crash simulé en quelques secondes</a></h3>
+          <div class="meta">Mistral AI • 03/12/2026</div>
+          <p>Mistral a présenté le 3 décembre <strong>Mistral Crash Dynamics</strong> (« Crashtral »), son <strong>premier modèle de physique</strong> et la suite de la famille « Forged ». Entraîné sur <strong>40 000 simulations de crash de véhicules complets sur huit modèles</strong>, il prédit en <strong>quelques secondes</strong> la déformation d'une structure lors d'un choc frontal — un calcul qui demande des heures, voire 24 heures, sur un cluster HPC classique.</p>
+          <p>La plus grande version (<strong>1,5 milliard de paramètres</strong>) devance de <strong>2,7 %</strong> (déplacement) et <strong>4,8 %</strong> (déformation plastique) des modèles spécialisés par véhicule, et s'adapte à un camion inconnu avec <strong>44 simulations contre 108</strong>. <strong>Stellantis</strong> évalue le modèle sur ses propres données de crash ; les poids seront publiés sur Hugging Face en <strong>janvier 2027</strong>. Limite assumée : seuls les chocs frontaux sont couverts, et le modèle prédit la déformation, pas les blessures.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.actu.ai/crashtral-mistral-ai-simulation-crash-automobile-stellantis-80210.html" target="_blank" rel="noopener">Tata Consultancy Services étudie Crashtral pour les workflows d'ingénierie crash</a></h3>
+          <div class="meta">actu.ai • 03/12/2026</div>
+          <p>Au-delà de Stellantis, <strong>Tata Consultancy Services (TCS)</strong> « explore une collaboration » avec Mistral pour évaluer Crashtral via des <strong>études de faisabilité</strong> sur les workflows industriels de simulation de crash. Le groupe indien de services serait le premier intégrateur à porter le modèle chez des constructeurs tiers.</p>
+          <p>actu.ai souligne les limites de la préversion : périmètre restreint au <strong>choc frontal contre barrière rigide</strong>, maillages d'entraînement plus grossiers que les standards de l'industrie, résultats <strong>non encore reproduits indépendamment</strong>. C'est précisément ce que la publication des poids doit permettre à partir de janvier 2027 — et ce qui décidera de l'usage réel en production.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.capgemini.com/fr-fr/actualites/evenements/adopt-ai/" target="_blank" rel="noopener">Capgemini et Mistral : ce que veut dire « IA souveraine » dans l'aéronautique</a></h3>
+          <div class="meta">Capgemini (session Adopt AI) • 03/12/2026</div>
+          <p>À Adopt AI, <strong>Marion Gardais</strong> (Capgemini) et <strong>Charles Beneteau</strong> (VP Revenue France, Mistral) ont confronté la notion d'IA souveraine à un cas concret : une industrie <strong>certifiante</strong>, où les données critiques et les savoir-faire ne peuvent pas sortir du périmètre de l'entreprise.</p>
+          <p>La session reste éditoriale — <strong>aucun cas chiffré ni client nommé</strong> — mais elle fixe le vocabulaire du marché : souveraineté des <strong>données</strong>, des <strong>modèles</strong> et des <strong>traces d'audit</strong>, dans des environnements où un régulateur peut demander des comptes. À rapprocher du projet Airbus + Mistral + ESA annoncé le 2 décembre (six applications prioritaires en 2027).</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-04-2.png" alt="Atelier d'ingénierie automobile : maillage lumineux d'une carrosserie en filaments cyan, ingénieurs en silhouette devant des écrans, accents ambre" loading="lazy"><figcaption>💼 Usages — Crashtral ramène la simulation de crash de plusieurs heures à quelques secondes, du premier dessin au prototype (illustration)</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="zone-prospective-2">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="card" id="zone-prospective">
+    <div class="card-body">
+      <p style="margin:6px 0 10px;color:var(--muted)">Jalons cités dans les articles et signaux de cette édition (aucun élément ajouté) :</p>
+      <ul class="jalons">
+        <li><b>Court terme — 9 décembre 2026 :</b> première réunion du <strong>club des utilisateurs de Mistral</strong> de l'État (Dinum) sur cybersécurité, contentieux de masse et fraude (<a href="https://acteurspublics.fr/articles/letat-lance-son-club-des-utilisateurs-mistral-ai-dans-ladministration/" target="_blank" rel="noopener">acteurspublics.fr</a>).</li>
+        <li><b>Moyen terme — janvier 2027 :</b> publication des <strong>poids de Crashtral</strong> sur Hugging Face, puis affinage via Mistral Forge (<a href="https://mistral.ai/fr/news/mistral-crash-dynamics/" target="_blank" rel="noopener">mistral.ai</a>).</li>
+        <li><b>Moyen terme — T2 2027 :</b> démarrage des opérations d'<strong>EFAI</strong> et annonce des prochains contributeurs publics et privés (<a href="http://www.frenchweb.fr/breaking-news/efai-l-europe-veut-mutualiser-le-calcul-pour-inventer-les-prochaines-architectures-d-ia/a152d08f-f5c1-46c5-b664-c2c664d3de36" target="_blank" rel="noopener">www.frenchweb.fr</a>).</li>
+        <li><b>Long terme — 2028-2029 :</b> premières capacités du projet de calcul <strong>Mistral + ASML</strong> (1 GW visé pour 2029) ; six applications aéronautiques prioritaires en 2027 avec Airbus et l'ESA (<a href="https://www.elysee.fr/admin/upload/default/0001/21/275b8faaf5fbbb7a3e2cf6c804aa8f65682c0487.pdf" target="_blank" rel="noopener">www.elysee.fr</a>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="zone-signaux-faibles">📡 Signaux faibles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="card weak" id="zone-signaux">
+    <div class="card-body">
+      <div class="w-item">
+        <p><strong>1. Le politique devient coproducteur de la feuille de route.</strong> Cinq chantiers, un objectif de PIB, un fonds : la coalition de l'Élysée aligne la feuille de route de R&amp;D de Mistral sur les priorités industrielles des États. Le risque n'est plus réglementaire, il est stratégique — un changement de majorité peut défaire ce qui a été annoncé.</p>
+        <ul>
+          <li><a href="https://www.franceinfo.fr/internet/intelligence-artificielle/huit-geants-industriels-europeens-s-engagent-sur-des-projets-pour-gagner-la-course-a-l-ia-annonce-emmanuel-macron_8311716.html" target="_blank" rel="noopener">www.franceinfo.fr</a></li>
+        </ul>
+      </div>
+      <div class="w-item">
+        <p><strong>2. Un modèle chinois hébergé le jour de sa sortie, sans commentaire sur la souveraineté.</strong> GLM-5.4 servi sur Mistral Cloud dès sa publication pose une question que ni le communiqué ni la page produit ne traitent : que reste-t-il de l'argument souverain quand le poids est chinois et seule l'inférence est européenne ?</p>
+        <ul>
+          <li><a href="https://mistral.ai/fr/news/glm-5-4/" target="_blank" rel="noopener">mistral.ai</a></li>
+        </ul>
+      </div>
+      <div class="w-item">
+        <p><strong>3. La physique, nouveau champ de bataille.</strong> Après Timestral et Clipstral, Crashtral attaque un terrain occupé par Dassault Systèmes : la simulation d'ingénierie. Le modèle ne remplace pas le crash-test, mais il déplace la valeur vers l'amont du cycle de conception — et Mistral dit avoir été choisi par dix groupes industriels cette année.</p>
+        <ul>
+          <li><a href="https://mistral.ai/fr/news/mistral-crash-dynamics/" target="_blank" rel="noopener">mistral.ai</a></li>
+          <li><a href="https://www.actu.ai/crashtral-mistral-ai-simulation-crash-automobile-stellantis-80210.html" target="_blank" rel="noopener">actu.ai</a></li>
+        </ul>
+      </div>
+      <div class="w-item">
+        <p><strong>4. L'État français industrialise son propre usage.</strong> 39 000 utilisateurs actifs, 80 000 testeurs, un club Dinum, une IA Factory pour les collectivités : l'administration construit une <b>communauté</b> autour d'un modèle unique. Effet d'échelle réel, coût de sortie croissant.</p>
+        <ul>
+          <li><a href="https://acteurspublics.fr/articles/letat-lance-son-club-des-utilisateurs-mistral-ai-dans-ladministration/" target="_blank" rel="noopener">acteurspublics.fr</a></li>
+          <li><a href="https://www.actuia.com/veille/2026-11-28/#breve-6874" target="_blank" rel="noopener">actuia.com</a></li>
+        </ul>
+      </div>
+      <div class="w-item">
+        <p><strong>5. Le financement européen se structure — lentement.</strong> EFAI (>1 Md€, opérations au T2 2027), Scaleup Europe Fund (5 Md€, EQT), fonds de compétitivité appelé à 50 Md€ : les véhicules existent, mais aucun n'est encore décaissé au rythme des annonces.</p>
+        <ul>
+          <li><a href="http://www.frenchweb.fr/breaking-news/efai-l-europe-veut-mutualiser-le-calcul-pour-inventer-les-prochaines-architectures-d-ia/a152d08f-f5c1-46c5-b664-c2c664d3de36" target="_blank" rel="noopener">www.frenchweb.fr</a></li>
+          <li><a href="https://www.elysee.fr/admin/upload/default/0001/21/275b8faaf5fbbb7a3e2cf6c804aa8f65682c0487.pdf" target="_blank" rel="noopener">Élysée (dossier de presse)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tarifs" id="zone-tarifs">
+    <h2 id="zone-tarifs-du-moment">💰 Tarifs du moment<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <p><em>Sources : docs.mistral.ai/fr/inference/pricing, mistral.ai/fr/pricing et docs.mistral.ai/fr/models — consultés le 04/12/2026. Prix API en dollars, hors taxes ; montants TTC signalés. Aucun changement de tarif relevé sur Mistral Large 4 cette semaine ; nouveauté tarifaire : GLM-5.4 sur Mistral Cloud.</em></p>
+    <ul>
+      <li><strong>Mistral Large 4 (API)</strong> : <b>0,70 $ /M</b> de tokens en entrée · <b>0,07 $ /M</b> en entrée mise en cache · <b>2,10 $ /M</b> en sortie. La <b>Batch API</b> applique <b>−50 %</b> ; l'<b>inférence régionale UE</b> est facturée <b>+10 %</b> (<code>api.eu.mistral.ai</code>).</li>
+      <li><strong>Modèles tiers hébergés</strong> : <b>GLM-5.4</b> (Z.ai) : <b>1,40 $ /M</b> en entrée, <b>0,14 $ /M</b> en cache, <b>4,40 $ /M</b> en sortie, contexte <b>1 M</b> de tokens. <b>GLM 5.3 Flash</b> : 0,15 $ / 0,50 $.</li>
+      <li><strong>Audio &amp; multimodal</strong> : Voxtral Mini Transcribe 3 <b>0,0035 $ la minute</b>, Realtime 3 <b>0,008 $ la minute</b>, Small Transcribe 3 <b>0,004 $ la minute</b> (53 langues, 22 langues UE) ; Mini TTS 3 <b>13 $ / M de caractères</b> ; OCR 4.1 <b>4 $ / 1 000 pages</b>. <b>Crashtral</b> : préversion sur accès partenaire, poids ouverts en janvier 2027.</li>
+      <li><strong>Vibe (ex-Le Chat)</strong> : <b>Gratuit</b> ; <b>Pro 14,99 $/mois</b> (<b>17,99 € TTC</b> en France) ; <b>Team 24,99 $ /utilisateur/mois</b> (29,99 € TTC, dès deux sièges) ; <b>Enterprise sur devis</b>. Promotion en cours : un mois de Vibe Pro offert en Europe (code <code>MISTRALVIBE</code>). Chez <b>Orange</b>, l'option <b>Orange IAs Plus</b> est à <b>10 €/mois</b>.</li>
+      <li><strong>Repères concurrence</strong> : Abonnements intermédiaires relevés le 06/11/2026, non re-vérifiés cette semaine : <b>ChatGPT</b> ~23 €/mois, <b>Gemini AI Pro</b> 21,99 €/mois, <b>Claude Pro</b> ~18 $/mois. <b>Mistral Studio</b> et <b>Mistral Compute</b> restent <b>sur devis</b>.</li>
+    </ul>
+  </div>
+  <footer>
+    <p>Veille générée le 4 décembre 2026 (skills veille-mistral-ai + veille-html, thème sombre). Fichiers : veille-MISTRAL-2026-12-04.md + .html + résumé vocal .ogg</p>
+    <p>Archives HERMES · fenêtre 27 novembre – 4 décembre 2026</p>
+  </footer>
+</div>
+<script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+</script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return;
+  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  function cible_de(h){ return h === HAUT ? null : document.getElementById(h.slice(1)); }
+  function marge(){                                   /* hauteur réelle de la barre, + air */
+    var b = document.getElementById('veille-toc');
+    return (b ? Math.round(b.getBoundingClientRect().height) : 52) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {   /* le moteur a ramené la page : on rejoue */
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest ? e.target.closest('a.retour-haut, #veille-toc a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {                                          /* appui ou balayage ? */
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;     /* balayage : on laisse la page défiler */
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    var c = cible_de(h);
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);          /* après un éventuel rappel de focus */
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative}
+.cp-btn{position:absolute;top:10px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:34px}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body>
+</html>
