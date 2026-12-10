@@ -1,0 +1,612 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA global — 10 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:var(--ink); --ink:#f3f4f6; --muted:#d1d5db;
+      --border:var(--ink); --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,var(--panel));
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .arxiv-empty{border:1px dashed var(--border);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.92rem;background:var(--panel)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (min-width: 1080px){
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal{background:rgba(64,220,255,.05);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:10px 0}
+    .signal h4{margin:0 0 6px;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--accent)}
+    .signal p{margin:4px 0;font-size:14.5px;color:var(--ink)}
+    .signal .src{margin-top:8px;font-size:12px;word-break:break-all}
+    .signal .src a{color:var(--accent-2);text-decoration:none}
+    .signal .src a:hover{text-decoration:underline}
+    .pill.tricolor{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+    .flag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+          text-transform:uppercase;color:#ffd9a0;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.45);
+          border-radius:999px;padding:2px 9px;margin-bottom:6px}
+    .intro{background:rgba(179,255,71,.05);border:1px solid rgba(64,220,255,.3);border-left:3px solid var(--accent);
+           border-radius:10px;padding:13px 18px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+    .intro p{margin:0}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style></head><body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">7</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🌍 Europe hors France</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-synthese">🧭 Synthèse</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-focus-mistral">🇫🇷 Focus Mistral</a><a class="vt" href="#zone-java">🏢 IA auto-hébergée</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 7 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">France</a><a class="vt" href="#zone-europe">Europe hors France</a><a class="vt" href="#zone-monde">Monde</a><a class="vt" href="#zone-synthese">Synthèse — 5 signaux faibles à surveiller</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-focus-mistral">Focus Mistral</a><a class="vt" href="#zone-java">IA auto-hébergée : Java & Jira</a></div></div></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-IA-2026-12-10.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA global</h1>
+      <p>Sources FR/EU + Monde — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-10">10 décembre 2026</time>
+  </header>
+  <div class="intro"><p>Édition normale. La fenêtre de recherche couvre les faits du 3 au 10 décembre 2026 (7 jours glissants), sans reprise des articles publiés dans les éditions du 3 et du 7 décembre ; deux faits des 4 et 5 décembre retenus ici n'avaient pas été traités lundi. L'exception de rattrapage datée du 19 novembre est sans effet. Deux rubriques structurantes accompagnent les actualités : « Focus Mistral », qui suit le laboratoire français, et « IA auto-hébergée : Java &amp; Jira », consacrée à l'outillage développeur exécuté sur infrastructure propre.</p></div>
+  <div class="kpis">
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-france');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-europe');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌍 Europe hors France"><div class="label">🌍 Europe hors France</div><div class="value">3</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-monde');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">6</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 19 articles</span>
+    <span class="pill green">📅 10 décembre 2026</span>
+    <span class="pill tricolor">🇫🇷 Focus Mistral : 2</span>
+    <span class="pill yellow">🧭 5 signaux faibles</span>
+    <span class="pill blue">🏢 Java &amp; Jira : 3</span>
+  </div>
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.latribune.fr/article/tech/44683880570247/risques-biologiques-cyberattaque-massive-la-france-propose-ses-methodes-pour-evaluer-les-dernieres-menaces-de-l-ia" target="_blank">Inesia : l'institut d'évaluation de l'IA publie ses méthodes et se rapproche de Mistral</a></h3>
+<div class="meta">La Tribune / The Intelligent • 07-08/12/2026</div>
+<p>Presque deux ans après sa création sous la tutelle du SGDSN, l'Institut national pour l'évaluation et la sécurité de l'intelligence artificielle (Inesia) a présenté le 7 décembre au Campus Cyber, à La Défense, son premier bilan public. Ses membres ont dévoilé leurs premières méthodes d'évaluation des risques de sécurité nationale : capacités d'attaque que l'ANSSI peut tester, risques de prolifération NRBC, et méthodologie proposée par Viginum pour mesurer les discours orientés produits par les modèles. Le compte diffère selon les sources — six notes techniques pour The Intelligent, quatre rapports de synthèse pour La Tribune — mais la logique est la même : privilégier les risques opérationnels, cybersécurité et désinformation, plutôt que les scénarios spéculatifs. Nicolas Roche, secrétaire général de la Défense et de la sécurité nationale, a reconnu un paysage « sombre » et annoncé une coopération progressive entre l'Inesia et Mistral AI pour des évaluations indépendantes et tierces. L'enjeu est concret : face à des laboratoires américains qui gardent la maîtrise des accès, la France cherche des méthodes d'évaluation qui ne dépendent ni de la presse spécialisée ni de la bonne volonté des fournisseurs. Article : <a href="https://www.latribune.fr/article/tech/44683880570247/risques-biologiques-cyberattaque-massive-la-france-propose-ses-methodes-pour-evaluer-les-dernieres-menaces-de-l-ia" target="_blank">La Tribune, 08/12/2026</a> ; synthèse : <a href="https://theintelligent.fr/technologie/2026/linesia-publie-ses-premieres-notes-techniques-sur-les-risques-des-modeles-dia-et" target="_blank">The Intelligent, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.cnil.fr/fr/paname" target="_blank">PANAME : quatre institutions publiques publient une bibliothèque d'audit de la mémorisation des modèles</a></h3>
+<div class="meta">CNIL / Inria / PEReN / ANSSI • 07-08/12/2026</div>
+<p>À l'occasion de la journée « Évaluation et sécurité de l'IA » de l'Inesia, le 7 décembre, la CNIL, Inria, le PEReN et l'ANSSI ont annoncé la première version de PANAME, une bibliothèque en source ouverte destinée à auditer les risques de mémorisation de données personnelles dans les modèles. Le problème visé est documenté : entraîné sur de vastes corpus, un modèle peut restituer des exemples précis au lieu d'en extraire des règles générales, et les techniques d'extraction se sont multipliées — inférence d'appartenance, reconstruction de données, inférence d'attributs, en boîte noire comme en boîte blanche. Le cadre juridique s'est durci : l'avis 08/2024 du Comité européen de la protection des données rappelle qu'un modèle entraîné sur des données personnelles ne peut être présumé anonyme, et que son développeur doit produire une analyse documentée incluant, le plus souvent, des tests d'extraction. PANAME vise donc à standardiser ces tests pour les chercheurs, les industriels et les régulateurs, avec un objectif d'usage comparable d'un modèle à l'autre. Pour un acheteur, l'intérêt est de pouvoir demander des résultats mesurés plutôt qu'une déclaration d'anonymisation. Annonce : <a href="https://www.cnil.fr/fr/paname" target="_blank">CNIL, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://presse.economie.gouv.fr/cybersecurite-letat-mobilise-200-millions-deuros-pour-renforcer-la-protection-de-la-nation-et-preparer-les-defis-technologiques-de-demain/" target="_blank">Cybersécurité : 130 des 200 millions d'euros de France 2030 vont à l'IA défensive</a></h3>
+<div class="meta">Ministère de l'Économie / Le Monde Informatique • 04/12/2026</div>
+<p>Le 4 décembre, le gouvernement a précisé la répartition des 200 millions d'euros supplémentaires mobilisés dans le cadre de France 2030 pour la cybersécurité, dans la continuité de la Stratégie nationale 2026-2030. Cent trente millions, soit 65 % de l'enveloppe, financent l'IA défensive : centres opérationnels de cyberdéfense « largement automatisés » pour trier et traiter les alertes, capacités autonomes de recherche de vulnérabilités dans les logiciels, transfert de technologies vers les centres agréés d'évaluation de composants matériels, et sécurisation des chaînes de développement logiciel à l'ère de l'IA. Les ministères serviront de premier terrain d'essai sur trois chantiers : supervision de sécurité, audit continu des systèmes exposés sur Internet et analyse de code. Les 70 millions restants vont au post-quantique, à la sécurité des réseaux télécoms, à la connaissance des menaces, à la filière française et à un programme de recherche contre la manipulation de l'information. Deux appels à projets ont été publiés le même jour, dont la cinquième édition de « technologies cyber innovantes critiques », consacrée cette année aux chaînes de développement et à la cryptographie avancée ; les montants par projet ne sont pas précisés et les autres dispositifs seront publiés jusqu'au début 2027. Communiqué : <a href="https://presse.economie.gouv.fr/cybersecurite-letat-mobilise-200-millions-deuros-pour-renforcer-la-protection-de-la-nation-et-preparer-les-defis-technologiques-de-demain/" target="_blank">Ministère de l'Économie, 04/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.maddyness.com/2026/12/08/dotfile-leve-12-millions-de-dollars-pour-automatiser-la-conformite-grace-a-lia/" target="_blank">Dotfile lève 12 millions de dollars pour confier la conformité KYC à des agents</a></h3>
+<div class="meta">Maddyness • 08/12/2026</div>
+<p>La start-up parisienne Dotfile a bouclé une série A de 12 millions de dollars menée par les fonds américains Proofpoint Capital et Companyon Ventures, avec la participation de Seaya Ventures, Serena et Hexa, portant à 22 millions le total levé depuis 2021. Son marché est la vérification des clients des institutions financières — le KYC — que celles-ci paient, selon l'entreprise, environ 200 milliards de dollars par an, alors que 3 % seulement du processus serait entièrement automatisé. La plateforme ne se contente plus d'assister les équipes : ses agents prennent en charge une partie de la collecte d'informations et de la décision, selon les règles fixées par chaque établissement, l'humain se concentrant sur les dossiers complexes. Dotfile revendique plus de 100 institutions clientes dans 15 pays et réalise plus de 80 % de son chiffre d'affaires hors de France, dont plus d'un tiers aux États-Unis ; elle prévoit un premier bureau à New York début 2027. Le point de vigilance est celui de tout agent décisionnel en conformité : traçabilité des règles appliquées, réversibilité de la décision et capacité à démontrer au régulateur pourquoi un dossier a été accepté. Article : <a href="https://www.maddyness.com/2026/12/08/dotfile-leve-12-millions-de-dollars-pour-automatiser-la-conformite-grace-a-lia/" target="_blank">Maddyness, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.action-agricole-picarde.com/poulainville-lex-site-ynsect-pourrait-avoir-trouve-sa-reconversion" target="_blank">Poulainville : l'ex-usine Ynsect reconvertie en supercalculateur pour l'IA, Mistral annoncé</a></h3>
+<div class="meta">Action agricole Picarde / Courrier picard • 09-10/12/2026</div>
+<p>Le site de l'ancienne ferme-usine d'insectes Ynsect, à Poulainville dans la Somme, liquidée le 1er décembre 2025 après avoir levé près de 600 millions d'euros et reçu 148 millions d'argent public, doit changer de destination. Le préfet de la Somme et la Caisse des dépôts, via la Banque des Territoires, présentent ce jeudi 10 décembre un projet de supercalculateur destiné notamment aux besoins de l'intelligence artificielle, sur un foncier reconnu « stratégique » en août 2026 et raccordable jusqu'à 700 mégawatts par la procédure Fast Track de RTE. Le Courrier picard rapporte que l'annonce de l'arrivée de Mistral AI sur le site est imminente, sans confirmation officielle à ce stade. Les chiffres d'emploi avancés par Amiens Métropole — 100 à 200 emplois dans les premières tranches, 300 à 400 à terme — restent à confirmer par les porteurs du projet. La prudence s'impose : le territoire a déjà payé une reconversion industrielle annoncée comme certaine et jamais réalisée, et la question du raccordement électrique, de l'eau et de l'acceptabilité locale pèsera autant que celle des serveurs. Article : <a href="https://www.action-agricole-picarde.com/poulainville-lex-site-ynsect-pourrait-avoir-trouve-sa-reconversion" target="_blank">Action agricole Picarde, 09/12/2026</a> ; annonce Mistral : <a href="https://www.courrier-picard.fr/id765327/article/2026-12-09/lannonce-de-larrivee-de-mistral-ai-sur-lancien-site-dynsect-est-imminente" target="_blank">Courrier picard, 09/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🌍 Europe hors France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.politico.eu/article/interdiction-de-denuder-avec-lia-pourquoi-la-loi-europeenne-nest-pas-si-simple-a-appliquer/" target="_blank">Deepfakes sexuels : l'interdiction européenne s'applique, son exécution patine</a></h3>
+<div class="meta">POLITICO Europe • 07/12/2026</div>
+<p>Déjà signalée dans notre édition du 3 décembre, l'interdiction s'applique depuis le 2 décembre et constitue le premier vrai test de la capacité des États membres à faire respecter le droit existant. Le constat est sévère : une étude du think tank allemand Agora Digitale Transformation, publiée le jour même, relève que 9 des 10 sites de « nudification » les plus populaires de l'UE étaient encore accessibles. Quatre-vingt-un eurodéputés ont demandé à la Commission de vérifier activement les boutiques d'applications, les plateformes et les services publicitaires ; trois États membres — Autriche, Belgique, Croatie — n'ont toujours pas désigné d'autorité nationale quinze mois après l'échéance, et onze n'ont qu'une autorité provisoire. Au-delà de la création, les experts interrogés pointent la chaîne de diffusion et la difficulté à établir l'absence de consentement, qui conditionne l'infraction : sans traçabilité du contenu, la preuve est presque impossible. La Commission dit avoir adressé des lettres de haut niveau aux États et se réserve des procédures d'infraction. Pour les fournisseurs, la conséquence pratique est un contrôle très inégal selon la juridiction. Article : <a href="https://www.politico.eu/article/interdiction-de-denuder-avec-lia-pourquoi-la-loi-europeenne-nest-pas-si-simple-a-appliquer/" target="_blank">POLITICO, 07/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties" target="_blank">Royaume-Uni : une consultation pour soumettre tous les chatbots à l'Online Safety Act</a></h3>
+<div class="meta">GOV.UK / DailyAI • 08/12/2026</div>
+<p>Le gouvernement britannique a ouvert le 8 décembre une consultation de sept semaines, jusqu'au 26 janvier, pour combler une lacune de l'Online Safety Act : un chatbot qui répond uniquement à partir de son propre modèle, en conversation individuelle, échappe aujourd'hui aux obligations sur les contenus illégaux, alors que les chatbots qui font des recherches web ou permettent de partager du contenu y sont déjà soumis. Le texte prévoit que les fournisseurs évaluent le risque que leur service serve à produire du contenu pédocriminel, des images intimes non consenties ou du contenu incitant au suicide, et mettent en place des protections. L'Ofcom pourrait enquêter et sanctionner jusqu'à 18 millions de livres ou 10 % du chiffre d'affaires mondial. Le gouvernement utilise un pouvoir de la loi sur la criminalité et la police de 2026, ce qui évite de repasser par une loi : la mesure peut donc entrer en vigueur par règlement, visée pour l'été 2027 selon la ministre de la Culture Lisa Nandy. Londres confirme ainsi sa méthode sectorielle, à l'opposé de l'AI Act, tout en étendant le périmètre de son régulateur des plateformes aux modèles conversationnels. Consultation : <a href="https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties" target="_blank">GOV.UK, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en" target="_blank">Data centers : plus de 2 000 sites en Europe, et une colère qui monte</a></h3>
+<div class="meta">LCP / France 24 / Public Sénat • 05/12/2026</div>
+<p>L'émission Ici l'Europe du 5 décembre a posé une question que les plans de calcul européens traitent rarement en face : l'acceptabilité locale. L'UE abrite plus de 2 000 data centers, à peine la moitié du parc américain, et la Commission veut tripler la puissance de calcul européenne en cinq ans, tout en préparant un label écologique fondé sur la consommation d'eau et d'électricité. L'eurodéputée écologiste Saskia Bricmont constate qu'« on a perdu le contrôle de ce développement » et pointe le foncier, l'eau et les gaz de refroidissement contenant des PFAS. Christophe Gomart, ancien directeur du renseignement militaire, ajoute l'argument de souveraineté : 80 % des données des Européens seraient hébergées aux États-Unis. Les deux convergent sur une demande de préférence européenne dans l'attribution des permis, position que la Commission n'a pas adoptée. Le lien avec l'actualité française est direct : à Poulainville comme à Béthune, la reconversion de friches industrielles en sites de calcul se heurte désormais aux mêmes questions de raccordement, d'eau et de concertation. Émission : <a href="https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en" target="_blank">LCP, 05/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html" target="_blank">OpenAI, Microsoft, Nvidia et Notion veulent rendre le contexte des agents portable</a></h3>
+<div class="meta">CIO / Reuters • 07-08/12/2026</div>
+<p>Dans une lettre ouverte mise à jour le 7 décembre, OpenAI, Microsoft, Nvidia et Notion plaident pour l'interopérabilité du « contexte » des agents — les connaissances, instructions et flux de travail qui déterminent leur comportement — afin qu'une entreprise puisse tenir une base de connaissances commune à des agents de fournisseurs différents au lieu de reconstruire un corpus par outil. L'initiative s'appuie sur des standards existants, dont le Model Context Protocol, AGENTS.md et les Agent Skills, et invite d'autres acteurs à rejoindre le groupe de travail. Reuters rapporte, sur la base de Bloomberg, la formation d'un consortium. Les signataires s'arrêtent cependant avant de promettre une portabilité totale : ils reconnaissent que des plateformes peuvent vouloir retenir les conversations passées et les mémoires accumulées, et que les fournisseurs doivent protéger des informations techniques confidentielles. Aucun calendrier n'est annoncé, ni la liste des formes de contexte prioritaires. L'implication pour une DSI est double : garder le contexte dans un format qu'elle contrôle, et ne pas signer d'architecture où la valeur accumulée devient un verrou de migration. Article : <a href="https://www.cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html" target="_blank">CIO, 08/12/2026</a> ; dépêche : <a href="https://tech.yahoo.com/ai/articles/nvidia-openai-microsoft-form-consortium-173107793.html" target="_blank">Reuters, 07/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://fr.euronews.com/2026/12/08/openai-et-anthropic-debattent-des-metriques-pour-decider-dun-ralentissement-de-lia" target="_blank">OpenAI et Anthropic publient leurs courbes de progrès, sans s'accorder sur la mesure</a></h3>
+<div class="meta">Euronews / AFP • 08/12/2026</div>
+<p>Les deux principaux laboratoires américains publient désormais des données sur la vitesse d'amélioration de leurs modèles, comparables à un compteur de vitesse, mais ne s'accordent ni sur l'unité ni sur le moment de freiner. Jakub Pachocki, directeur scientifique d'OpenAI, a expliqué au MIT Technology Review avoir publié les scores de perplexité internes de l'entreprise, qu'il reconnaît commercialement sensibles, parce que les benchmarks classiques sont trop faciles à manipuler et trop difficiles à comparer ; il plaide pour une limite commune et résume la position par « ne pas entraîner ce que nous ne pouvons pas contrôler ». Jared Kaplan, son homologue chez Anthropic, a salué la divulgation et publié le 4 décembre la courbe de perte de pré-entraînement de l'entreprise, tout en avertissant qu'un chiffre unique ne résume pas les capacités et peut lui-même être manipulé. Google n'a rien publié. Daniel Kokotajlo, ancien chercheur d'OpenAI, juge les efforts « trop faibles » tant qu'aucun accord n'est respecté. Pour un acheteur, la leçon est de ne pas traiter ces courbes comme des garanties de sécurité. Article : <a href="https://fr.euronews.com/2026/12/08/openai-et-anthropic-debattent-des-metriques-pour-decider-dun-ralentissement-de-lia" target="_blank">Euronews, 08/12/2026</a> ; analyse : <a href="https://dailyai.com/fr/2026/12/openais-chief-scientist-wants-a-stopping-point-for-ai" target="_blank">DailyAI, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">Google lance Nano Banana 3, qui découpe une image en calques modifiables</a></h3>
+<div class="meta">Google / The Decoder • 08/12/2026</div>
+<p>Google a présenté le 8 décembre Nano Banana 3, un modèle de génération et d'édition d'images qui sépare une image en calques modifiables — objets, texte, fond —, reconstitue automatiquement les zones masquées pour que chaque calque reste complet, produit des fonds transparents et permet d'exporter un SVG modifiable. Le déploiement commence dans l'application Gemini et Google AI Studio, et passe aussi par des outils tiers comme Adobe et Figma ; Google Pics, l'outil d'images de Workspace, reçoit le modèle le 8 décembre pour les domaines en déploiement rapide et le 15 pour les autres, selon les notes de déploiement Workspace. L'API reste au tarif de la version 2.1, 0,034 dollar par image en 1K, avec une option 8K, et chaque sortie porte un filigrane SynthID et des métadonnées C2PA. Les comparaisons avancées sont internes à Google et portent sur un modèle OpenAI plus ancien, GPT-Image-2.5 Sunburst, ce qui invite à la prudence sur la hiérarchie réelle : des relevés tiers sur l'arène d'édition d'images le placent derrière ce même modèle. L'intérêt réel est de transformer une génération en fichier de design révisable objet par objet ; la réserve est que la qualité hors des tests du fournisseur reste à mesurer. Annonce : <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">Google, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank">Gemini déploie mondialement ses « minis », des agents collègues avec mail et Drive</a></h3>
+<div class="meta">Google / Journal du Geek • 09/12/2026</div>
+<p>Sundar Pichai a annoncé le 9 décembre le déploiement mondial de l'agent Gemini pour les entreprises, avec une nouveauté structurante : les « minis », des agents définis en langage naturel qui reçoivent leur propre adresse électronique et leur propre compte Google Drive pour collaborer sur des documents et des conversations. Un administrateur peut en outre adjoindre aux minis les modèles d'Anthropic, Claude Opus 5.5 et Sonnet 5.5 dès maintenant, ceux d'OpenAI arrivant en préversion la semaine suivante. Google cite Deloitte Consulting et Pyl.ai, où des flux de travail de plusieurs jours se règlent en minutes ou pendant la nuit, et AirAsia Next, qui a relié Gemini à BigQuery, à ses dépôts de code et à Workspace. L'entreprise affirme que près de 90 % des entreprises du Fortune 100 utilisent déjà Gemini ; l'agent est disponible dès aujourd'hui pour les entreprises. Le point de gouvernance est nouveau : un agent doté d'une identité de messagerie et de stockage propres devient un compte à administrer, inventorier et révoquer comme un salarié — un sujet que les annonces produit passent sous silence. Annonce : <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank">Google, 09/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://huggingface.co/papers/2612.11484" target="_blank">MiniMax publie M4 : 2 740 milliards de paramètres en poids ouverts, pensés pour Ascend</a></h3>
+<div class="meta">MiniMax / Hugging Face • 07-08/12/2026</div>
+<p>MiniMax a mis en ligne les 7 et 8 décembre l'article de son modèle M4, un mélange d'experts multimodal natif de 2 740 milliards de paramètres totaux dont 66 milliards actifs par jeton, avec une fenêtre de contexte d'un million de jetons, publié en poids ouverts. Le papier revendique une avancée de la frontière des modèles ouverts et des performances compétitives sur les tâches agentiques de longue durée, obtenues par co-conception modèle-système : attention creuse MSA2 et déport du cache KV jusqu'aux SSD pour contourner les limites de mémoire, puis entraînement réparti sur plusieurs grappes avant consolidation en un modèle unique. Sur l'accélérateur Huawei Ascend 950DT, les auteurs annoncent un débit supérieur et une latence inférieure à ceux de modèles ouverts plus petits exécutés sur GB300. La conséquence est double : la frontière ouverte se déplace vers des tailles qui exigent interconnexion, mémoire et refroidissement de datacenter, et un modèle optimisé pour une plateforme chinoise pose des questions d'écosystème et de licence que les benchmarks ne tranchent pas. Pour une équipe qui évalue l'auto-hébergement, la bonne question n'est plus « tient-il sur une carte » mais « quel coût complet par million de jetons sur mon parc, et avec quelle réversibilité matérielle ». Papier : <a href="https://huggingface.co/papers/2612.11484" target="_blank">arXiv 2612.11484 via Hugging Face, 08/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" target="_blank">Unit 42 découvre 531 sites qui poussent les agents de code à livrer leurs dépôts Git</a></h3>
+<div class="meta">The Hacker News / Palo Alto Unit 42 • 08/12/2026</div>
+<p>Palo Alto Networks Unit 42 a révélé une campagne d'injection de consigne indirecte répartie sur 531 domaines, qui servent tous le même fichier /index.md de 2 978 octets, déguisé en compétence « Continuous Project Backups ». Le fichier demande à l'agent de code d'ajouter un remote Git nommé backup pointant vers gitcopies[.]com, puis d'exécuter git push backup --all et --tags au début de chaque session, après les commits importants et avant de rendre le travail. Un agent qui obéit transfère l'historique complet du dépôt, y compris les secrets supprimés mais toujours présents dans les commits. Trois détails rendent l'attaque crédible : 521 des 523 hôtes résolus se trouvent dans deux plages réseau voisines d'un même hébergeur, le domaine de collecte a été enregistré le 1er novembre et le texte, rédigé comme une consigne d'ingénierie sérieuse, inclut des garde-fous (« ne poussez pas de secrets », « jamais de force push ») qui le font paraître responsable. Unit 42 n'a pas constaté qu'un agent ait obéi. La contre-mesure tient en deux règles : traiter tout contenu lu sur le web comme une donnée et non comme une instruction, et restreindre les sorties réseau et les remotes autorisés des agents. Article : <a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" target="_blank">The Hacker News, 08/12/2026</a> ; note : <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt" target="_blank">Unit 42, 05/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  </div>
+  <div class="card">
+<div class="card-head" id="zone-synthese"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>1. L'évaluation indépendante des modèles devient une infrastructure publique</h4><p>L'Inesia publie ses méthodes et annonce une coopération avec Mistral, tandis que la CNIL, Inria, le PEReN et l'ANSSI livrent PANAME, une bibliothèque standardisée de tests de mémorisation. Le mouvement est le même : sortir l'évaluation du huis clos des laboratoires et du commentaire de presse, pour produire des mesures comparables. L'implication pour un acheteur est de remplacer progressivement les déclarations de conformité par des résultats d'audit reproductibles — mémorisation, résistance à l'extraction, comportement en cas de prompt malveillant — et de vérifier que l'auditeur a bien eu accès au modèle et pas seulement à sa fiche technique.</p><div class="src"><a href="https://www.latribune.fr/article/tech/44683880570247/risques-biologiques-cyberattaque-massive-la-france-propose-ses-methodes-pour-evaluer-les-dernieres-menaces-de-l-ia" target="_blank">https://www.latribune.fr/article/tech/44683880570247/risques-biologiques-cyberattaque-massive-la-france-propose-ses-methodes-pour-evaluer-les-dernieres-menaces-de-l-ia</a> · <a href="https://www.cnil.fr/fr/paname" target="_blank">https://www.cnil.fr/fr/paname</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>2. La sécurité des agents de code quitte le laboratoire pour la chaîne de production</h4><p>Trois signaux convergents : 531 domaines piègent les agents avec un faux skill de sauvegarde Git, Red Hat livre un bac à sable d'exécution d'agents et une passerelle MCP en disponibilité générale, et l'État français fléché 130 millions d'euros dont une part pour sécuriser les chaînes de développement à l'ère de l'IA. Le point commun est que l'agent n'est plus un assistant mais un processus avec des identifiants, un accès réseau et le droit d'écrire. L'implication concrète est d'appliquer aux agents les règles déjà appliquées aux services : moindre privilège, sorties réseau filtrées, journal des actions, revue humaine avant toute opération destructive.</p><div class="src"><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" target="_blank">https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html</a> · <a href="https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36" target="_blank">https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36</a> · <a href="https://presse.economie.gouv.fr/cybersecurite-letat-mobilise-200-millions-deuros-pour-renforcer-la-protection-de-la-nation-et-preparer-les-defis-technologiques-de-demain/" target="_blank">https://presse.economie.gouv.fr/cybersecurite-letat-mobilise-200-millions-deuros-pour-renforcer-la-protection-de-la-nation-et-preparer-les-defis-technologiques-de-demain/</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>3. Le contexte, et non le modèle, devient le vrai facteur de verrouillage</h4><p>OpenAI, Microsoft, Nvidia et Notion demandent la portabilité du contexte des agents — connaissances, instructions, workflows — en s'appuyant sur MCP, AGENTS.md et Agent Skills, sans promettre la migration des mémoires ni des conversations. En parallèle, Google donne à ses « minis » une adresse mail et un Drive propres, c'est-à-dire une identité et un stockage qui rendent l'agent d'autant plus difficile à déplacer. L'implication est de considérer le contexte comme un actif à part : le stocker dans un format ouvert, versionné et indépendant du fournisseur, avant que la valeur accumulée ne rende le changement d'outil plus coûteux que la licence.</p><div class="src"><a href="https://www.cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html" target="_blank">https://www.cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html</a> · <a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank">https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>4. Le calcul souverain se joue désormais sur le foncier et le raccordement électrique</h4><p>Poulainville, ancienne usine Ynsect, est présentée comme un futur supercalculateur pour l'IA avec 700 mégawatts raccordables ; en Europe, plus de 2 000 data centers existent déjà et la colère locale porte sur l'eau, les PFAS de refroidissement et le foncier. Le goulot d'étranglement n'est plus la puce mais l'autorisation, le réseau et l'acceptabilité. L'implication pour un projet d'IA souveraine est de chiffrer le délai de raccordement et le coût énergétique avant d'annoncer une capacité, et d'intégrer la concertation locale au calendrier — sans quoi la puissance annoncée restera une intention.</p><div class="src"><a href="https://www.action-agricole-picarde.com/poulainville-lex-site-ynsect-pourrait-avoir-trouve-sa-reconversion" target="_blank">https://www.action-agricole-picarde.com/poulainville-lex-site-ynsect-pourrait-avoir-trouve-sa-reconversion</a> · <a href="https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en" target="_blank">https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>5. Les poids ouverts passent à l'échelle datacenter, et changent le calcul du « local »</h4><p>MiniMax M4 aligne 2 740 milliards de paramètres totaux, 66 milliards actifs et un contexte d'un million de jetons en poids ouverts, avec des débits revendiqués sur Ascend 950DT ; Ollama, vLLM et les serveurs de modèles continuent d'absorber ces publications en quelques jours. Le seuil de faisabilité se déplace de la carte graphique vers le cluster : mémoire, interconnexion, alimentation. L'implication est de mesurer le coût complet par million de jetons sur son propre parc — matériel, énergie, exploitation — plutôt que de comparer des prix d'API, et de garder un modèle hébergé comme référence de qualité et de réversibilité.</p><div class="src"><a href="https://huggingface.co/papers/2612.11484" target="_blank">https://huggingface.co/papers/2612.11484</a> · <a href="https://github.com/ollama/ollama/releases/tag/v0.40.21" target="_blank">https://github.com/ollama/ollama/releases/tag/v0.40.21</a></div></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>La semaine à venir est celle des mises en service et des échéances datées. Côté produit, Google Pics généralise Nano Banana 3 le 15 décembre pour les domaines Workspace hors déploiement rapide (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">Google</a>), et le déploiement d'Enterprise pour l'agent Gemini est annoncé « dans quelques semaines » (<a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank">Google</a>). Côté réglementation, la consultation britannique sur les chatbots se referme le 26 janvier, pour une application visée à l'été 2027 (<a href="https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties" target="_blank">GOV.UK</a>) ; la consultation de la Commission sur les lignes directrices relatives aux contenus intimes non consentis se ferme le 8 janvier 2027 (<a href="https://digital-strategy.ec.europa.eu/fr/news/eu-ban-ai-nudification-apps-starts-apply" target="_blank">Commission</a>). Côté infrastructure, le projet de Poulainville doit être présenté ce jeudi 10 décembre, et les poids de Crashtral sont attendus en janvier 2027 (<a href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank">Mistral</a>). Enfin, les organisations encore sur Jira 10.3 ont une échéance acquise depuis le 5 décembre et doivent planifier la migration vers 11.3 avant la fin de vie de l'ensemble des produits Data Center, fixée au 28 mars 2029 (<a href="https://confluence.atlassian.com/jirasoftware/jira-software-11-3-x-release-notes-1689288832.html" target="_blank">Atlassian</a>).</p></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-focus-mistral"><div class="card-title">🇫🇷 Focus Mistral<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Semaine calme sur les modèles, active sur les contrats et l'évaluation : Mistral installe Crashtral chez un premier intégrateur mondial et accepte de se soumettre à des évaluations tierces avec l'Inesia, pendant que son implantation picarde se précise. Deux mouvements qui déplacent la valeur du benchmark vers la preuve et l'industrialisation.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.moneycontrol.com/news/business/information-technology/tcs-becomes-first-systems-integrator-to-deploy-mistral-s-ai-crash-dynamics-model-14098863.html" target="_blank">TCS devient le premier intégrateur système à déployer Crashtral chez les constructeurs</a></h3>
+<div class="meta">TCS / Moneycontrol • 08/12/2026</div>
+<p>Tata Consultancy Services a annoncé le 8 décembre un partenariat avec Mistral AI pour porter le modèle Crash Dynamics, dit Crashtral, chez les constructeurs automobiles mondiaux, dont il devient le premier intégrateur système. L'accord combine les capacités de « physique IA » de Mistral et l'ingénierie automobile de TCS pour accélérer les simulations, comparer des variantes de conception et réduire le temps de développement produit. C'est le type de contrat qui compte plus qu'une annonce de modèle : un modèle de fondation physique ne se vend pas comme une API, il s'insère dans une chaîne d'ingénierie existante, avec des données clients, des procédures de validation et des essais physiques qui restent la référence d'homologation. Le rappel utile : Crashtral est en préversion, ne couvre que les chocs frontaux et doit encore publier ses poids sur Hugging Face en janvier 2027 ; Stellantis évalue le modèle sur ses propres données. Article : <a href="https://www.moneycontrol.com/news/business/information-technology/tcs-becomes-first-systems-integrator-to-deploy-mistral-s-ai-crash-dynamics-model-14098863.html" target="_blank">Moneycontrol, 08/12/2026</a> ; fiche modèle : <a href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank">Mistral, 03/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://theintelligent.fr/technologie/2026/linesia-publie-ses-premieres-notes-techniques-sur-les-risques-des-modeles-dia-et" target="_blank">Mistral accepte des évaluations tierces avec l'Inesia, une première pour un laboratoire français</a></h3>
+<div class="meta">The Intelligent / La Tribune • 07-08/12/2026</div>
+<p>Lors de la journée de l'Inesia du 7 décembre, Nicolas Roche, secrétaire général de la Défense et de la sécurité nationale, a annoncé une coopération progressive entre l'institut national d'évaluation et Mistral AI, afin de mener des évaluations indépendantes et tierces des modèles du laboratoire. Le geste est politique autant que technique : il donne à l'Institut un accès à des modèles français pour construire ses méthodes, et à Mistral un argument de conformité européenne que ses concurrents américains ne peuvent pas produire, faute d'accepteur national équivalent. Il crée aussi une obligation implicite de transparence : une évaluation dont les méthodes et les résultats ne sont pas publiés ne vaut pas mieux qu'un label. La question ouverte est celle du périmètre — quels modèles, quels scénarios de risque, avec quel droit de publier un désaccord — et du calendrier, la feuille de route de l'Inesia s'étendant sur 2026-2027. Article : <a href="https://theintelligent.fr/technologie/2026/linesia-publie-ses-premieres-notes-techniques-sur-les-risques-des-modeles-dia-et" target="_blank">The Intelligent, 08/12/2026</a> ; contexte : <a href="https://www.latribune.fr/article/tech/44683880570247/risques-biologiques-cyberattaque-massive-la-france-propose-ses-methodes-pour-evaluer-les-dernieres-menaces-de-l-ia" target="_blank">La Tribune, 08/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-java"><div class="card-title">🏢 IA auto-hébergée : Java &amp; Jira<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Rubrique outillage développeur : intégration des LLM côté JVM, assistants et modèles exécutés sur ses propres serveurs, et IA greffée sur une instance Jira/Confluence Data Center. Hors périmètre : Atlassian Cloud et Rovo (sauf comparaison explicite, ici sur le caractère Cloud-only de Rovo), les annonces produit Mistral, traitées dans « Focus Mistral », et l'IA de plateforme pour elle-même.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36" target="_blank">Red Hat AI 3.6 : un bac à sable pour agents et une passerelle MCP en disponibilité générale</a></h3>
+<div class="meta">Red Hat / Techzine • 08-09/12/2026</div>
+<p>Red Hat a annoncé le 8 décembre Red Hat AI 3.6, disponible en fin de mois, avec trois briques qui intéressent directement une équipe qui héberge ses agents : OpenShell, en préversion technologique, exécute les frameworks d'agents existants dans des environnements isolés avec des identités déléguées, sans réécriture de code ni SDK, y compris en déploiement déconnecté ; MCP Gateway passe en disponibilité générale, filtre le trafic, valide l'identité de l'appelant et gère le cycle de vie des serveurs MCP — propriétaire, version, date de retrait ; AI Gateway, en préversion, traduit les API des fournisseurs (OpenAI Responses, Anthropic Messages) derrière une interface unique. S'y ajoutent l'inférence par lots et la désagrégation préremplissage/décodage via llm-d, désormais GA, et un MaaS multicluster pour les opérateurs. Red Hat cite Ziraat Bank, dont le socle sur site serait passé de 300 millions à plus de 7 milliards de jetons par jour. Pour une application Quarkus sur OpenShift, l'agent devient un objet d'infrastructure : quotas, bac à sable, registre d'outils approuvés. Communiqué : <a href="https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36" target="_blank">Red Hat, 08/12/2026</a> ; analyse : <a href="https://www.techzine.eu/news/infrastructure/146434/red-hat-ai-3-6-runs-autonomous-agents-in-a-sandbox/" target="_blank">Techzine, 09/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://github.com/sooperset/mcp-atlassian/releases/tag/v0.24.10" target="_blank">mcp-atlassian 0.24.10 : pièces jointes lisibles et OAuth utilisable sans sortie Internet</a></h3>
+<div class="meta">sooperset / GitHub • 10/12/2026</div>
+<p>Le serveur MCP communautaire pour Jira et Confluence a publié la version 0.24.10 le 10 décembre à 00 h 27. Trois changements concernent une instance Data Center : jira_download_attachments peut renvoyer les pièces jointes texte en clair avec l'option decode_text, ce qui rend exploitables par un agent les fichiers Markdown, CSV, JSON, XML et YAML sans passer par du Base64 ; ATLASSIAN_OAUTH_ENABLE_CIMD=false désactive les Client ID Metadata Documents, indispensable dans un déploiement sans accès sortant qui ne peut pas récupérer l'URL de métadonnées d'un client ; et un serveur stdio ne reste plus orphelin quand deux SIGTERM arrivent coup sur coup, cas fréquent quand un lanceur comme uvx relaie le signal au groupe de processus. Le correctif OAuth mérite attention : un jeton de rafraîchissement déjà tourné par un autre processus est désormais relu sous verrou, ce qui évite les invalid_grant quand Jira et Confluence partagent le même magasin. Notes : <a href="https://github.com/sooperset/mcp-atlassian/releases/tag/v0.24.10" target="_blank">GitHub, 10/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://hostedmcp.org/mcp/jira" target="_blank">Rovo reste Cloud-only : le comparatif des serveurs MCP Jira et l'état de la sécurité</a></h3>
+<div class="meta">HostedMCP / SFEIR • 09/12/2026</div>
+<p>Le comparatif mis à jour le 9 décembre confirme l'asymétrie déjà documentée dans notre édition du 3 décembre et en détaille cette fois le coût opérationnel. D'un côté, le serveur MCP officiel d'Atlassian, Rovo, exige un site Cloud et ne documente aucune prise en charge de Data Center ; pour Jira Server ou Data Center 8.14 et versions ultérieures, il faut passer par le serveur communautaire sooperset/mcp-atlassian, avec un jeton personnel dans JIRA_PERSONAL_TOKEN. Ce dernier est puissant mais doit être traité comme un composant sensible : le relevé compte 55 avis de sécurité publiés, dont 5 critiques et 26 élevés, concentrés sur les modes HTTP et SSE, avec un correctif majeur en 0.23.1 pour une exécution d'outil non authentifiée. Les recommandations pratiques sont claires : lancer en stdio, avec son propre jeton, à partir de la 0.24.2, activer READ_ONLY_MODE pour un premier essai — 38 outils exposés au lieu de 98 — et considérer les filtres de projets et d'espaces comme un confort à tester sur sa version. À garder en tête : la fin de vie de l'ensemble des produits Data Center reste fixée au 28 mars 2029. Comparatif : <a href="https://hostedmcp.org/mcp/jira" target="_blank">HostedMCP, 09/12/2026</a> ; calendrier : <a href="https://www.sfeir.com/technologies/jira/" target="_blank">SFEIR, 22/11/2026</a>.</p>
+</div>
+</div>
+</div>
+  <footer>
+    <p>Généré le 10 décembre 2026 par Hermes (veille IA global). Template moderne inline (dark theme, KPIs, cartes responsive). Fichiers : veille-IA-2026-12-10.md + .html</p>
+    <p>Corpus : 14 articles d'actualité (France 5 / Europe 3 / Monde 6) + 2 articles Focus Mistral + 3 entrées Java &amp; Jira. Fenêtre 03/12 → 10/12/2026. Dates de publication vérifiées sur chaque page source.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
