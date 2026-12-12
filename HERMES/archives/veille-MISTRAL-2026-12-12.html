@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Mistral AI — 12 décembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+    :root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --radius:18px;
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+    .wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
+    h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
+    h1::after{content:'';display:block;width:120px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent),transparent)}
+    header p{margin:6px 0 0;color:var(--muted)}
+    time{color:var(--accent-2);font-weight:600;white-space:nowrap}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi .value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+    .kpi-click{cursor:pointer;transition:border-color .2s,transform .15s}
+    .kpi-click:hover{border-color:rgba(64,220,255,.55);transform:translateY(-2px)}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+    .pill{border-radius:999px;padding:6px 14px;font-size:.85rem;border:1px solid var(--border)}
+    .pill.blue{background:rgba(64,220,255,.12);border-color:rgba(64,220,255,.4)}
+    .pill.green{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+    .pill.amber{background:rgba(255,179,71,.12);border-color:rgba(255,179,71,.4)}
+    .synthese{background:linear-gradient(90deg,rgba(64,220,255,.10),rgba(64,220,255,.02));border:1px solid rgba(64,220,255,.35);border-radius:var(--radius);padding:14px 18px;margin:16px 0 8px}
+    .synthese strong{color:var(--accent)}
+    .section-title{margin:34px 0 4px;color:var(--accent);font-size:1.35rem;letter-spacing:.5px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+    .card{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card-head{padding:12px 18px;border-bottom:1px solid var(--border)}
+    .card-title{font-weight:700;letter-spacing:.3px}
+    .card-body{padding:8px 18px 14px}
+    .item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .item:last-child{border-bottom:none}
+    .item h3{margin:0 0 4px;font-size:1.02rem}
+    .item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(64,220,255,.5)}
+    .item h3 a:hover{color:var(--accent)}
+    .meta{font-size:.8rem;color:var(--accent-2);margin-bottom:6px;letter-spacing:.03em}
+    .item p{margin:0;color:var(--muted)}
+    .jalons{margin:0;padding-left:20px;color:var(--muted)}
+    .jalons li{margin:9px 0}
+    .jalons b{color:var(--accent-2)}
+    .jalons a{color:var(--accent);text-decoration:none}
+    .jalons a:hover{text-decoration:underline}
+    .weak .w-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .weak .w-item:last-child{border-bottom:none}
+    .weak .w-item p{margin:0 0 6px;color:var(--muted)}
+    .weak .w-item p strong{color:var(--ink)}
+    .weak .w-item ul{margin:0;padding-left:18px}
+    .weak .w-item li{font-size:.8rem;word-break:break-all;margin:3px 0}
+    .weak .w-item li a{color:var(--accent);text-decoration:none}
+    .weak .w-item li a:hover{text-decoration:underline}
+    .tarifs{background:linear-gradient(90deg,rgba(255,179,71,.10),rgba(64,220,255,.03));border:1px solid rgba(255,179,71,.35);border-radius:var(--radius);padding:14px 18px;margin:24px 0 8px}
+    .tarifs h2{margin:0 0 8px;color:var(--accent-2);font-size:1.25rem;letter-spacing:.5px}
+    .tarifs p{margin:6px 0;color:var(--muted)}
+    .tarifs ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+    .tarifs li{margin:7px 0}
+    .tarifs b, .tarifs strong{color:var(--ink)}
+    .illus{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .illus img{display:block;width:100%;height:auto}
+    .illus figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:rgba(15,23,42,.6)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:26px}
+    footer p{margin:4px 0}
+    footer a{color:var(--accent);text-decoration:none}
+    .zone-flash{box-shadow:0 0 0 2px var(--accent),var(--shadow);transition:box-shadow .3s}
+    @media (max-width:700px){
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#f3f4f6);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#40dcff;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,#veille-audio-banner .vab-ico{animation:none;}}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style></head>
+<body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">7</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france-2">🇫🇷 France</a><a class="vt" href="#zone-europe-amp-monde">🌍 Europe & Monde</a><a class="vt" href="#zone-usages-amp-cas-d-usage">💼 Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">💰 Tarifs du moment</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 7 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france-2">France</a><a class="vt" href="#zone-europe-amp-monde">Europe & Monde</a><a class="vt" href="#zone-usages-amp-cas-d-usage">Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">Tarifs du moment</a></div></div></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-12.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;}
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🇫🇷 Veille Mistral AI</h1>
+      <p>France · Europe &amp; Monde · Usages entreprises</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
+      <p>Fenêtre : 5 – 12 décembre 2026 · 12 articles · sources France / Europe / Monde</p>
+    </div>
+    <time datetime="2026-12-12">12 décembre 2026</time>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi kpi-click" onclick="jumpTo('zone-france')"><div class="label">🇫🇷 France</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-europe')"><div class="label">🌍 Europe &amp; Monde</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-usages')"><div class="label">💼 Usages entreprises</div><div class="value">4</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">📰 12 articles</span>
+    <span class="pill green">📅 12/12/2026</span>
+    <span class="pill amber">🪟 Fenêtre 05/12–12/12/2026</span>
+    <span class="pill">📡 5 signaux faibles</span>
+  </div>
+  <div class="synthese">
+    <p><strong>Synthèse.</strong> la semaine quitte le registre de l'annonce pour celui de l'exécution. Le 10 décembre, <strong>Emmanuel Macron</strong> érige <strong>Mistral AI</strong> en « <strong>bien public européen</strong> » et demande aux Européens de « <strong>faire bloc</strong> » derrière l'entreprise — financements et débouchés contre approche souveraine —, sans avancer ni montant ni calendrier. Le même jour, Mistral officialise son entrée dans <strong>France Datacenter</strong> et quatre projets de centres de calcul pour <strong>4 Md€</strong>, quand son agent <strong>Vibe</strong> s'installe comme outil de production chez des références citées par l'éditeur (<strong>ASML, BNP Paribas, SNCF, Stellantis, CMA CGM, La Banque Postale, gouvernement du Luxembourg</strong>). Deux contrepoints comptent autant : la commission du marché intérieur du <strong>Parlement européen</strong> a entendu Mistral sur la cybersécurité des agents, et les modèles ouverts du laboratoire sont passés <strong>sous 1 % du trafic open weight d'OpenRouter</strong> depuis août. Mistral avance donc sur l'infrastructure et l'entreprise, pas sur la part d'usage brute.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="zone-france">
+      <div class="card-head" id="zone-france-2"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.lemonde.fr/international/article/2026/12/10/emmanuel-macron-dresse-le-bilan-de-son-action-en-matiere-de-defense-et-appelle-a-un-effort-de-transformation-existentiel-de-nos-armees_6820339_3210.html" target="_blank">Macron fait de Mistral un « bien public européen » à défendre « en bloc »</a></h3>
+          <div class="meta">Le Monde • 10/12/2026</div>
+          <p>Le 10 décembre, à l'École militaire, pour les <strong>150 ans de l'École de guerre</strong>, <strong>Emmanuel Macron</strong> a placé l'intelligence artificielle au centre d'un discours de défense : la bascule vers l'IA et la robotisation relève d'une « <strong>révolution anthropologique</strong> » imposant un « <strong>effort de transformation existentiel</strong> » des armées. Selon le chef de l'État, <strong>Mistral AI</strong> a vocation à devenir un « <strong>bien public européen</strong> », derrière lequel les Européens seraient avisés de « <strong>faire bloc</strong> » : « lui garantir les financements, lui assurer les débouchés, s'assurer aussi en contrepartie d'une approche souveraine et véritablement partenariale ». Ce discours <strong>ne fixe toutefois ni somme, ni fonds, ni échéance</strong>, et laisse ouverte la question de savoir quels pays paieraient (<a href="https://maccus.fr/macron-mistral-ia-frontiere/" target="_blank">Maccus</a>). Selon la dépêche de l'<a href="https://www.courrierinternational.com/depeche/macron-appelle-l-europe-a-soutenir-mistral-ai-bien-public-europeen.afp.com.20261210.doc.e23z8cq.xml" target="_blank">Agence France-Presse</a>, cet appel avait été précédé le même jour d'un soutien du président de l'Eurogroupe, <strong>Kyriakos Pierrakakis</strong>. <a href="https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense" target="_blank">Bloomberg</a> rappelle l'argument technique avancé : <strong>Mistral Large 4</strong> est, pour le cabinet <strong>Artificial Analysis</strong>, le modèle généraliste le plus capable produit hors États-Unis et Chine.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">Mistral rejoint France Datacenter et se range parmi les fournisseurs d'infrastructures</a></h3>
+          <div class="meta">La Tribune • 10/12/2026</div>
+          <p>Annoncée le <strong>9 décembre</strong> au cocktail de fin d'année de <strong>France Datacenter</strong>, au Musée d'Art moderne de Paris, l'adhésion de Mistral à l'association est présentée par <a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">La Tribune</a> comme une entrée dans « le club des fournisseurs d'infrastructures », aux côtés d'une centaine d'adhérents, de <strong>Microsoft, Google, OVH, Equinix</strong> ou <strong>Sesterce</strong>, mais aussi de groupes dotés de leurs propres moyens de calcul (<strong>TotalEnergies, Valeo, EDF</strong>). L'entreprise développe <strong>quatre projets de centres de données</strong> pour une enveloppe de <strong>4 milliards d'euros</strong> attribuée au <em>Financial Times</em>, destinée à ses propres modèles comme à des acteurs tiers, <strong>Microsoft</strong> compris. Sa directrice des affaires publiques, <strong>Audrey Herblin-Stoop</strong>, a résumé la doctrine : Mistral n'avait « pas d'autre choix » que de se lancer dans le calcul plutôt que de « renoncer » et d'« accepter de louer notre intelligence à d'autres ». Le laboratoire ne maîtrise pas le foncier de ses sites et s'appuie sur <strong>Éclairion</strong> et <strong>Digital Realty</strong> ; pour le président de France Datacenter, <strong>Olivier Micheli</strong>, « avoir une approche complètement verticale reste difficile », ce qui ne rend pas le choix « idiot ».</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">Près d'Amiens, RTE préréserve 700 MW et Mistral est cité parmi les clients possibles</a></h3>
+          <div class="meta">FrenchWeb • 11/12/2026</div>
+          <p><strong>Éclairion</strong> prépare un centre de calcul intensif à <strong>Poulainville</strong>, près d'Amiens, sur l'ancienne friche d'Ÿnsect, où <strong>RTE</strong> a préréservé <strong>700 MW</strong> à la demande de l'État ; le projet a été présenté le <strong>10 décembre</strong> par la préfecture de la Somme et la <strong>Banque des Territoires</strong>, et l'opérateur recrute déjà un directeur des opérations pour un site exploité 24 h sur 24, avec refroidissement liquide (<a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">FrenchWeb</a>). <strong>Mistral</strong>, qui a choisi Éclairion pour son premier centre de calcul dans l'Essonne, est cité parmi les clients possibles, mais <strong>aucun contrat n'a été rendu public</strong> à Poulainville. Le rappel des capacités du laboratoire permet de mesurer l'enjeu : <strong>Bruyères-le-Châtel</strong> (13 800 GPU, ~44 MW), <strong>Les Ulis</strong> (10 MW d'inférence), un projet suédois à <strong>Borlänge</strong> de <strong>1,2 Md€</strong> pour une mise en service en <strong>2027</strong>, et une participation au consortium <strong>Campus AI</strong> avec <strong>Bpifrance</strong> et <strong>MGX</strong>, jusqu'à 3 GW à terme.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-bfm-awards-mistral-ai-appelle-a-plus-de-souverainete-europeenne_VN-202612090199.html" target="_blank">Aux BFM Awards, Mistral prévient : « ne changez rien » et l'Europe deviendra « une colonie »</a></h3>
+          <div class="meta">BFM Business • 09/12/2026</div>
+          <p>Lors des <strong>BFM Awards</strong>, <strong>Guillaume Bour</strong>, vice-président de <strong>Mistral AI</strong>, a porté devant les dirigeants réunis au Palais Brongniart un plaidoyer pour la souveraineté européenne (<a href="https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-bfm-awards-mistral-ai-appelle-a-plus-de-souverainete-europeenne_VN-202612090199.html" target="_blank">BFM Business</a>) : « Si vous voulez que l'Europe devienne une colonie de l'IA américaine ou chinoise, ne changez rien », a-t-il lancé sur scène, en mettant en garde contre une dépendance technologique aux modèles venus des États-Unis ou de Chine. Le message, adressé à un parterre d'entreprises plus qu'à des développeurs, complète le registre employé quelques jours plus tôt par l'exécutif à l'École militaire : la souveraineté y est présentée comme une affaire d'acheteurs autant que de laboratoires (<a href="https://www.bfmtv.com/economie/replay-emissions/good-morning-business/video-bfm-awards-mistral-ai-appelle-a-plus-de-souverainete-europeenne_VN-202612090199.html" target="_blank">BFM Business</a>). Mistral figurait parmi les partenaires de cette 22e édition, aux côtés de Bpifrance, Air France-KLM, KPMG, BNP Paribas Banque Privée et Bouygues Telecom Entreprises.</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-12-1.png" alt="Salle de serveurs nocturne prolongeant une silhouette de Paris, liserés cyan et baies ambrées" loading="lazy"><figcaption>Souveraineté et calcul : quatre projets de centres de données, 4 Md€ et 700 MW préréservés près d'Amiens (illustration générée, sans référent réel).</figcaption></figure>
+      </div>
+    </div>
+    <div class="card" id="zone-europe">
+      <div class="card-head" id="zone-europe-amp-monde"><div class="card-title">🌍 Europe &amp; Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">Devant la commission IMCO du Parlement européen, Mistral défend l'auditabilité des modèles ouverts</a></h3>
+          <div class="meta">Agence Europe • 11/12/2026</div>
+          <p>Les eurodéputés de la commission du marché intérieur (<strong>IMCO</strong>) ont entendu, le <strong>jeudi 10 décembre</strong>, des représentants de <strong>Mistral AI</strong> sur un spectre large : <strong>CADA</strong> (règlement sur l'accès aux données), <strong>directive sur la responsabilité en matière d'IA</strong>, régulation de l'IA et cybersécurité (<a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">Agence Europe</a>). Interrogée sur des incidents récents impliquant des agents d'IA — dont le <strong>piratage de la plateforme Hugging Face en juillet 2026</strong> —, <strong>Audrey Herblin-Stoop</strong>, vice-présidente chargée des affaires mondiales, a évoqué « <strong>une négligence de la part d'acteurs qui n'ont pas surveillé correctement ce qui se passait</strong> ». La position défendue par le laboratoire est celle de modèles ouverts, plus faciles à auditer, et d'une <strong>cybersécurité renforcée par la traçabilité</strong> plutôt que par la fermeture (<a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">Agence Europe</a>). L'audition s'inscrit à trois semaines de l'entrée en application des obligations les plus lourdes de l'<strong>AI Act</strong> et donne au laboratoire une voix sur les textes qui encadreront ses clients.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://futureoflife.org/ai-safety-index-winter-2026/" target="_blank">Indice de sécurité de la FLI : Mistral quitte la dernière place, sans sortir du bas de tableau</a></h3>
+          <div class="meta">Future of Life Institute • 11/12/2026</div>
+          <p>L'édition d'hiver 2026 de l'<strong>AI Safety Index</strong> du <strong>Future of Life Institute</strong> note onze laboratoires sur 38 indicateurs répartis en six domaines. Aucun n'atteint la note B : <strong>Anthropic</strong> garde la tête avec un <strong>C (2,20)</strong> — en recul par rapport à l'été —, <strong>Google DeepMind</strong> et <strong>OpenAI</strong> tombent à <strong>D+</strong>, et <strong>Mistral</strong> obtient <strong>D- (0,90)</strong>. La progression est néanmoins la plus forte du classement : le laboratoire passe de <strong>F à D-</strong> après avoir répondu à l'enquête de la FLI et publié une politique de <strong>lancement d'alerte</strong> avec canal anonyme ainsi qu'un <strong>cadre de gestion des risques</strong> pour ses déploiements internes (<a href="https://futureoflife.org/ai-safety-index-winter-2026/" target="_blank">Future of Life Institute</a>). Les évaluateurs relèvent que toutes les entreprises échouent sur la sûreté existentielle, aucun laboratoire ne disposant d'un plan quantitatif de prévention d'une perte de contrôle ; <strong>SpaceXSI</strong> est la seule à rester en <strong>F</strong>.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.silicon.fr/data-ia-1372/openrouter-usages-ia-230999" target="_blank">Sur OpenRouter, les modèles ouverts de Mistral passent sous 1 % du trafic</a></h3>
+          <div class="meta">Silicon.fr • 09/12/2026</div>
+          <p>Les statistiques d'<strong>OpenRouter</strong> sur la période décembre 2025 - novembre 2026 mesurent une érosion nette : les modèles ouverts de <strong>Mistral</strong> représentaient <strong>17 % du volume de tokens open weight</strong> en novembre 2024, avec un pic proche de <strong>20 % en février 2025</strong>, moins de <strong>5 % début 2026</strong>, et <strong>moins de 1 % depuis le mois d'août</strong> (<a href="https://www.silicon.fr/data-ia-1372/openrouter-usages-ia-230999" target="_blank">Silicon.fr</a>). Sur la même passerelle, <strong>DeepSeek</strong> capte <strong>65 % du trafic open weight</strong> en novembre. Le document est aussi un baromètre de l'agentisation : les clés API identifiées comme agentiques pèsent <strong>42 % des requêtes, 79 % du volume de tokens et 54 % des dépenses</strong> en novembre, contre 19 % des tokens en décembre 2025 (<a href="https://www.silicon.fr/data-ia-1372/openrouter-usages-ia-230999" target="_blank">Silicon.fr</a>). Autrement dit, la part d'usage ouverte de Mistral recule précisément au moment où les acheteurs d'agents arbitrent sur le prix et la souveraineté — deux terrains où le laboratoire se positionne hors de cette passerelle.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">Ce que vaut vraiment « Le Chonk » : 26 points d'indice d'intelligence, loin des frontières</a></h3>
+          <div class="meta">Artificial Analysis • 10/12/2026</div>
+          <p>Le rapprochement opéré par <a href="https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense" target="_blank">Bloomberg</a> entre souveraineté et performance mérite d'être chiffré. <strong>Mistral Large 4</strong> — « Le Chonk », environ <strong>1 050 milliards de paramètres</strong>, 52 milliards actifs par requête — obtient <strong>26 points</strong> sur l'indice d'intelligence du cabinet <strong>Artificial Analysis</strong> dans sa configuration la plus performante, avec une fenêtre de contexte de <strong>1 million de tokens</strong> et un tarif d'entrée de <strong>0,40 $ par million de tokens</strong> chez les fournisseurs tiers (<a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">Artificial Analysis</a>). C'est le meilleur score d'un modèle produit hors États-Unis et Chine, ce qui fonde la formule présidentielle, mais l'écart avec les systèmes frontière américains reste structurel. La lecture inverse est aussi la bonne : à ce niveau de prix et avec des poids ouverts, <strong>Mistral Large 4</strong> devient un socle crédible pour la <strong>cyberdéfense</strong> et le code en environnement maîtrisé, marché sur lequel le laboratoire a bâti son différenciant (<a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">Artificial Analysis</a>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="zone-usages">
+      <div class="card-head" id="zone-usages-amp-cas-d-usage"><div class="card-title">💼 Usages &amp; cas d'usage entreprises<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://aiweekly.co/fr/alerts/mistral-sort-vibe-agent-de-code-pour-chonky-codebases" target="_blank">Vibe : Mistral met en avant un agent de code taillé pour les immenses bases de code</a></h3>
+          <div class="meta">AI Weekly • 06/12/2026</div>
+          <p>Le <strong>5 décembre</strong>, Mistral a mis en avant <strong>Vibe</strong> non plus comme un assistant de conversation mais comme un <strong>agent de code pour les « chonky codebases »</strong>, ces dépôts si volumineux qu'ils saturent la plupart des assistants (<a href="https://aiweekly.co/fr/alerts/mistral-sort-vibe-agent-de-code-pour-chonky-codebases" target="_blank">AI Weekly</a>). La page produit décrit un agent qui diagnostique des anomalies, modifie plusieurs fichiers et ouvre des pull-requests avec leurs tests, accessible par <strong>CLI</strong>, dans <strong>VS Code, JetBrains ou Zed</strong>, ou par agents distants « téléportés » vers le terminal, avec saisie vocale <strong>Voxtral</strong> et <strong>plus de 100 outils</strong> connectés via des connecteurs et <strong>MCP</strong> (<a href="https://mistral.ai/fr/products/vibe/" target="_blank">Mistral</a>). Pour les entreprises, l'argument est le même que celui du reste de la gamme : <strong>déploiement sur site, en cloud privé ou sur Mistral Cloud avec résidence complète des données</strong>, et adaptation des modèles via <strong>Mistral Forge</strong> (<a href="https://mistral.ai/fr/products/vibe/" target="_blank">Mistral</a>). Mistral cite en références <strong>ASML, BNP Paribas, le gouvernement du Luxembourg, CMA CGM, Stellantis, La Banque Postale et SNCF</strong> — une liste d'organisations régulées ou critiques pour lesquelles le code ne sort pas de l'infrastructure (<a href="https://aiweekly.co/fr/alerts/mistral-sort-vibe-agent-de-code-pour-chonky-codebases" target="_blank">AI Weekly</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers" target="_blank">TCS devient le premier intégrateur de Crash Dynamics pour les constructeurs automobiles</a></h3>
+          <div class="meta">Tata Consultancy Services (communiqué) • 08/12/2026</div>
+          <p><strong>Tata Consultancy Services</strong> est devenu le <strong>premier intégrateur de systèmes</strong> à construire des solutions sur <strong>Crash Dynamics</strong> (Crashtral), le modèle de physique de Mistral : la mission consiste à bâtir un <strong>démonstrateur de capacité</strong> pour l'automobile, puis à <strong>évaluer, comparer et valider</strong> les modèles du laboratoire sur des scénarios d'ingénierie réels — comportement au choc, comportement des matériaux, protection des occupants —, avec l'objectif d'accélérer les simulations et de réduire les délais de développement (<a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers" target="_blank">TCS</a>). L'initiative prolonge le partenariat stratégique déjà conclu entre les deux entreprises, et les deux partenaires évoquent des extensions possibles à l'<strong>aérodynamique, à l'ingénierie thermique, au moulage par injection, aux semi-conducteurs et à la robotique</strong>, sans calendrier précisé (<a href="https://www.actuia.com/veille/2026-12-09/" target="_blank">ActuIA</a>). Crashtral reste en préversion, ne couvre que les <strong>chocs frontaux</strong> et ne remplace ni la simulation par éléments finis ni les essais physiques qui fondent la certification.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://laclepublique.fr/national/articles/2026/2026-12-11-mistral-ai-defense/" target="_blank">Défense : des modèles téléchargeables, installables et adaptables sans transmettre les données</a></h3>
+          <div class="meta">La Clé publique • 11/12/2026</div>
+          <p>Derrière le discours de l'École militaire se trouve un dispositif opérationnel : le <strong>ministère des Armées</strong> peut <strong>télécharger certains modèles de Mistral</strong>, les installer sur ses propres machines et les <strong>adapter à ses besoins sans transmettre ses données</strong> au laboratoire qui les a conçus (<a href="https://laclepublique.fr/national/articles/2026/2026-12-11-mistral-ai-defense/" target="_blank">La Clé publique</a>). Un <strong>accord-cadre notifié à Mistral en décembre 2025</strong> ouvre cet accès aux différentes armées ainsi qu'à plusieurs organismes de recherche, dont le <strong>Commissariat à l'énergie atomique</strong> et l'<strong>ONERA</strong> (<a href="https://laclepublique.fr/national/articles/2026/2026-12-11-mistral-ai-defense/" target="_blank">La Clé publique</a>). Le cas est emblématique de la promesse commerciale du laboratoire : la valeur n'est pas seulement dans l'abonnement, mais dans la possibilité de faire tourner et de spécialiser le modèle <strong>derrière le mur du client</strong>. Il illustre aussi la limite de l'argument souverain, puisque les performances restent en retrait de celles des modèles frontière américains (<a href="https://laclepublique.fr/national/articles/2026/2026-12-11-mistral-ai-defense/" target="_blank">La Clé publique</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.3" target="_blank">Vibe CLI 3.2.3 : recherche web native, durcissement SSRF et sous-agents automatiques</a></h3>
+          <div class="meta">Mistral AI (GitHub) • 11/12/2026</div>
+          <p>La cadence des mises à jour de l'agent de code dit quelque chose du passage en production : la version <strong>3.2.3 de Vibe CLI</strong>, publiée deux jours après la 3.2.2, comporte <strong>63 entrées dont 33 correctifs</strong> (<a href="https://github.com/mistralai/mistral-vibe/releases/tag/v3.2.3" target="_blank">GitHub</a>). Elle remplace l'ancien connecteur de recherche par un outil <strong><code>web_search</code> natif adossé à l'API Conversations</strong>, qui renvoie des réponses synthétisées avec leurs citations, et durcit l'outil local <code>web_fetch</code> contre les attaques <strong>SSRF</strong>, avec ancrage DNS et approbations limitées à une origine (<a href="https://www.jls42.org/fr/news/ia-actualites-11-dec-2026" target="_blank">jls42</a>). S'ajoutent la recherche dans les conversations, une option <code>--session-id</code> pour reprendre une session nommée, une connexion par compte Mistral (OIDC) couvrant les points d'accès <strong>UE et États-Unis</strong>, et, en session nouvelle, une <strong>délégation automatique à des sous-agents personnalisés</strong> (<a href="https://www.jls42.org/fr/news/ia-actualites-11-dec-2026" target="_blank">jls42</a>). Les fonctions de sécurité — protection contre la falsification de requête côté serveur, périmètre d'approbation — sont désormais traitées comme des fonctions produit, pas comme des correctifs.</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-12-2.png" alt="Deux ingénieurs devant un grand écran incurvé montrant une silhouette de châssis automobile en fil de fer cyan et des flux ambrés" loading="lazy"><figcaption>Usages en production : Crash Dynamics entre dans l'ingénierie automobile par un démonstrateur TCS (illustration générée, sans référent réel).</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-lecture-transversale">🧭 Lecture transversale<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <ul class="jalons">
+<li><strong>L'argent public change de forme, pas de camp.</strong> L'État ne se contente plus de commander des licences : il <strong>prérésereve de la puissance électrique</strong> (700 MW à Poulainville) et appelle à garantir financements et débouchés à Mistral (<a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">FrenchWeb</a>, <a href="https://www.lemonde.fr/international/article/2026/12/10/emmanuel-macron-dresse-le-bilan-de-son-action-en-matiere-de-defense-et-appelle-a-un-effort-de-transformation-existentiel-de-nos-armees_6820339_3210.html" target="_blank">Le Monde</a>). Le soutien devient infrastructurel avant d'être budgétaire, et il n'est pas chiffré.</li>
+<li><strong>Mistral vend l'inverse de la performance frontière.</strong> Pendant que l'écart avec les meilleurs modèles américains reste large (<a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">Artificial Analysis</a>, <a href="https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense" target="_blank">Bloomberg</a>), le laboratoire vend <strong>l'emplacement</strong> : calcul en Europe (<a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">La Tribune</a>), code qui ne sort pas (<a href="https://aiweekly.co/fr/alerts/mistral-sort-vibe-agent-de-code-pour-chonky-codebases" target="_blank">AI Weekly</a>), modèles installables par les armées (<a href="https://laclepublique.fr/national/articles/2026/2026-12-11-mistral-ai-defense/" target="_blank">La Clé publique</a>).</li>
+<li><strong>La part d'usage et la valeur divergent.</strong> Sous 1 % du trafic open weight d'OpenRouter depuis août (<a href="https://www.silicon.fr/data-ia-1372/openrouter-usages-ia-230999" target="_blank">Silicon.fr</a>), Mistral adhère à France Datacenter et signe chez des industriels et des banques (<a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">La Tribune</a>). Le modèle économique se déplace des tokens vendus à la passerelle vers les déploiements privés.</li>
+    </ul>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-prospective">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <p style="color:var(--muted);margin:6px 0 2px">Jalons cités dans les articles et signaux de cette édition (aucun élément ajouté) :</p>
+    <ul class="jalons">
+<li><strong>Court terme — décembre 2026 à 2027 :</strong> publication des <strong>poids ouverts de Crashtral</strong> attendue sur Hugging Face et couverture élargie au-delà des chocs frontaux, selon le cadre décrit par <strong>TCS</strong> (<a href="https://www.tcs.com/who-we-are/newsroom/press-release/tcs-selected-first-systems-integrator-bring-mistrals-crash-dynamics-model-global-auto-makers" target="_blank">TCS</a>) ; à <strong>Poulainville</strong>, la <strong>puissance effectivement attribuée</strong>, la capacité disponible en <strong>2027</strong> et l'identité des premiers clients « restent à préciser » (<a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">FrenchWeb</a>) ; mise en service du site suédois de <strong>Borlänge</strong> prévue en <strong>2027</strong> (<a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">FrenchWeb</a>).</li>
+<li><strong>Moyen terme — 2027 à 2028 :</strong> l'<strong>AI Act</strong> et la <strong>directive sur la responsabilité</strong> continuent de se préciser au Parlement européen, avec Mistral entendu sur les deux textes (<a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">Agence Europe</a>) ; <strong>Epoch AI</strong> projette <strong>79 MW</strong> de puissance exploitée par Mistral en <strong>2028</strong>, très loin du gigawatt cible évoqué par le projet industriel (<a href="https://intelligenceprogress.com/data-centers/companies/mistral-ai" target="_blank">Intelligence Progress</a>).</li>
+<li><strong>Long terme — 2030 :</strong> la trajectoire de puissance projetée plafonne à <strong>79 MW en janvier 2030</strong> dans le suivi d'Epoch AI, alors que le programme européen de calcul porté par le laboratoire vise un ordre de grandeur très supérieur (<a href="https://intelligenceprogress.com/data-centers/companies/mistral-ai" target="_blank">Intelligence Progress</a>) ; le <strong>consortium Campus AI</strong> (Bpifrance, MGX) annonce de son côté un horizon « jusqu'à 3 GW » sans échéance publique (<a href="https://www.frenchweb.fr/breaking-news/mistral-ai-pourrait-il-s-installer-sur-l-ancien-site-d-ynsect/426dc9c7-eb4c-4393-b5d1-f32e662c0932" target="_blank">FrenchWeb</a>).</li>
+    </ul>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-signaux-faibles">📡 Signaux faibles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <div class="weak">
+        <div class="w-item">
+          <p><strong>1.</strong> <strong>Le goulot d'étranglement s'appelle le calcul.</strong> Le suivi d'<strong>Epoch AI</strong> recense <strong>2 sites</strong> où Mistral possède les puces, pour <strong>31 MW de puissance actuelle</strong> et <strong>79 MW projetés</strong> si tous les projets aboutissent — un ordre de grandeur sans rapport avec les objectifs affichés du gigawatt (<a href="https://intelligenceprogress.com/data-centers/companies/mistral-ai" target="_blank">Intelligence Progress</a>). L'adhésion à <strong>France Datacenter</strong> se lit comme une tentative de peser sur cette couche (<a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">La Tribune</a>).</p>
+          <ul>
+<li><a href="https://intelligenceprogress.com/data-centers/companies/mistral-ai" target="_blank">https://intelligenceprogress.com/data-centers/companies/mistral-ai</a></li>
+<li><a href="https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul" target="_blank">https://www.latribune.fr/article/tech/intelligence-artificielle/1167157461123/mistral-rejoint-france-datacenter-pour-ancrer-sa-strategie-dans-le-cloud-et-le-calcul</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>2.</strong> <strong>L'Eurogroupe se range derrière un laboratoire privé.</strong> Le président de l'Eurogroupe <strong>Kyriakos Pierrakakis</strong> a appelé à soutenir Mistral le jour même où <strong>Emmanuel Macron</strong> en faisait un « bien public européen », sans qu'aucun autre gouvernement n'annonce d'engagement dans la dépêche de l'<strong>AFP</strong> (<a href="https://www.courrierinternational.com/depeche/macron-appelle-l-europe-a-soutenir-mistral-ai-bien-public-europeen.afp.com.20261210.doc.e23z8cq.xml" target="_blank">Agence France-Presse</a>, <a href="https://maccus.fr/macron-mistral-ia-frontiere/" target="_blank">Maccus</a>).</p>
+          <ul>
+<li><a href="https://www.courrierinternational.com/depeche/macron-appelle-l-europe-a-soutenir-mistral-ai-bien-public-europeen.afp.com.20261210.doc.e23z8cq.xml" target="_blank">https://www.courrierinternational.com/depeche/macron-appelle-l-europe-a-soutenir-mistral-ai-bien-public-europeen.afp.com.20261210.doc.e23z8cq.xml</a></li>
+<li><a href="https://maccus.fr/macron-mistral-ia-frontiere/" target="_blank">https://maccus.fr/macron-mistral-ia-frontiere/</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>3.</strong> <strong>La sécurité des agents devient un sujet parlementaire.</strong> Devant la commission <strong>IMCO</strong>, Mistral a été interrogé sur le <strong>piratage de Hugging Face en juillet 2026</strong> par des agents d'IA et a renvoyé la faute à une « négligence » d'acteurs ayant mal surveillé leurs systèmes (<a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">Agence Europe</a>). Le débat sur l'IA de défense se déplace de la performance vers l'exploitabilité.</p>
+          <ul>
+<li><a href="https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe" target="_blank">https://agenceurope.eu/fr/bulletin/article/14001/13/du-cada-a-la-directive-sur-la-responsabilite-en-matiere-dia-mistral-ai-passe-en-revue-les-chantiers-numeriques-de-lue-devant-la-commission-du-pe</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>4.</strong> <strong>L'écart avec la frontière reste le point faible de l'argument souverain.</strong> <strong>Mistral Large 4</strong> plafonne à <strong>26 points</strong> d'indice d'intelligence chez <strong>Artificial Analysis</strong> (<a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">Artificial Analysis</a>) alors que son classement honorifique — premier modèle hors États-Unis et Chine — est mis en avant comme argument politique (<a href="https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense" target="_blank">Bloomberg</a>). Un titre de « référence » n'est pas un titre d'avance.</p>
+          <ul>
+<li><a href="https://artificialanalysis.ai/models/mistral-large-4" target="_blank">https://artificialanalysis.ai/models/mistral-large-4</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense" target="_blank">https://www.bloomberg.com/news/articles/2026-12-10/macron-urges-use-of-european-ai-frontier-models-for-defense</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>5.</strong> <strong>Le recrutement va plus vite que la communication.</strong> Fin <strong>novembre</strong>, le suivi de <strong>FourWeekMBA</strong> comptait <strong>235 postes ouverts</strong> chez Mistral ; au <strong>9 décembre</strong>, il en dénombre <strong>287</strong>, dont <strong>31 % en ingénierie</strong> et <strong>59 % à Paris</strong>. Le centre de gravité reste français, ce qui éclaire la répartition des 4 Md€ d'infrastructures (<a href="https://fourweekmba.com/fr/ai-mistral-ai-propose-287-postes-%C3%A0-pourvoir--dont-31-en-ing%C3%A9nierie-et-59-%C3%A0-Paris./" target="_blank">FourWeekMBA</a>).</p>
+          <ul>
+<li><a href="https://fourweekmba.com/fr/ai-mistral-ai-propose-287-postes-%C3%A0-pourvoir--dont-31-en-ing%C3%A9nierie-et-59-%C3%A0-Paris./" target="_blank">https://fourweekmba.com/fr/ai-mistral-ai-propose-287-postes-%C3%A0-pourvoir--dont-31-en-ing%C3%A9nierie-et-59-%C3%A0-Paris./</a></li>
+          </ul>
+        </div>
+    </div>
+  </div>
+
+  <div class="tarifs" id="zone-tarifs">
+    <h2 id="zone-tarifs-du-moment">💰 Tarifs du moment<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <p><em>Sources : <a href="https://docs.mistral.ai/inference/pricing" target="_blank">docs.mistral.ai/inference/pricing</a> et <a href="https://mistral.ai/pricing" target="_blank">mistral.ai/pricing</a>, consultés le 12/12/2026. <strong>Aucun changement de tarif API ou d'abonnement sur les modèles Mistral cette semaine</strong> ; la grille intègre en revanche plusieurs modèles tiers hébergés. Prix API en dollars, hors taxes.</em></p>
+    <ul>
+<li><strong>Mistral Large 4 (API)</strong> : <strong>0,70 $ /M</strong> de tokens en entrée · <strong>0,07 $ /M</strong> en entrée mise en cache · <strong>2,10 $ /M</strong> en sortie. La <strong>Batch API</strong> applique <strong>−50 %</strong> ; l'<strong>inférence régionale UE</strong> est facturée <strong>+10 %</strong> (endpoint <code>api.eu.mistral.ai</code>).</li>
+<li><strong>Modèles tiers hébergés sur Mistral Cloud</strong> : <strong>GLM-5.4</strong> et <strong>GLM 5.3</strong> <strong>1,40 $ / 0,14 $ / 4,40 $</strong>, <strong>GLM 5.3 Flash</strong> <strong>0,15 $ / 0,03 $ / 0,50 $</strong>, <strong>DeepSeek V4.1 Flash 1017</strong> <strong>0,30 $ / 0,007 $ / 1,20 $</strong>.</li>
+<li><strong>Modèles plus légers</strong> : Mistral Small 4 <strong>0,15 $ / 0,60 $</strong> ; Ministral 3 — 14B / 8B / 3B — <strong>0,20 $ / 0,15 $ / 0,10 $</strong> (entrée comme sortie) ; Magistral Medium <strong>2 $ / 5 $</strong>, Magistral Small <strong>0,50 $ / 1,50 $</strong>.</li>
+<li><strong>Multimodal, audio, embeddings</strong> : OCR 4.1 <strong>4 $ / 1 000 pages</strong>, OCR 3 <strong>2 $ / 1 000 pages</strong> ; Voxtral Mini Transcribe 3 <strong>0,0035 $ la minute</strong>, Realtime 3 <strong>0,008 $ la minute</strong>, Small Transcribe 3 <strong>0,004 $ la minute</strong>, Mini TTS 3 <strong>13 $ / M de caractères</strong> ; Codestral Embed <strong>0,15 $</strong>, Mistral Embed <strong>0,10 $</strong> ; Mistral Moderation 2 <strong>gratuit</strong> ; les modèles <strong>Timestral</strong> sont <strong>auto-hébergés</strong>. <strong>Clipstral</strong> et <strong>Crashtral</strong> sont diffusés en <strong>poids ouverts</strong>, sans tarif API public à ce jour : déploiement et adaptation <strong>sur devis</strong>.</li>
+<li><strong>Vibe (ex-Le Chat)</strong> : <strong>Gratuit</strong> ; <strong>Pro 14,99 $/mois</strong> (tarif <strong>étudiant vérifié : 5,99 $</strong>) ; <strong>Team 24,99 $ / utilisateur/mois</strong>, soit <strong>50 $/mois à partir de deux sièges</strong> ; <strong>Enterprise sur devis</strong> (modèles et agents personnalisés, SSO SAML, journaux d'audit, marque blanche, <strong>déploiement sur site ou en cloud privé</strong>). <strong>Vibe CLI, Vibe for IDE et l'application de bureau</strong> sont inclus selon le palier ; la <strong>recherche web</strong> est facturée à l'usage au-delà des plafonds.</li>
+<li><strong>Repères concurrence (tiers, daté du 06/11/2026, non re-vérifié cette semaine)</strong> : l'abonnement intermédiaire de <strong>ChatGPT</strong> était annoncé autour de <strong>23 €/mois</strong>, <strong>Gemini AI Pro</strong> à <strong>21,99 €/mois</strong> et <strong>Claude Pro</strong> à <strong>18 € HT/mois</strong>. Les offres <strong>Mistral Studio</strong>, <strong>Mistral Compute</strong> (GPU réservés) et les déploiements privés restent <strong>sur devis</strong>.</li>
+    </ul>
+  </div>
+
+  <footer>Archives HERMES · <a href="index.html">page passerelle</a></footer>
+</div>
+<script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+</script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme" onclick="hvToggleTheme(event)">
+  <span id="hv-ti">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  if(!t){t='dark'} document.documentElement.dataset.theme=t;})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=cur==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var d=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.textContent=d?'☀️':'&#127769;&#65039;'; t.textContent=d?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body>
+</html>
