@@ -1,0 +1,892 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille Informatique Quantique — 16 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:#0f172a; --ink:#f3f4f6; --muted:#d1d5db;
+      --border:#1f2937; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,#0f172a);
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:#0ea5e9;color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .pill.violet{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .tag{display:inline-block;margin:8px 6px 0 0;padding:2px 8px;border-radius:8px;font-size:.72rem;background:rgba(99,102,241,.10);color:var(--accent-2);border:1px solid rgba(99,102,241,.25)}
+    .maturite,.horizon{display:inline-block;margin:8px 6px 0 0;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+    .m-b{background:rgba(16,185,129,.14);color:#059669;border:1px solid rgba(16,185,129,.4)}
+    .m-r{background:rgba(245,158,11,.14);color:#b45309;border:1px solid rgba(245,158,11,.4)}
+    .m-t{background:rgba(239,68,68,.12);color:#dc2626;border:1px solid rgba(239,68,68,.35)}
+    .m-d{background:rgba(14,165,233,.14);color:#0284c7;border:1px solid rgba(14,165,233,.4)}
+    .h-c{background:rgba(14,165,233,.14);color:#0284c7;border:1px solid rgba(14,165,233,.4)}
+    .h-m{background:rgba(245,158,11,.14);color:#b45309;border:1px solid rgba(245,158,11,.4)}
+    .h-l{background:rgba(139,92,246,.14);color:#7c3aed;border:1px solid rgba(139,92,246,.4)}
+    .flag{color:#b45309;font-weight:600;font-size:.8rem}
+    .note{border:1px dashed var(--border);border-radius:14px;padding:10px 14px;margin:10px 18px 16px;color:var(--muted);font-size:.85rem;background:var(--panel)}
+    .visuels{margin-top:22px}
+    .visuels h2{font-size:1.1rem;margin:0 0 10px}
+    .synthese{margin-top:22px}
+    .synthese h2{font-size:1.1rem;margin:0 0 10px}
+    .signal{border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+    .signal b{color:var(--accent-2)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+      .kpis{grid-template-columns:repeat(4,1fr)}
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal-src{margin-top:8px;font-size:12.5px;color:var(--muted);}
+    .signal-src a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);}
+    .signal-src a:hover{color:var(--accent-2);border-bottom-color:var(--accent-2);}
+
+.maturite.m-d{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.maturite.m-b{background:rgba(64,220,255,.14);color:#40dcff;border:1px solid rgba(64,220,255,.45)}
+.maturite.m-r{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.maturite.m-t{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.horizon.h-c{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.horizon.h-m{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.horizon.h-l{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.maturite.m-d{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.maturite.m-b{background:rgba(64,220,255,.14);color:#40dcff;border:1px solid rgba(64,220,255,.45)}
+.maturite.m-r{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.maturite.m-t{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.horizon.h-c{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.horizon.h-m{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.horizon.h-l{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.maturite.m-d{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.maturite.m-b{background:rgba(64,220,255,.14);color:#40dcff;border:1px solid rgba(64,220,255,.45)}
+.maturite.m-r{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.maturite.m-t{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.horizon.h-c{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.horizon.h-m{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.horizon.h-l{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.maturite.m-d{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.maturite.m-b{background:rgba(64,220,255,.14);color:#40dcff;border:1px solid rgba(64,220,255,.45)}
+.maturite.m-r{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.maturite.m-t{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}
+.horizon.h-c{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.horizon.h-m{background:rgba(255,179,71,.14);color:#ffb347;border:1px solid rgba(255,179,71,.45)}
+.horizon.h-l{background:rgba(167,139,250,.16);color:#a78bfa;border:1px solid rgba(167,139,250,.45)}</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-quantique-2026-12-16.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">6</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷🇪🇺 Marché France & Europe</a><a class="vt" href="#zone-monde">🌍 Monde — Pertinence Europe</a><a class="vt" href="#zone-innov">🔬 Innovations Matérielles & Logicielles</a><a class="vt" href="#zone-prospect">🚀 Prospective & Impacts Sectoriels</a><a class="vt" href="#zone-images-schemas-analyses">🖼️ Images & schémas analysés</a><a class="vt" href="#zone-synthese">📊 Synthèse</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 6 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">Marché France & Europe</a><a class="vt" href="#zone-monde">Monde — Pertinence Europe</a><a class="vt" href="#zone-innov">Innovations Matérielles & Logicielles</a><a class="vt" href="#zone-prospect">Prospective & Impacts Sectoriels</a><a class="vt" href="#zone-images-schemas-analyses">Images & schémas analysés</a><a class="vt" href="#zone-synthese">Synthèse — 5 signaux faibles à surveiller</a></div></div></nav>
+<div class="wrap">
+<header>
+  <div>
+    <h1>⚛️ Veille Informatique Quantique</h1>
+    <p>France &amp; Europe • Monde • Matériel &amp; Logiciel • Prospective — généré automatiquement par Hermes</p>
+    <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+  </div>
+  <time datetime="2026-12-16">16 décembre 2026</time>
+</header>
+<div class="kpis">
+  <div class="kpi kpi-click" onclick="document.getElementById('zone-france').scrollIntoView({behavior:'smooth',block:'start'});this.classList.remove('zone-flash');void this.offsetWidth;this.classList.add('zone-flash');">
+    <div class="label">🇫🇷🇪🇺 France &amp; Europe</div>
+    <div class="value">6</div>
+  </div>
+  <div class="kpi kpi-click" onclick="document.getElementById('zone-monde').scrollIntoView({behavior:'smooth',block:'start'});this.classList.remove('zone-flash');void this.offsetWidth;this.classList.add('zone-flash');">
+    <div class="label">🌍 Monde</div>
+    <div class="value">6</div>
+  </div>
+  <div class="kpi kpi-click" onclick="document.getElementById('zone-innov').scrollIntoView({behavior:'smooth',block:'start'});this.classList.remove('zone-flash');void this.offsetWidth;this.classList.add('zone-flash');">
+    <div class="label">🔬 Innovations</div>
+    <div class="value">6</div>
+  </div>
+  <div class="kpi kpi-click" onclick="document.getElementById('zone-prospect').scrollIntoView({behavior:'smooth',block:'start'});this.classList.remove('zone-flash');void this.offsetWidth;this.classList.add('zone-flash');">
+    <div class="label">🚀 Prospective</div>
+    <div class="value">7</div>
+  </div>
+</div>
+<div class="badges">
+  <span class="pill blue">📰 25 articles</span>
+  <span class="pill green">📅 16 décembre 2026</span>
+  <span class="pill yellow">⚠️ Réserves de source signalées : 25</span>
+  <span class="pill violet">🔎 Fenêtre unique : 7 jours (09/12/2026 → 16/12/2026)</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-head" id="zone-france"><div class="card-title">🇫🇷🇪🇺 Marché France &amp; Europe<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body">
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.defense.gouv.fr/dga/actualites/france-franchit-nouvelle-etape-course-mondiale-au-quantique-lancement-phase-2-du-programme-proqcima" target="_blank" rel="noopener">PROQCIMA phase 2 : Alice &amp; Bob, Quandela et Quobly restent en lice, Pasqal et C12 sortent, la cible passe à 1 024 qubits logiques</a></h3>
+        <div class="meta">Ministère des Armées / DGA (communiqué) • 11/12/2026</div>
+        <p>La DGA a retenu Alice &amp; Bob (qubits de chat supraconducteurs), Quandela (matière-lumière) et Quobly (spins sur silicium) pour la phase 2 du programme PROQCIMA, copiloté avec l'Agence de l'innovation de défense sur France 2030 ; Pasqal (atomes neutres) et C12 (nanotubes de carbone) ne poursuivent pas. Chaque société retenue reçoit 36 M€ (contre 12 M€ en phase 1), dont 30 M€ engagés avant fin 2026, et la cible 2032 est portée de 128 à 1 024 qubits logiques, avec un élargissement du périmètre à des usages civils. La phase 2 doit démontrer la correction d'erreurs tolérante aux fautes sur du matériel et de premiers blocs algorithmiques sur qubits logiques, deux prototypes universels étant attendus en 2032, et préparer une échelle industrielle ainsi que la vente à des tiers. <span class="flag">⚠️ Calendrier et cible de 1 024 qubits logiques sont des objectifs de programme, pas des résultats ; l'exclusion de Pasqal est motivée publiquement par le ministère par la concurrence et, selon la presse, par le risque de captation étrangère lié à sa cotation à New York ; C12 indique avoir choisi de poursuivre hors PROQCIMA.</span></p>
+        <div class="meta" style="margin-top:4px">It for Business — analyse de la phase 2 et des trois lauréats (15/12/2026) — <a href="https://www.itforbusiness.fr/proqcima-phase-2-ordinateur-quantique-souverain-111148" target="_blank" rel="noopener">https://www.itforbusiness.fr/proqcima-phase-2-ordinateur-quantique-souverain-111148</a></div>
+        <span class="tag">PROQCIMA</span>
+        <span class="tag">DGA</span>
+        <span class="tag">France 2030</span>
+        <span class="tag">souveraineté</span>
+        <span class="tag">Alice &amp; Bob</span>
+        <span class="tag">Quandela</span>
+        <span class="tag">Quobly</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://quantumcomputingreport.com/c12-reports-three-carbon-nanotube-spin-qubit-milestones-and-exits-frances-proqcima-program/" target="_blank" rel="noopener">C12 annonce trois jalons sur nanotubes de carbone, quitte PROQCIMA et obtient un lauréat Innov'up France 2030</a></h3>
+        <div class="meta">Quantum Computing Report • 14/12/2026</div>
+        <p>C12 publie trois jalons sur son architecture de spins dans des nanotubes de carbone suspendus : un bruit de charge mesuré à 0,026 ± 0,002 μeV²/Hz (cible de fabrication simulée &lt; 0,025 μeV²/Hz) compatible avec des codes LDPC, un médiateur charge-qubit couplé à un résonateur à haute impédance avec une cohérence dix fois supérieure aux qubits de charge comparables, et quatre dispositifs couplés à un même résonateur supraconducteur (porte à deux qubits simulée à 87 %). L'entreprise indique quitter PROQCIMA pour poursuivre sa feuille de route en propre, reste partenaire de l'AID et du SGPI, et décroche un lauréat Innov'up Région Île-de-France / Bpifrance pour le tri cryogénique automatisé de puces ; son intégration HPC ouverte via QDMI avec le Munich Quantum Software Company a été mise en avant au sommet franco-allemand du 2 décembre. <span class="flag">⚠️ Résultats d'entreprise, non répliqués ; la cohérence et les fidélités annoncées portent sur des dispositifs uniques ; la « sortie » de PROQCIMA n'est pas commentée par la DGA, et le lauréat Innov'up est une aide régionale, pas un contrat public de défense.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum Computing Report — lauréat Innov'up et intégration QDMI avec MQSC — <a href="https://quantumcomputingreport.com/c12-secures-france-2030-innovup-grant-for-automated-cryogenic-chip-screening-and-advances-open-hpc-integration-with-mqsc/" target="_blank" rel="noopener">https://quantumcomputingreport.com/c12-secures-france-2030-innovup-grant-for-automated-cryogenic-chip-screening-and-advances-open-hpc-integration-with-mqsc/</a></div>
+        <span class="tag">C12</span>
+        <span class="tag">nanotubes de carbone</span>
+        <span class="tag">spins</span>
+        <span class="tag">France</span>
+        <span class="tag">France 2030</span>
+        <span class="tag">Innov'up</span>
+        <span class="tag">QDMI</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://planqc.eu/news/planqc-leads-14-million-uk-project-advancing-fault-tolerant-quantum-computing" target="_blank" rel="noopener">planqc décroche près de 14 M£ avec Cambridge et Phasecraft pour un banc d'essai à atomes neutres de 1 000 qubits sous ProQure</a></h3>
+        <div class="meta">planqc (communiqué) • 14/12/2026</div>
+        <p>Le consortium mené par planqc UK, avec Phasecraft et l'Université de Cambridge (Cavendish Laboratory), est retenu pour un contrat de près de 14 M£ du programme britannique ProQure. Le projet BEAQCON, d'une durée de 24 mois, doit construire et exploiter à Cambridge un banc d'essai full-stack à atomes neutres d'ytterbium-171 d'au moins 1 000 qubits physiques, cibler des fidélités supérieures à 99,9 % à une porte et 99,5 % à deux portes, et démontrer que l'information encodée est plus fiable que les opérations physiques sous-jacentes. Phasecraft co-concevra un algorithme de modélisation d'impuretés dans des matériaux fortement corrélés (batteries, semi-conducteurs, catalyse) ; le projet prépare la phase 2 de ProQure, dont les contrats peuvent atteindre 75 M£. <span class="flag">⚠️ Fidélités cibles, non mesurées ; contrat de phase 1 annoncé par le consortium (sous réserve de mise au point définitive) ; le testbed est un livrable à 24 mois, aucune machine n'est encore en service.</span></p>
+        <div class="meta" style="margin-top:4px">The Next Web — analyse du contrat et du programme ProQure (14/12/2026) — <a href="https://thenextweb.com/news/planqc-beaqcon-14m-proqure-quantum-cambridge" target="_blank" rel="noopener">https://thenextweb.com/news/planqc-beaqcon-14m-proqure-quantum-cambridge</a></div>
+        <div class="meta" style="margin-top:4px">EU-Startups — montant converti et contexte (14/12/2026) — <a href="https://www.eu-startups.com/2026/12/planqc-led-consortium-selected-for-nearly-e16-77-million-uk-govt-contract-to-advance-fault-tolerant-quantum-computing/" target="_blank" rel="noopener">https://www.eu-startups.com/2026/12/planqc-led-consortium-selected-for-nearly-e16-77-million-uk-govt-contract-to-advance-fault-tolerant-quantum-computing/</a></div>
+        <span class="tag">planqc</span>
+        <span class="tag">ProQure</span>
+        <span class="tag">Royaume-Uni</span>
+        <span class="tag">atomes neutres</span>
+        <span class="tag">correction d'erreurs</span>
+        <span class="tag">Phasecraft</span>
+        <span class="tag">Cambridge</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.pasqal.com/blog/light4q-advancing-laser-technologies-to-scale-neutral-atom-quantum-computing/" target="_blank" rel="noopener">Pasqal s'associe à l'Institut d'Optique, au CNRS et à TOPTICA France dans la chaire industrielle LIGHT4Q sur les lasers des processeurs à atomes neutres</a></h3>
+        <div class="meta">Pasqal (blog) • 11/12/2026</div>
+        <p>La chaire industrielle LIGHT4Q, portée par l'Institut d'Optique (LP2N, CNRS, université de Bordeaux) et soutenue par l'ANR, réunit TOPTICA France, Pasqal, le CNRS et l'université de Bordeaux pour développer les sources lasers à haute puissance, bas bruit et longue durée dont les processeurs à atomes neutres ont besoin à grande échelle. Chaque atome exige sa pince optique : plus le registre grandit, plus la puissance et la stabilité de la lumière deviennent déterminantes, et le bruit laser dégrade directement la fidélité des portes. La chaire démarre le 1er mars 2027 à Bordeaux pour quatre ans (direction scientifique Giorgio Santarelli, CNRS ; co-direction industrielle Germain Guiraud, TOPTICA France) et finance aussi la formation d'une nouvelle génération de chercheurs. <span class="flag">⚠️ Chaire de recherche qui débute en mars 2027 : aucune performance ni production industrielle annoncée.</span></p>
+        <span class="tag">Pasqal</span>
+        <span class="tag">lasers</span>
+        <span class="tag">atomes neutres</span>
+        <span class="tag">CNRS</span>
+        <span class="tag">Institut d'Optique</span>
+        <span class="tag">ANR</span>
+        <span class="tag">France</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.ikerbasque.net/en/news/basque-country-forefront-hybrid-supercomputing-worldwide" target="_blank" rel="noopener">Le Pays basque relie son IBM Quantum System Two au supercalculateur Hyperion par fibre privée et lance un premier cas d'usage hybride</a></h3>
+        <div class="meta">Ikerbasque / gouvernement basque (communiqué) • 14/12/2026</div>
+        <p>Le gouvernement basque et le DIPC ont présenté à Donostia l'intégration par fibre optique et réseau privé du calculateur IBM Quantum System Two, hébergé à Ikerbasque, au supercalculateur Hyperion du DIPC. Via l'API Quantum System d'IBM, les chercheurs lancent des algorithmes hybrides depuis l'environnement HPC, combinant calcul classique, quantique et IA ; la première application porte sur SQD (Sample-Based Quantum Diagonalization), où le processeur quantique identifie les configurations électroniques pertinentes et le supercalculateur complète le calcul, appliquée à un complexe de manganèse à deux centres métalliques. Le déploiement intervient un an après la mise en service du premier IBM Quantum System Two installé en Europe à Donostia (stratégie BasQ) et prépare le futur supercalculateur ATENEA annoncé pour 2027. <span class="flag">⚠️ Première application scientifique annoncée, sans résultat publié ni comparaison à une référence classique ; la revendication d'exhaustivité concerne l'installation IBM, pas la performance.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum.world — contexte et chiffres du couplage IBM-Hyperion (14/12/2026) — <a href="https://quantum.world/news/basque-country-ibm-quantum-hyperion-link" target="_blank" rel="noopener">https://quantum.world/news/basque-country-ibm-quantum-hyperion-link</a></div>
+        <span class="tag">Pays basque</span>
+        <span class="tag">IBM Quantum</span>
+        <span class="tag">Hyperion</span>
+        <span class="tag">HPC hybride</span>
+        <span class="tag">SQD</span>
+        <span class="tag">chimie quantique</span>
+        <span class="tag">Europe</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.eib.org/en/press/all/2026-489-eib-group-approves-first-investment-under-expanded-european-tech-champions-initiative-as-part-of-eur12-5-billion-financing-package" target="_blank" rel="noopener">La BEI approuve 12,5 Md€ de financements, dont 4 Md€ TechEU incluant le quantique et 300 M€ pour le Scaleup Europe Fund</a></h3>
+        <div class="meta">Banque européenne d'investissement (communiqué) • 10/12/2026</div>
+        <p>Le groupe BEI (BEI et FEI) a approuvé 12,5 Md€ de nouveaux financements, dont 4 Md€ au titre du programme TechEU pour l'IA, le quantique, les semi-conducteurs, la robotique et l'espace. Le paquet inclut jusqu'à 300 M€ de soutien au Scaleup Europe Fund de la Commission (fonds géré par EQT, qui co-dirige la série B de planqc), 1,5 Md€ de dette de croissance au titre d'InvestEU et le premier investissement d'Innovation Industries IV (semi-conducteurs, photonique, calcul avancé). Pour les sociétés quantiques, les deux voies sont l'equity via le fonds (tickets habituels de 30 à 300 M€) et le prêt BEI (10 à 50 M€) pour la R&amp;D menée en UE, sur dossier. <span class="flag">⚠️ Enveloppes cadres approuvées, sans attribution nominative à une société quantique dans ce communiqué ; le soutien de 300 M€ au Scaleup Europe Fund est un plafond, pas un engagement versé.</span></p>
+        <div class="meta" style="margin-top:4px">The Quantum Insider — comment les sociétés quantiques peuvent accéder aux 300 M€ (10/12/2026) — <a href="https://thequantuminsider.com/2026/12/10/eib-group-approves-up-to-e300-million-for-scaleup-europe-fund/" target="_blank" rel="noopener">https://thequantuminsider.com/2026/12/10/eib-group-approves-up-to-e300-million-for-scaleup-europe-fund/</a></div>
+        <span class="tag">BEI</span>
+        <span class="tag">Scaleup Europe Fund</span>
+        <span class="tag">EQT</span>
+        <span class="tag">financement</span>
+        <span class="tag">Europe</span>
+        <span class="tag">souveraineté</span>
+        <span class="tag">TechEU</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" id="zone-monde"><div class="card-title">🌍 Monde — Pertinence Europe<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body">
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade" target="_blank" rel="noopener">IBM vise un revenu annuel quantique de 30 Md$ à une décennie et 5 Md$ dès 2030, avec Starling (200 qubits logiques) calé sur 2029</a></h3>
+        <div class="meta">IBM Newsroom (Quantum Day investisseurs) • 10/12/2026</div>
+        <span class="maturite m-b">Maturité : Beta</span>
+        <p>Lors de sa journée investisseurs à Yorktown Heights, IBM a projeté près de 5 Md$ de revenus annuels liés au quantique d'ici 2030 et 30 Md$ de potentiel annuel à une décennie, adossés à plus de 10 Md$ d'investissements sur cinq ans et à une flotte cloud disponible 97 % du temps où environ 350 organisations exécutent des charges quantiques. La société détaille son processeur Nighthawk r2 (jusqu'à 7 500 opérations sur 120 qubits, 100 000 circuits par seconde), prévoit Nighthawk r3 (520 qubits, 10 000 opérations) puis deux processeurs r3 liés en un système de plus de 1 000 qubits, et vise Starling en 2029 avec 200 qubits logiques grâce aux codes qLDPC et à une cryogénie modulaire. Elle cite aussi l'acquisition de HRL Laboratories, la fonderie Anderon (1 Md$ du CHIPS Act plus 1 Md$ d'IBM) et sa sélection en phase C de la DARPA QBI. <span class="flag">⚠️ Projections commerciales commandées à BCG et objectifs de feuille de route, pas des résultats livrés ; les chiffres de Nighthawk r2 sont des maximums constructeur.</span></p>
+        <div class="meta" style="margin-top:4px">SiliconANGLE — reprise détaillée de la journée investisseurs (10/12/2026) — <a href="https://siliconangle.com/2026/12/10/ibms-quantum-forecast-runs-from-nearly-5b-by-2030-to-30b-a-year-within-a-decade/" target="_blank" rel="noopener">https://siliconangle.com/2026/12/10/ibms-quantum-forecast-runs-from-nearly-5b-by-2030-to-30b-a-year-within-a-decade/</a></div>
+        <span class="tag">IBM</span>
+        <span class="tag">Quantum Day</span>
+        <span class="tag">feuille de route</span>
+        <span class="tag">Starling</span>
+        <span class="tag">Nighthawk</span>
+        <span class="tag">qLDPC</span>
+        <span class="tag">revenus</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener">Google Quantum AI signe son premier contrat commercial on-premises avec le MIT, installation en 2027 et ouverture en 2028</a></h3>
+        <div class="meta">Google Quantum AI (blog) et MIT News • 09/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>Google Quantum AI a conclu avec le MIT un accord pluriannuel pour installer, exploiter et maintenir un calculateur quantique supraconducteur dédié sur le campus de Cambridge (Massachusetts), au nouveau Quantum Systems Laboratory (bâtiment 39) ; l'installation commence en 2027 et l'accès des chercheurs est prévu en 2028 à l'ouverture du laboratoire. C'est le premier système commercial on-premises de Google, qui en restera propriétaire et opérateur, et le premier calculateur quantique installé par l'entreprise dans un laboratoire universitaire. Trois axes annoncés : simulation de systèmes fortement corrélés, correction d'erreurs et algorithmes (flux de travail sur qubits logiques) et formation ; le prix n'est pas divulgué et la machine embarquera le dernier processeur disponible à l'installation. <span class="flag">⚠️ Contrat signé, machine non installée : l'accès effectif est annoncé pour 2028 ; performance du processeur non précisée (Google évoque des progrès 2026-2027 supérieurs à Willow sans chiffres publiés).</span></p>
+        <div class="meta" style="margin-top:4px">MIT News — le laboratoire et les trois axes de recherche (09/12/2026) — <a href="https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209" target="_blank" rel="noopener">https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209</a></div>
+        <span class="tag">Google Quantum AI</span>
+        <span class="tag">MIT</span>
+        <span class="tag">on-premises</span>
+        <span class="tag">commercialisation</span>
+        <span class="tag">supraconducteur</span>
+        <span class="tag">États-Unis</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies" target="_blank" rel="noopener">Les États-Unis soumettent à licence mondiale la cryogénie à hélium, les logiciels Cryo-ECAD et les cavités résonantes utilisés par le quantique</a></h3>
+        <div class="meta">Federal Register / BIS — règle intérimaire finale (publiée le 15/12, annoncée le 11/12) • 15/12/2026</div>
+        <span class="maturite m-d">Maturité : Disponible</span>
+        <p>Le Bureau of Industry and Security (BIS) du Commerce américain a émis une règle intérimaire instaurant, pour toutes les destinations mondiales, une exigence de licence à motif de stabilité régionale pour quatre familles critiques : les réfrigérateurs à hélium en boucle fermée de puissance ≥ 1 500 W à 4,5 K (nouvel ECCN 3A004), les logiciels Cryo-ECAD de conception de circuits CMOS cryogéniques (3D008), les cavités résonantes ultra-stables à pertes optiques &lt; 30 ppm et leurs composants (6A004, 6A005, 6C004) et les logiciels et technologies de backside power delivery (3D007, 3E005). La règle, en vigueur depuis le 15 décembre, s'applique aussi aux transferts entre entités affiliées, aux livraisons de logiciels et aux collaborations d'ingénierie transfrontalières ; seules les exceptions GOV et STA (Country Group A:5) restent ouvertes, et la Chine a protesté sans annoncer de contre-mesure. <span class="flag">⚠️ Règle annoncée le 11/12 et entrée en vigueur le 15/12 ; commentaires ouverts jusqu'au 16/02/2027, les ECCNs et le seuil de 1 500 W peuvent être ajustés.</span></p>
+        <div class="meta" style="margin-top:4px">Reuters — annonce du 11/12/2026 — <a href="https://www.reuters.com/5f374b32b07b/technology/us-impose-export-licensing-requirement-some-quantum-semiconductor-technology-2026-12-11/" target="_blank" rel="noopener">https://www.reuters.com/5f374b32b07b/technology/us-impose-export-licensing-requirement-some-quantum-semiconductor-technology-2026-12-11/</a></div>
+        <div class="meta" style="margin-top:4px">Morgan Lewis — portée et exceptions de la règle (12/2026) — <a href="https://www.morganlewis.com/pubs/2026/12/bis-announces-worldwide-controls-on-critical-quantum-and-semiconductor-technologies" target="_blank" rel="noopener">https://www.morganlewis.com/pubs/2026/12/bis-announces-worldwide-controls-on-critical-quantum-and-semiconductor-technologies</a></div>
+        <span class="tag">contrôle des exportations</span>
+        <span class="tag">BIS</span>
+        <span class="tag">cryogénie</span>
+        <span class="tag">cryo-CMOS</span>
+        <span class="tag">souveraineté</span>
+        <span class="tag">États-Unis</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://quantumcomputingreport.com/quamcore-raises-34-million-series-a-1-to-accelerate-128-qubit-cryogenic-processor-roadmap-to-2027/" target="_blank" rel="noopener">QuamCore lève 34 M$ en série A-1 pour avancer à fin 2027 son processeur supraconducteur de 128 qubits à contrôle intégré au cryostat</a></h3>
+        <div class="meta">Quantum Computing Report • 14/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>La société israélienne QuamCore (Herzliya) a levé 34 M$ en série A-1 menés par Aleph, portant son total à environ 69 M$ (63,6 M$ privés et 5,8 M$ de subventions de l'Autorité israélienne de l'innovation), avec Deep Insight et Aliya Capital Partners aux côtés des investisseurs historiques. L'architecture intègre le contrôle et une partie du traitement classique à l'intérieur du cryostat pour réduire les liaisons entre étages froid et chaud ; l'entreprise avance de trois ans son jalon de 128 qubits à fin 2027, puis cible 4 000 qubits en 2028, 65 000 en 2029 et un million dans un seul cryostat en 2030, depuis un laboratoire de 500 m² pouvant héberger jusqu'à six réfrigérateurs à dilution. <span class="flag">⚠️ Feuille de route constructeur très agressive (un million de qubits en 2030, sans fidélité ni correction d'erreurs démontrées publiquement) ; aucun système complet n'est livré à ce jour.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum.world — détail de la levée et de la feuille de route (14/12/2026) — <a href="https://quantum.world/news/quamcore-34-million-128-qubit-quantum-computer" target="_blank" rel="noopener">https://quantum.world/news/quamcore-34-million-128-qubit-quantum-computer</a></div>
+        <span class="tag">QuamCore</span>
+        <span class="tag">Israël</span>
+        <span class="tag">supraconducteur</span>
+        <span class="tag">cryogénie</span>
+        <span class="tag">contrôle intégré</span>
+        <span class="tag">série A</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://gov.il/en/pages/joint-announcement-by-the-accountant-general-division-in-the-ministry-of-finance-and-the-national-ai-directorate-in-the-prime-minister-s-office-14-dec-2026" target="_blank" rel="noopener">Israël présélectionne douze candidats pour sa plateforme quantique nationale, dont IBM, D-Wave, Pasqal et six start-up israéliennes</a></h3>
+        <div class="meta">Gouvernement d'Israël — Ministère des Finances / Direction nationale de l'IA • 14/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>La division de l'Accountant General et la Direction nationale de l'IA ont annoncé douze candidats retenus pour la phase de présélection du projet Nexus (appel d'offres 01-2026) : IBM, D-Wave Quantum, Pasqal (France), Anyon Systems (Canada), QpiAI (Inde), Nvision Quantum et six start-up israéliennes (QuamCore, Quantum Source, Quantum Art, Quantum Transistors, Q-Factor, Qarakal Quantum). Jusqu'à cinq lauréats seront ensuite choisis pour construire, exploiter et fournir des services de calcul quantique depuis une plateforme nationale ; l'État serait acheteur de capacité plutôt que d'une machine, avec un contrat de trois ans extensible jusqu'à dix-sept ans. Le budget et le calendrier de la seconde phase ne sont pas publiés. <span class="flag">⚠️ Présélection, pas attribution : aucun lauréat choisi, budget non publié ; la liste des douze est officielle, mais la répartition entre candidats nationaux et étrangers n'est pas précisée par le communiqué.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum.world — analyse de la procédure et des candidats (15/12/2026) — <a href="https://quantum.world/news/israel-project-nexus-12-quantum-platform-bidders" target="_blank" rel="noopener">https://quantum.world/news/israel-project-nexus-12-quantum-platform-bidders</a></div>
+        <span class="tag">Israël</span>
+        <span class="tag">Project Nexus</span>
+        <span class="tag">plateforme nationale</span>
+        <span class="tag">Pasqal</span>
+        <span class="tag">IBM</span>
+        <span class="tag">D-Wave</span>
+        <span class="tag">achats publics</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.ionq.com/news/the-uae-cyber-security-council-and-ionq-announce-strategic-collaboration-to-advance-quantum-technologies-in-the-uae" target="_blank" rel="noopener">IonQ et le Conseil de cybersécurité des Émirats lancent une collaboration sur un centre d'excellence quantique et la sécurité post-quantique</a></h3>
+        <div class="meta">IonQ (communiqué) • 14/12/2026</div>
+        <span class="maturite m-b">Maturité : Beta</span>
+        <p>IonQ et le UAE Cyber Security Council ont signé une collaboration stratégique pour évaluer la création à Abu Dhabi d'un Quantum Technologies Center of Excellence and Innovation couvrant calcul, réseaux, capteurs et cybersécurité post-quantique. Le périmètre comprend de la formation pour universités, entreprises et administrations, l'accès à des cours IonQ, du soutien à des défis de cybersécurité quantique dans les programmes nationaux d'innovation et des démonstrations de technologies résistantes au quantique. Aucun engagement financier, calendrier ni volume n'est fixé ; toute activité reste soumise à des accords définitifs et aux licences d'exportation américaines. <span class="flag">⚠️ Simple accord de coopération : pas de machine, pas de montant, pas de calendrier ; les transferts de technologies vers les Émirats restent soumis au contrôle américain, que la règle BIS du 15/12 rend plus large.</span></p>
+        <span class="tag">IonQ</span>
+        <span class="tag">Émirats arabes unis</span>
+        <span class="tag">cybersécurité</span>
+        <span class="tag">PQC</span>
+        <span class="tag">coopération</span>
+        <span class="tag">export</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" id="zone-innov"><div class="card-title">🔬 Innovations Matérielles &amp; Logicielles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body">
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://news.mit.edu/2026/new-protocol-purifies-qubits-to-preserve-their-fragile-states-1209" target="_blank" rel="noopener">Un protocole d'amplification de pureté quantique (QPA) relève jusqu'à 10 points de fidélité sur des processeurs IBM de 156 qubits</a></h3>
+        <div class="meta">MIT News / PRX Quantum (article validé par les pairs) • 09/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>Dans PRX Quantum, des physiciens du MIT présentent le protocole QPA (quantum purity amplification) : en combinant plusieurs copies d'un même état quantique sans le mesurer directement, on amplifie la partie commune (l'état pur) et on fait s'éteindre le bruit, sans connaître à l'avance l'état ni le modèle de bruit. Testé sur les processeurs supraconducteurs IBM Marrakesh et Boston (156 qubits), avec jusqu'à cinq copies d'un état à deux qubits, le protocole augmente la fidélité d'environ 10 points de pourcentage ; les auteurs prévoient de l'essayer sur atomes neutres et ions piégés. L'idée conceptuelle remonte aux années 1990, la contribution est une méthode mathématique pour la porter à l'échelle, sans coût fiable connu à ce stade. <span class="flag">⚠️ Résultat validé par les pairs, mais à petite échelle (états à deux qubits, cinq copies) et sans application à un calcul complet ; aucun calendrier de disponibilité logicielle.</span></p>
+        <div class="meta" style="margin-top:4px">MIT News — explication du protocole et des résultats (09/12/2026) — <a href="https://news.mit.edu/2026/new-protocol-purifies-qubits-to-preserve-their-fragile-states-1209" target="_blank" rel="noopener">https://news.mit.edu/2026/new-protocol-purifies-qubits-to-preserve-their-fragile-states-1209</a></div>
+        <span class="tag">MIT</span>
+        <span class="tag">PRX Quantum</span>
+        <span class="tag">réduction du bruit</span>
+        <span class="tag">fidélité</span>
+        <span class="tag">IBM</span>
+        <span class="tag">supraconducteur</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://quantumcomputingreport.com/qutech-demonstrates-shared-control-spin-shuttling-and-inter-register-entanglement-in-germanium/" target="_blank" rel="noopener">QuTech déplace et intrique des qubits de spin-trou sur germanium entre deux registres avec quatre lignes de contrôle partagées</a></h3>
+        <div class="meta">Quantum Computing Report / Nature Nanotechnology • 11/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>Des chercheurs de QuTech (Delft) publient dans Nature Nanotechnology une liaison de navette quantique à contrôle partagé sur germanium : quatre lignes de contrôle pilotent des grilles regroupées le long d'un canal de 1,25 µm, reliant deux registres de trois trous. Un qubit de spin-trou est transféré sur 1,4 µm en environ 105 ns sans câblage dédié par grille, avec des impulsions de récupération calibrées pour compenser la rotation de spin induite par le couplage spin-orbite. La fidélité de l'état de Bell, préparé dans un registre puis transporté, atteint 61 à 67 % brute et 82 à 92 % après correction des erreurs de préparation et de mesure (SPAM) ; la démonstration montre qu'un réseau de navettes peut étendre la connectivité des processeurs en silicium/germanium en bornant le surcoût de câblage par qubit. <span class="flag">⚠️ Résultat expérimenté sur un petit nombre de qubits ; la fidélité brute de 61-67 % reste loin des fidélités utiles à la correction d'erreurs ; la correction SPAM est un post-traitement.</span></p>
+        <span class="tag">QuTech</span>
+        <span class="tag">germanium</span>
+        <span class="tag">spin-trou</span>
+        <span class="tag">navette quantique</span>
+        <span class="tag">interconnexions</span>
+        <span class="tag">Nature Nanotechnology</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.einpresswire.com/article/961994492/cat-qubits-cut-the-hardware-needed-for-a-landmark-quantum-chemistry-benchmark-by-up-to-39-times" target="_blank" rel="noopener">Alice &amp; Bob ramène l'estimation matérielle du benchmark FeMoco de ~200 000 à 6 808 qubits physiques grâce aux qubits de chat et aux codes LDPC</a></h3>
+        <div class="meta">Alice &amp; Bob — prépublication arXiv 2610.37840 v2 (non revue par les pairs) • 14/12/2026</div>
+        <span class="maturite m-t">Maturité : Théorique</span>
+        <p>Alice &amp; Bob, avec des co-auteurs de l'Université Paris-Saclay et d'Édimbourg, publie la recompilation de l'algorithme de référence pour l'énergie de l'état fondamental de FeMoco (site actif de la nitrogénase) sur son architecture de qubits de chat : FeMoco-54 tiendrait en 6 808 qubits physiques et 23,6 heures par exécution, FeMoco-76 en 7 462 qubits pour 3,3 jours, à comparer à environ 200 000 qubits pour l'estimation surface-code de Low et al. (2026), soit un facteur 15 à 39 sur l'ensemble des configurations. Le gain vient de la suppression native des erreurs de bit-flip par le qubit de chat et d'un code LDPC dense (11 192 → 6 808 qubits) ; avec un taux de bit-flip conservateur de 10⁻¹¹, l'estimation monte à ~12 051 qubits, encore 8 à 22 fois moins que le surface code. Le résultat nourrit la feuille de route Oxygen (40 000 qubits physiques, 1 024 logiques en 2032). <span class="flag">⚠️ Prépublication non revue par les pairs et estimation de ressources, pas d'exécution sur machine ; elle suppose pZ = 5×10⁻⁴ par opération et un bit-flip négligeable, et compare des architectures aux hypothèses différentes.</span></p>
+        <div class="meta" style="margin-top:4px">Prépublication arXiv — Ground-state energy estimation compiled on cat qubits (2610.37840) — <a href="https://arxiv.org/abs/2610.37840" target="_blank" rel="noopener">https://arxiv.org/abs/2610.37840</a></div>
+        <span class="tag">Alice &amp; Bob</span>
+        <span class="tag">qubits de chat</span>
+        <span class="tag">LDPC</span>
+        <span class="tag">FeMoco</span>
+        <span class="tag">chimie quantique</span>
+        <span class="tag">ressources</span>
+        <span class="tag">France</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://docs.classiq.io/release-notes" target="_blank" rel="noopener">Classiq 1.40 route des circuits Clifford+T sur un réseau de codes de surface 3D et ajoute une visualisation interactive</a></h3>
+        <div class="meta">Classiq (notes de version, PyPI 1.40.0) • 14/12/2026</div>
+        <span class="maturite m-d">Maturité : Disponible</span>
+        <p>La version 1.40 de la plateforme Classiq ajoute route_circuit, qui route un circuit QASM Clifford+T transpiré sur un réseau de code de surface 3D et renvoie un TopologicalProgram, ainsi que view_program pour une visualisation HTML interactive du programme routé. La sortie ajoute un simplificateur d'expressions pauliennes (moins de portes CX, moins d'uncompute). Ces fonctions ciblent la compilation tolérante aux fautes, où le routage de portes logiques dans un volume espace-temps est devenu le goulot pratique avant l'exécution ; Classiq reste agnostique du matériel et travaille aussi avec Diraq sur le silicium. <span class="flag">⚠️ Notes de version constructeur : disponibilité immédiate en logiciel (PyPI 1.40.0 le 14/12/2026), mais aucune mesure d'exécution sur machine publiée dans ces notes.</span></p>
+        <div class="meta" style="margin-top:4px">PyPI — classiq 1.40.0 publié le 14/12/2026 — <a href="https://pypi.org/project/classiq/1.40.0/" target="_blank" rel="noopener">https://pypi.org/project/classiq/1.40.0/</a></div>
+        <span class="tag">Classiq</span>
+        <span class="tag">compilation</span>
+        <span class="tag">code de surface</span>
+        <span class="tag">Clifford+T</span>
+        <span class="tag">tolérance aux fautes</span>
+        <span class="tag">logiciel</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://aws.amazon.com/blogs/quantum-computing/from-qubit-control-to-error-correction-building-an-open-source-fpga-system-for-sub-microsecond-decoding-feedback/" target="_blank" rel="noopener">AWS et l'Université du Maryland publient un système FPGA open-source de décodage temps réel à 446 ± 22 ns pour codes de surface</a></h3>
+        <div class="meta">AWS Quantum Technologies Blog • 15/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>Des chercheurs de l'Université du Maryland, du Lawrence Berkeley National Laboratory (QubiC) et d'AWS décrivent un prototype open-source de rétroaction de décodage temps réel sur FPGA, généré par RISC-Q : contrôle de qubits, communication distribuée et décodage accéléré sont intégrés sur plusieurs cartes. En boucle RF (sorties radio renvoyées vers les convertisseurs, sans puce quantique), la latence de rétroaction du décodage pour un code de surface distance 3 atteint 446 ± 22 ns, dont 56 ns pour le décodeur union-find Helios ; avec une projection sur du matériel plus grand, la moyenne espérée serait d'environ 0,99 µs à distance 21 (bruit phénoménologique p = 0,001). Le design est publié pour être réutilisé (articles DAC'26 et IEEE QCE 2026). <span class="flag">⚠️ Mesure en boucle RF sans processeur quantique en ligne : ne démontre pas la suppression d'erreurs ; les 0,99 µs à distance 21 sont une projection.</span></p>
+        <span class="tag">AWS</span>
+        <span class="tag">FPGA</span>
+        <span class="tag">décodage temps réel</span>
+        <span class="tag">union-find</span>
+        <span class="tag">open-source</span>
+        <span class="tag">correction d'erreurs</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://arxiv.org/abs/2612.17631" target="_blank" rel="noopener">Fermilab modélise des décodeurs neuronaux GRU pour codes de surface et estime leur implantation FPGA au temps réel</a></h3>
+        <div class="meta">arXiv 2612.17631 — prépublication (Fermilab / DePaul University) • 10/12/2026</div>
+        <span class="maturite m-r">Maturité : R&amp;D</span>
+        <p>Une équipe du Fermi National Accelerator Laboratory et de DePaul University étudie des décodeurs à réseaux de neurones récurrents (GRU) pour des codes de surface tournés, à distances 5, 7 et 9 sous bruit de circuit simulé. À taux d'erreur physique 0,3-0,5 %, les décodeurs GRU à base unique réduisent la probabilité d'erreur logique de 14,3 à 41,8 % par rapport à un appariement parfait minimum (MWPM) non corrélé ; partager les couches récurrentes entre les bases X et Z réduit le nombre de paramètres de 31 à 50 % en gardant l'avantage, et la distillation des modèles le divise encore par ~3,7 (d=5) et ~3,3 (d=7). La synthèse FPGA à d=5 estime un intervalle d'initiation de 5,44 µs à 200 MHz, sous la durée nominale d'un cycle (5,5 µs), ce qui rend l'implantation temps réel plausible. <span class="flag">⚠️ Prépublication non revue par les pairs ; résultats en simulation, latences estimées par synthèse, pas de mesure sur FPGA réel avec qubits.</span></p>
+        <span class="tag">Fermilab</span>
+        <span class="tag">décodeurs neuronaux</span>
+        <span class="tag">GRU</span>
+        <span class="tag">codes de surface</span>
+        <span class="tag">FPGA</span>
+        <span class="tag">correction d'erreurs</span>
+        <span class="tag">arXiv</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head" id="zone-prospect"><div class="card-title">🚀 Prospective &amp; Impacts Sectoriels<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body">
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener">Cloudflare réémet plus de cent millions de certificats et passe les chaînes d'autorités de P-256 à P-384 avant la date limite des navigateurs</a></h3>
+        <div class="meta">Cloudflare (blog) • 11/12/2026</div>
+        <span class="horizon h-c">Horizon : Court terme &lt;2 ans</span>
+        <p>Pour accélérer la migration post-quantique, Cloudflare annonce réémettre tous ses certificats managés côté visiteur (plus de 100 millions) d'une chaîne d'autorités P-256 vers P-384, les clés des certificats passant elles aussi de P-256 à P-384, d'ici le 15 janvier 2027, deux mois avant la date où Chrome, Apple et Edge cesseront de faire confiance aux CA P-256 (15 mars 2027, 23 février pour Windows). Le conseil aux clients qui gèrent leurs propres chaînes : les réémettre avant le 23 février 2027. Sur le trafic origine, la majorité ne supporte pas encore le chiffrement post-quantique ; Cloudflare propose un mode hybride conforme et un tunnel PQ pour les origines anciennes. Le chiffrement PQ est déjà par défaut sur plus de 70 % du trafic navigateur entrant. <span class="flag">⚠️ P-384 n'est PAS post-quantique : c'est une solution d'attente avant les certificats post-quantiques publics prévus début 2027 ; les dates de refus viennent des annonces des navigateurs.</span></p>
+        <span class="tag">Cloudflare</span>
+        <span class="tag">certificats</span>
+        <span class="tag">P-384</span>
+        <span class="tag">migration post-quantique</span>
+        <span class="tag">TLS</span>
+        <span class="tag">navigateurs</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://newsroom.bt.com/bt-strengthens-cyber-resilience-by-delivering-the-uks-first-intercity-quantum-safe-connectivity-with-ciena/" target="_blank" rel="noopener">BT teste le chiffrement résistant au quantique entre Manchester et Croydon sur 510 km de fibre avec l'équipement Ciena</a></h3>
+        <div class="meta">BT (communiqué) • 14/12/2026</div>
+        <span class="horizon h-c">Horizon : Court terme &lt;2 ans</span>
+        <p>BT a réalisé un essai de clés résistantes au quantique sur 510 km de fibre entre Manchester et Croydon, avec des équipements de chiffrement Ciena reposant sur le standard ML-KEM pour l'établissement des clés. L'opérateur présente cela comme la première connectivité interurbaine « quantum-safe » du Royaume-Uni, face au risque « harvest now, decrypt later » pour les données à longue durée de confidentialité. BT n'a publié ni débit, ni variante hybride, ni calendrier de généralisation ; l'essai ne précise pas si la couche de chiffrement des liens est déjà en production ou en configuration de test. <span class="flag">⚠️ Un seul itinéraire testé, aucun chiffre de débit ni de latence ; « première au Royaume-Uni » est une affirmation de BT.</span></p>
+        <span class="tag">BT</span>
+        <span class="tag">Ciena</span>
+        <span class="tag">ML-KEM</span>
+        <span class="tag">post-quantique</span>
+        <span class="tag">télécoms</span>
+        <span class="tag">Royaume-Uni</span>
+        <span class="tag">HNDL</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.barchart.com/press-releases/9223381/jpmorganchase-and-infleqtion-test-logical-qubits-on-a-mortgage-pooling-problem" target="_blank" rel="noopener">JPMorganChase et Infleqtion exécutent un problème de regroupement hypothécaire sur 30 qubits logiques et 80 atomes de césium</a></h3>
+        <div class="meta">JPMorganChase / Infleqtion (communiqué Business Wire, arXiv 2612.14493) • 10/12/2026</div>
+        <span class="horizon h-m">Horizon : Moyen 2-5 ans</span>
+        <p>JPMorganChase et Infleqtion ont utilisé les 30 qubits logiques du processeur à atomes neutres Sqale, encodés dans 80 atomes de césium répartis en dix blocs de code [[8,3,2]], pour regrouper neuf prêts immobiliers simulés en trois pools tout en respectant les règles de bilan. Après entraînement classique du circuit (CUDA-Q), 9 105 tirs ont produit 13 solutions valides au filtrage strict et 22 avec récupération d'effacement (environ 69 % de plus) ; la meilleure solution atteint 89,7 % de la valeur optimale, qui est calculable exactement à cette taille. Le résultat démontre un usage de 30 qubits logiques sur du matériel physique avec détection d'erreurs, mais reste un banc d'essai, pas une performance métier. <span class="flag">⚠️ Problème minuscule (9 prêts, 3 pools) : l'écart à l'optimal est mesuré contre un solveur classique exact, pas un avantage ; prépublication à relire.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum Computing Report — chiffres détaillés et classement (12/12/2026) — <a href="https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem/" target="_blank" rel="noopener">https://quantumcomputingreport.com/jpmorganchase-and-infleqtion-test-30-logical-qubits-on-a-mortgage-pooling-problem/</a></div>
+        <div class="meta" style="margin-top:4px">eWeek — critique des métriques et de la taille du test (14/12/2026) — <a href="https://www.eweek.com/news/jpmorganchase-infleqtion-logical-qubits-mortgage-pooling/" target="_blank" rel="noopener">https://www.eweek.com/news/jpmorganchase-infleqtion-logical-qubits-mortgage-pooling/</a></div>
+        <span class="tag">JPMorganChase</span>
+        <span class="tag">Infleqtion</span>
+        <span class="tag">Sqale</span>
+        <span class="tag">qubits logiques</span>
+        <span class="tag">finance</span>
+        <span class="tag">MLI</span>
+        <span class="tag">atomes neutres</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://arxiv.org/abs/2612.18880" target="_blank" rel="noopener">IBM montre qu'une méthode d'apprentissage peut retrouver l'énergie chimique avec moitié moins de mesures quantiques (prépublication arXiv 2612.18880)</a></h3>
+        <div class="meta">arXiv 2612.18880 — prépublication (IBM Research et collaborateurs) • 11/12/2026</div>
+        <span class="horizon h-m">Horizon : Moyen 2-5 ans</span>
+        <p>Des chercheurs d'IBM et collaborateurs réanalysent environ 2,3 milliards de mesures prises sur un processeur IBM Heron pour 760 molécules, et testent une méthode d'apprentissage qui reconstruit des configurations électroniques plausibles à partir de mesures bruitées avant une estimation classique de l'énergie. Sur dix cas sélectionnés, avec 750 000 mesures par cas (la moitié du standard), la méthode égale ou abaisse l'estimation de l'énergie dans six cas sur dix ; l'équipe compare à une récupération classique utilisant 1,5 million de mesures. Les mesures étant réutilisées, aucun gain de temps de bout en bout n'est démontré, et la comparaison avec les meilleures méthodes classiques n'est pas fournie. <span class="flag">⚠️ Prépublication non revue par les pairs ; réanalyse de données existantes ; le coût du traitement classique et la comparaison au meilleur classique ne sont pas mesurés.</span></p>
+        <span class="tag">IBM</span>
+        <span class="tag">chimie quantique</span>
+        <span class="tag">apprentissage</span>
+        <span class="tag">atténuation d'erreurs</span>
+        <span class="tag">Heron</span>
+        <span class="tag">prépublication</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://www.nsf.gov/tip/updates/nsf-launches-quantumx-grand-research-challenge-33m-national" target="_blank" rel="noopener">La NSF lance Quantum+X, un concours national de 33 M$ sur trois ans pour faire émerger les algorithmes utilisables en énergie, santé et finance</a></h3>
+        <div class="meta">National Science Foundation (communiqué) • 14/12/2026</div>
+        <span class="horizon h-m">Horizon : Moyen 2-5 ans</span>
+        <p>La NSF a lancé le Grand Research Challenge Quantum+X, compétition sur trois ans dotée de 33 M$ et structurée en trois phases pour combler l'écart entre le matériel quantique et les algorithmes utiles. Phase 1 : jusqu'à 40 équipes à 50 000 $ pour des concepts d'algorithmes ciblant énergie, biotechnologie ou services financiers et paiements ; phase 2 : jusqu'à 30 équipes à 200 000 $ pour des designs comparés rigoureusement aux approches classiques, puis 20 équipes à 500 000 $ pour le développement ; phase 3 : 15 M$ avec un premier prix de 5 M$, trois seconds à 2 M$ et quatre troisièmes à 1 M$. Les inscriptions ont ouvert le 8 décembre et le dépôt de phase 1 est fixé à avril 2027 ; huit partenaires industriels (AbbVie, Moderna, bp, SLB, Citi, JPMorganChase, Mastercard, Visa) ont aidé à définir les problèmes cibles. <span class="flag">⚠️ Programme de prix, pas de résultat : les montants sont des plafonds et les comparaisons avec le classique sont des critères de sélection.</span></p>
+        <div class="meta" style="margin-top:4px">EinPresswire — annonce initiale du 12/12/2026 — <a href="https://www.einpresswire.com/article/962061474/nsf-launches-quantum-x-grand-research-challenge-a-33m-national-competition-to-put-quantum-computing-to-work" target="_blank" rel="noopener">https://www.einpresswire.com/article/962061474/nsf-launches-quantum-x-grand-research-challenge-a-33m-national-competition-to-put-quantum-computing-to-work</a></div>
+        <span class="tag">NSF</span>
+        <span class="tag">quantum advantage</span>
+        <span class="tag">algorithmes</span>
+        <span class="tag">finance</span>
+        <span class="tag">biotech</span>
+        <span class="tag">énergie</span>
+        <span class="tag">États-Unis</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://arxiv.org/abs/2612.16533" target="_blank" rel="noopener">« Real Revenue, Not Yet Advantage » : une étude de trois cabinets conclut à un revenu quantique réel mais encore marginal en production</a></h3>
+        <div class="meta">arXiv 2612.16533 — prépublication (v2 11/12/2026) • 10/12/2026</div>
+        <span class="horizon h-l">Horizon : Long &gt;5 ans</span>
+        <p>Une étude proposant un cadre de lecture à trois lentilles (preuves techniques, preuves applicatives, preuves commerciales) s'applique à sept sociétés cotées pure-play quantiques et aux programmes publics américains, données arrêtées au 8 décembre 2026. Elle constate que le revenu « commercial » est défini de façon inconsistante selon les firmes et que, réaffecté par finalité d'achat, il provient surtout de marchés publics, de systèmes de recherche et de budgets d'exploration d'entreprise ; l'usage en production déclaré reste marginal (environ 1,3 M$ de revenus cloud de production chez D-Wave au premier semestre 2026, sur environ 125 M$ de chiffre d'affaires trimestriel agrégé). Les démonstrations logiques record reposent toutes sur la post-sélection ou la détection d'erreurs, les sociétés disposent d'environ 7,8 Md$ de trésorerie, soit environ trois ans au rythme de consommation actuel, et le revenu commercial à l'échelle devient peu probable avant les années 2030. <span class="flag">⚠️ Prépublication non revue par les pairs ; échantillon limité aux sept cotées pure-play (hors IBM, Google, Microsoft et firmes privées) ; la classification du revenu par finalité dépend des déclarations des sociétés.</span></p>
+        <span class="tag">quantum advantage</span>
+        <span class="tag">revenus</span>
+        <span class="tag">production</span>
+        <span class="tag">financement</span>
+        <span class="tag">prépublication</span>
+        <span class="tag">sociétés cotées</span>
+      </div>
+      <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+        <h3><a href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">Une simulation classique reproduit sur quatre cœurs CPU les fluctuations du benchmark OTOC à 65 qubits de Google Willow (prépublication arXiv 2612.17283)</a></h3>
+        <div class="meta">arXiv 2612.17283 — prépublication (DIPC / Los Alamos) • 10/12/2026</div>
+        <span class="horizon h-c">Horizon : Court terme &lt;2 ans</span>
+        <p>Pablo Bermejo (DIPC, UPV/EHU) et M. Cerezo (Los Alamos) utilisent leur cadre de simulation « coherent-core » pour calculer les corrélateurs d'ordre temporel décalés (OTOC) mesurés sur le processeur Willow de Google. Sur les OTOC de second ordre hors diagonale à 65 qubits (le régime où un avantage pratique était revendiqué), leur simulation reproduit les fluctuations expérimentales avec un rapport signal/bruit de 2,24 (corrélation de Pearson ~0,90) en moins de dix minutes par circuit sur quatre cœurs CPU et moins de 1 GiB de mémoire, face à une projection de 3,2 années sur Frontier pour une contraction tensorielle exacte. Ils obtiennent aussi 11,16 de SNR contre Monte-Carlo sur les OTOC du premier ordre à 95 qubits, et plaident pour une réévaluation des coûts de simulation classique dans les revendications d'avantage quantique. <span class="flag">⚠️ Prépublication non revue par les pairs ; les auteurs notent l'absence de référence exacte à 65 qubits et la sensibilité aux moyennes de Pauli finies ; cela ne remet pas en cause l'avantage exponentiel de la correction d'erreurs démontré par Willow, mais interroge ce benchmark précis.</span></p>
+        <div class="meta" style="margin-top:4px">Quantum.world — mise en perspective du résultat (14/12/2026) — <a href="https://quantum.world/news/classical-simulation-google-willow-65-qubit-benchmark" target="_blank" rel="noopener">https://quantum.world/news/classical-simulation-google-willow-65-qubit-benchmark</a></div>
+        <span class="tag">quantum advantage</span>
+        <span class="tag">Google Willow</span>
+        <span class="tag">simulation classique</span>
+        <span class="tag">OTOC</span>
+        <span class="tag">prépublication</span>
+        <span class="tag">vérification</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="visuels">
+  <h2 id="zone-images-schemas-analyses">🖼️ Images &amp; schémas analysés<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <p>Collecte text-first : aucun visuel n'a été extrait ni analysé pixel par pixel lors de cette exécution. Visuels disponibles aux sources et contextualisés dans ce rapport : tableau des critères et de la cible 1 024 qubits logiques de PROQCIMA (DGA), schéma du banc d'essai à 1 000 atomes d'ytterbium-171 de planqc/Cambridge, schéma de la navette à quatre lignes de contrôle sur canal de 1,25 µm de QuTech, diagrammes de compilation des qubits de chat et courbes d'estimation de ressources FeMoco 54/76 (Alice &amp; Bob / arXiv 2610.37840), feuille de route processeurs et graphique de revenus de la journée investisseurs IBM (Nighthawk r2/r3, Starling), figures du protocole QPA du MIT (copies d'états, amplification de pureté), tableaux du code [[8,3,2]] sur 80 atomes de césium et des 9 105 tirs de l'essai JPMorganChase-Infleqtion, et courbes de corrélateurs OTOC à 65 et 95 qubits comparant Willow à la simulation coherent-core (arXiv 2612.17283).</p>
+</div>
+<div class="synthese">
+  <h2 id="zone-synthese">📊 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+    <b>1. La souveraineté devient une condition d'accès, pas un argument commercial.</b> Les États-Unis ont étendu le 15 décembre à toutes les destinations mondiales une licence obligatoire pour les réfrigérateurs à hélium ≥ 1 500 W à 4,5 K, les logiciels Cryo-ECAD, les cavités résonantes ultra-stables et les technologies de backside power delivery — y compris les transferts entre entités affiliées. Le même jour en France, PROQCIMA resserre son choix sur trois architectures et écarte Pasqal (dont la presse relie l'éviction à sa cotation aux États-Unis) et C12, tandis que planqc installe son banc d'essai au Royaume-Uni sous ProQure et que Pasqal s'associe au CNRS et à TOPTICA France pour ses lasers. Implication achats et RSSI : les composants critiques (cryogénie, cryo-électronique, optique) entrent dans un périmètre d'export control ; les critères de prix d'un fournisseur incluent désormais sa nationalité, sa localisation et sa propriété.
+    <div class="signal-src">Sources : <a href="https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies" target="_blank" rel="noopener">Federal Register — règle BIS du 15/12/2026</a> · <a href="https://www.defense.gouv.fr/dga/actualites/france-franchit-nouvelle-etape-course-mondiale-au-quantique-lancement-phase-2-du-programme-proqcima" target="_blank" rel="noopener">DGA — PROQCIMA phase 2</a> · <a href="https://quantumcomputingreport.com/c12-reports-three-carbon-nanotube-spin-qubit-milestones-and-exits-frances-proqcima-program/" target="_blank" rel="noopener">Quantum Computing Report — sortie de C12</a></div>
+  </div>
+  <div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+    <b>2. La correction d'erreurs se joue sur le décodeur et le budget de câblage, plus sur le nombre de qubits.</b> AWS, l'Université du Maryland et LBNL tiennent 446 ± 22 ns de latence de rétroaction sur FPGA en boucle RF pour un code distance 3 ; Fermilab estime à 5,44 µs l'intervalle d'initiation d'un décodeur GRU sur FPGA à 200 MHz ; QuTech transporte un spin-trou sur 1,4 µm en 105 ns avec quatre lignes de contrôle partagées ; Alice &amp; Bob ramène FeMoco de 200 000 à 6 808 qubits physiques par codes LDPC-cat. Aucun de ces travaux n'augmente le nombre de qubits : tous réduisent le coût du syndrome, du câblage ou de la ressourcerie par qubit logique. Implication directions techniques : exiger des taux d'erreur logique, des latences de décodage et des volumes de code mesurés, et inviter les fournisseurs à publier leur budget de câblage.
+    <div class="signal-src">Sources : <a href="https://aws.amazon.com/blogs/quantum-computing/from-qubit-control-to-error-correction-building-an-open-source-fpga-system-for-sub-microsecond-decoding-feedback/" target="_blank" rel="noopener">AWS — rétroaction FPGA à 446 ns</a> · <a href="https://arxiv.org/abs/2612.17631" target="_blank" rel="noopener">arXiv 2612.17631 — décodeurs GRU et estimation FPGA</a> · <a href="https://quantumcomputingreport.com/qutech-demonstrates-shared-control-spin-shuttling-and-inter-register-entanglement-in-germanium/" target="_blank" rel="noopener">Quantum Computing Report — navette spin-trou chez QuTech</a></div>
+  </div>
+  <div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+    <b>3. La migration post-quantique est passée de la stratégie aux échéances de certificats et aux essais d'opérateurs.</b> Cloudflare réémet plus de 100 millions de certificats d'une chaîne P-256 vers P-384 avant le 15 janvier 2027, deux mois avant que Chrome, Apple et Edge ne cessent de faire confiance aux CA P-256 (15 mars 2027). BT teste ML-KEM sur 510 km de fibre entre Manchester et Croydon, et la Banque centrale des Émirats et le Conseil de cybersécurité émirati demandent aux banques et assureurs un inventaire de leurs actifs cryptographiques. Les dates de blocage des navigateurs, plus que les annonces d'algorithmes, fixent désormais le calendrier des RSSI. Implication RSSI : inscrire la réémission des certificats et l'agilité cryptographique dans le plan 2027, avant les mises à jour de navigateurs, et non attendre un Q-Day.
+    <div class="signal-src">Sources : <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener">Cloudflare — réémission des certificats P-384</a> · <a href="https://newsroom.bt.com/bt-strengthens-cyber-resilience-by-delivering-the-uks-first-intercity-quantum-safe-connectivity-with-ciena/" target="_blank" rel="noopener">BT — essai ML-KEM sur 510 km</a> · <a href="https://postquantum.com/quantum-policy/cbuae-pqc-financial-sector/" target="_blank" rel="noopener">PostQuantum.com — consigne de la Banque centrale des Émirats</a></div>
+  </div>
+  <div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+    <b>4. L'avantage quantique commercial reste marginal et de plus en plus contesté par le classique.</b> L'étude « Real Revenue, Not Yet Advantage » (7 cotées, 8 décembre) montre que le revenu commercial réaffecté par finalité est surtout public ou exploratoire, que l'usage en production déclaré est marginal, que les records logiques reposent sur la post-sélection ou la détection d'erreurs et que la trésorerie des sept firmes (environ 7,8 Md$) couvre environ trois ans de consommation ; le revenu commercial à l'échelle n'est pas attendu avant les années 2030. Une simulation classique reproduit sur quatre cœurs CPU les fluctuations OTOC à 65 qubits de Willow en moins de dix minutes par circuit, et l'essai JPMorganChase-Infleqtion (30 qubits logiques) atteint 89,7 % de l'optimum exact sur neuf prêts — un banc d'essai, pas un avantage. Implication directions R&amp;D : financer des benchmarks avec référence classique de pointe à la taille visée, et ne pas retenir une démonstration sans intervalle de confiance ni coût total.
+    <div class="signal-src">Sources : <a href="https://arxiv.org/abs/2612.16533" target="_blank" rel="noopener">arXiv 2612.16533 — Real Revenue, Not Yet Advantage</a> · <a href="https://arxiv.org/abs/2612.17283" target="_blank" rel="noopener">arXiv 2612.17283 — simulation coherent-core des OTOC de Willow</a> · <a href="https://www.eweek.com/news/jpmorganchase-infleqtion-logical-qubits-mortgage-pooling/" target="_blank" rel="noopener">eWeek — critique du test de regroupement hypothécaire</a></div>
+  </div>
+  <div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+    <b>5. Les financements publics et les plateformes nationales prennent le relais des projections de marché, qui restent à prouver.</b> IBM projette 5 Md$ de revenus quantiques dès 2030 et 30 Md$ à une décennie, soutenus par 10 Md$ d'investissement ; QuamCore lève 34 M$ pour un jalon de 128 qubits fin 2027 puis un million de qubits en 2030 ; la BEI approuve 12,5 Md€ de financements dont 4 Md€ TechEU ; Israël présélectionne douze candidats pour sa plateforme Nexus ; la NSF met 33 M$ en prix sur des algorithmes comparés au classique. L'argent public reste le premier payeur et devient copropriétaire, pendant que les chiffres des constructeurs restent des objectifs. Implication DSI : caler la feuille de route sur la fenêtre 2029-2031 (Starling 200 qubits logiques, Oxygen 1 024 logiques en 2032) et sur les plateformes nationales (ProQure, Nexus, BEAQCON), en exigeant des preuves avant tout engagement pluriannuel.
+    <div class="signal-src">Sources : <a href="https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade" target="_blank" rel="noopener">IBM Newsroom — projection de 30 Md$ à une décennie</a> · <a href="https://www.eib.org/en/press/all/2026-489-eib-group-approves-first-investment-under-expanded-european-tech-champions-initiative-as-part-of-eur12-5-billion-financing-package" target="_blank" rel="noopener">BEI — 12,5 Md€ dont 4 Md€ TechEU</a> · <a href="https://www.nsf.gov/tip/updates/nsf-launches-quantumx-grand-research-challenge-33m-national" target="_blank" rel="noopener">NSF — Quantum+X, 33 M$ en prix</a></div>
+  </div>
+</div>
+<footer>
+  <p>Généré le 16 décembre 2026 par Hermes (veille-quantique). Template Jarvis inline (cards, KPIs, badges maturité/horizon, responsive). Fichier : veille-quantique-2026-12-16.html</p>
+  <p>25 articles — fenêtre unique de 7 jours (09/12/2026 → 16/12/2026) ; sources primaires privilégiées (DGA, planqc, Pasqal, Ikerbasque, BEI, IBM, Google Quantum AI, Federal Register/BIS, NSF, BT, Cloudflare, AWS, Elsevier/arXiv, MIT, QuTech, Alice &amp; Bob, Classiq, JPMorganChase/Infleqtion). Préprints et chiffres constructeurs signalés ⚠️ ; dates de publication vérifiées page par page ; chaque signal faible est sourcé par des liens bruts.</p>
+  <p>Dernière modification : <span id="lastmod"></span></p>
+  <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+</footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>

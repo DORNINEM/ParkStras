@@ -1,0 +1,702 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA &amp; Mutations RH — 2026-12-16</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:#0f172a; --ink:#f3f4f6; --muted:#d1d5db;
+      --border:#1f2937; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,#0f172a);
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.55rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .theme-toggle{margin-top:10px}
+    .theme-toggle button{
+      background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;
+      padding:5px 14px;font-size:.8rem;cursor:pointer;
+    }
+    .theme-toggle button:hover{background:#334155}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:#0ea5e9;color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.teal{background:#0d9488;color:#fff;border-color:#0d9488}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .pill.orange{background:#ea580c;color:#fff;border-color:#ea580c}
+    .pill.red{background:#ef4444;color:#fff;border-color:#ef4444}
+    .pill.purple{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,#0f172a,#0b1220)}
+    .card.apports{border-top:4px solid var(--teal)}
+    .card.risques{border-top:4px solid var(--danger)}
+    .card.accomp{border-top:4px solid var(--accent)}
+    .card.prospec{border-top:4px solid #8b5cf6}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0;flex-wrap:wrap}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card.apports .card-title{color:var(--teal)}
+    .card.risques .card-title{color:var(--danger)}
+    .dark .card.apports .card-title{color:#2dd4bf}
+    .dark .card.risques .card-title{color:#f87171}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .signal-src{margin-top:6px;font-size:.8rem;color:var(--muted)}
+    .signal-src a{color:var(--muted);text-decoration:underline}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+    .flag{font-weight:700}
+    .flag.fort{color:#ef4444}
+    .flag.modere{color:#ea580c}
+    .flag.faible{color:#10b981}
+    .full-card{margin-top:16px}
+    .signals{padding:12px 18px 18px}
+    .signals ol{margin:0;padding-left:20px}
+    .signals li{margin:12px 0;font-size:.92rem}
+    .synthese{padding:12px 18px 18px;font-size:.92rem}
+    table.dash{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px}
+    table.dash th{background:#0b1220;color:#f3f4f6;padding:10px 12px;text-align:left;font-size:.8rem;letter-spacing:.04em}
+    table.dash td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top}
+    table.dash tr:nth-child(even) td{background:rgba(148,163,184,.07)}
+    .riskcell{font-weight:700}
+    .riskcell.f{color:#ef4444}.riskcell.m{color:#ea580c}.riskcell.w{color:#10b981}
+    .dash-scroll{overflow-x:auto}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (max-width:600px){
+      header h1{font-size:1.2rem}
+      header{grid-template-columns:1fr}
+      .kpis{grid-template-columns:1fr}
+      table.dash{font-size:.78rem}
+      table.dash th,table.dash td{padding:8px 8px}
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    :root{--teal:#0d9488;--danger:#ef4444;--radius:18px}
+    html[data-theme="light"]{--teal:#0d9488;--danger:#dc2626}
+    .item .flag{display:inline-block;margin-left:6px}
+    .signals ol li{margin:14px 0}
+    .signals .signal-src{font-size:.8rem;word-break:break-all;margin-top:4px}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-RH-IA-2026-12-16.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">8</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-synthese-de-la-semaine">📌 Synthèse de la semaine</a><a class="vt" href="#zone-ia-dans-les-metiers-rh">🛠️ IA dans les métiers RH</a><a class="vt" href="#zone-risques-transformations-des-metiers-banque">⚠️ Risques & transformations des métiers</a><a class="vt" href="#zone-dispositifs-d-accompagnement-aux-mutations">🔄 Dispositifs d'accompagnement aux mutations</a><a class="vt" href="#zone-prospective">🔭 Prospective</a><a class="vt" href="#zone-images-schemas-analyses">🖼️ Images & schémas analysés</a><a class="vt" href="#zone-synthese">📊 Synthèse</a><a class="vt" href="#zone-tableau-de-bord-des-metiers">🗺️ Tableau de bord des métiers à risque</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 8 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-synthese-de-la-semaine">Synthèse de la semaine</a><a class="vt" href="#zone-ia-dans-les-metiers-rh">IA dans les métiers RH : apports & outils</a><a class="vt" href="#zone-risques-transformations-des-metiers-banque">Risques & transformations des métiers (banque · assurance · informatique)</a><a class="vt" href="#zone-dispositifs-d-accompagnement-aux-mutations">Dispositifs d'accompagnement aux mutations</a><a class="vt" href="#zone-prospective">Prospective : travail, IA et société</a><a class="vt" href="#zone-images-schemas-analyses">Images & schémas analysés</a><a class="vt" href="#zone-synthese">Synthèse — 5 signaux faibles à surveiller</a><a class="vt" href="#zone-tableau-de-bord-des-metiers">Tableau de bord des métiers à risque</a></div></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA &amp; Mutations RH — Banque · Assurance · Informatique</h1>
+      <p>Apports RH, risques sectoriels, accompagnement des mutations, prospective — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-16">16 décembre 2026</time>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Articles vérifiés</div><div class="value">20</div></div>
+    <div class="kpi"><div class="label">Axes couverts</div><div class="value">4</div></div>
+    <div class="kpi"><div class="label">Fenêtre de collecte</div><div class="value">9 – 16 déc. 2026</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">📰 20 articles</span>
+    <span class="pill teal">🛠️ 5 apports RH</span>
+    <span class="pill red">⚠️ 5 risques métiers</span>
+    <span class="pill green">🔄 5 dispositifs</span>
+    <span class="pill purple">🔭 5 prospective</span>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head" id="zone-synthese-de-la-semaine"><div class="card-title">📌 Synthèse de la semaine<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body synthese">
+      Cette édition montre une assurance européenne qui cesse de contourner la question de l'emploi : ASR relie 250 millions d'euros d'IA à 1 000 suppressions de postes (15 % de ses effectifs), quand l'emploi français tient encore (+0,9 %, 162 700 salariés) grâce à des accords collectifs — la Macif signe pour quatre ans un texte qui exclut le licenciement économique au seul motif de l'IA et systématise les études d'impact RH. Côté <strong>apports</strong>, les agents se spécialisent (modèles paie de PrismHR, filtre d'analyse IA de Hellowork) mais gardent une validation humaine, et l'on voit émerger un rôle dédié : responsable d'agent IA, avec registre et identité par agent. Côté <strong>risques</strong>, le gel frappe les débuts de carrière — 43 % des ESN réduisent l'embauche de jeunes diplômés, −7,4 % d'emploi des 15-29 ans dans l'informatique, missions de développement divisées par quatre et facturées au temps passé devenues intenables ; la Société Générale ajoute 224 postes nets en moins dans son informatique. Côté <strong>prospective</strong>, l'OCDE ramène l'IA à sa juste échelle : 6 % d'usage quotidien au travail, des gains de productivité de 0,2 à 0,6 point par an sur une courbe en J, et un report des obligations haut risque de recrutement au 2 décembre 2027 — douze mois pour inventorier l'existant, pas pour attendre.
+    </div>
+  </div>
+
+<div class="card apports full-card">
+<div class="card-head" id="zone-ia-dans-les-metiers-rh"><div class="card-title">🛠️ IA dans les métiers RH : apports &amp; outils<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div><div class="meta">5 articles</div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.unite.ai/fr/prismhr-launches-spectrum-ai-models-for-hr-and-payroll-workflows/" target="_blank">PrismHR lance Spectrum, des modèles d'IA dédiés à la paie et aux processus RH</a></h3>
+<div class="meta">Unite.AI (annonce produit PrismHR) • 15/12/2026 • Secteur : transversal</div>
+<p>PrismHR met Spectrum, première génération de ses modèles Prism Intelligence, à disposition des prestataires de services RH et de paie : un routeur dirige chaque demande vers un modèle général ou spécialisé (paie, PrismHCM, gestion du personnel). L'import des données employés assisté par IA est en production — des agents repèrent les correspondances, signalent les incohérences et proposent des corrections, mais « une personne approuve toujours chaque modification ». Les connexions aux sources de connaissances sont en cours et un connecteur MCP est annoncé pour 2027 ; les données clients ne servent pas à l'entraînement et les autorisations existantes déterminent l'accès.</p>
+<div class="tags"><span class="tag">paie</span><span class="tag">SIRH</span><span class="tag">agents IA</span><span class="tag">contrôle humain</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://recruteur-help.hellowork.com/hc/fr/articles/53846768446225-Les-%C3%A9volutions-de-d%C3%A9cembre-2026" target="_blank">Hellowork : un filtre « Analyse IA » pour trier les candidatures (accès anticipé)</a></h3>
+<div class="meta">Hellowork recruteur (notes de version de décembre 2026) • 09/12/2026 • Secteur : transversal</div>
+<p>Les notes de version de décembre ouvrent un filtre « Analyse IA » dans la liste des candidatures : Top profils, À explorer, Peu adaptés, ou Erreur — les analyses en erreur sont repérables et relançables. La facette n'apparaît que si l'analyse IA est activée sur le compte. Le vote « Peu pertinent » demande désormais un motif, visible par les collègues et réutilisé pour améliorer les analyses de Buddi. Le tri reste une lecture des CV par un outil tiers : l'explicabilité du classement et la consultation du CSE sont donc le point de vigilance avant tout déploiement.</p>
+<div class="tags"><span class="tag">ATS</span><span class="tag">tri des candidatures</span><span class="tag">explicabilité</span><span class="tag">recrutement</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="http://carrefourrh.org/nouvelles/2026/12/IA-au-travail-accompagnement-et-encadrement" target="_blank">Enquête RH : 80 % prévoient que les rôles évolueront avec l'IA, 52 % attendent des pertes d'emplois</a></h3>
+<div class="meta">Carrefour RH (enquête HEC Montréal / ESG UQAM avec le CRHA) • 14/12/2026 • Secteur : transversal</div>
+<p>Quatre professionnels RH sur cinq (80 %) prédisent que les rôles et tâches de leur organisation évolueront avec l'IA d'ici cinq ans, et 52 % s'attendent à des pertes d'emplois — le plus souvent les jugeant légères. La moitié perçoit l'IA comme un levier de productivité, et 70 % disent avoir un ou plusieurs projets IA en cours : près de la moitié pour automatiser les tâches administratives, environ 45 % pour enrichir la formation ou l'encadrement de l'IA, environ 30 % pour soutenir la dotation ou les indicateurs de main-d'œuvre, 14 % pour des agents conversationnels. L'encadrement progresse surtout dans les grandes organisations, l'écart avec les PME restant net.</p>
+<div class="tags"><span class="tag">adoption</span><span class="tag">enquête</span><span class="tag">automatisation</span><span class="tag">gouvernance</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.rema-conseil.com/ia-rh/" target="_blank">IA et RH : au-delà de l'automatisation administrative, une redéfinition de la fonction RH</a></h3>
+<div class="meta">Réma Conseil (Marie Bellanger) • 14/12/2026 • Secteur : transversal</div>
+<p>L'analyse montre que l'IA générative ne se contente plus de dématérialiser : elle produit, confronte et transmet de l'expertise, ce qui déplace la valeur vers l'organisation du contrôle. Un document généré en quelques secondes peut exiger une vérification longue : mesurer le seul temps de premier résultat sous-estime le coût réel. Le risque de deskilling est nommé — un professionnel qui ne pratique plus certains calculs ou analyses perd la capacité d'apprécier les résultats de la machine, en particulier pour les débutants. Le « human-in-the-loop » n'a de portée que si le professionnel a compétences, information, temps, possibilité d'écarter la recommandation et autorité de décider.</p>
+<div class="tags"><span class="tag">fonction RH</span><span class="tag">supervision</span><span class="tag">deskilling</span><span class="tag">AI Act</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lassuranceenmouvement.com/2026/12/13/responsable-dagent-ia-le-metier-qui-manque-a-lassurance/" target="_blank">Responsable d'agent IA : le métier qui manque à l'assurance</a></h3>
+<div class="meta">L'Assurance en Mouvement (rapports Geneva Association et Cigref) • 13/12/2026 • Secteur : assurance</div>
+<p>Deux rapports posent la même exigence : chaque agent IA doit avoir un humain qui en répond. La Geneva Association (10 décembre, 53 assureurs interrogés) compte six assureurs sur dix ayant déployé des agents IA ou en étendant l'usage ; 71 % des adoptants limitent leur usage le plus autonome à une validation humaine à des points de contrôle. Plus de 80 % constatent des gains de productivité, la moitié une baisse des coûts, un quart une hausse du chiffre d'affaires ; le développement logiciel arrive en tête des usages utiles (70 %), devant l'assistance interne (60 %) et les sinistres (53 %). Le Cigref (8 décembre) demande une identité, un registre et un responsable désigné par agent, et fait de la formation continue une responsabilité managériale. Deux risques humains : la validation par habitude et la perte d'expérience terrain.</p>
+<div class="tags"><span class="tag">assurance</span><span class="tag">agents IA</span><span class="tag">supervision humaine</span><span class="tag">Geneva Association</span><span class="tag">Cigref</span></div>
+</div>
+</div>
+</div>
+<div class="card risques full-card">
+<div class="card-head" id="zone-risques-transformations-des-metiers-banque"><div class="card-title">⚠️ Risques &amp; transformations des métiers (banque · assurance · informatique)<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div><div class="meta">5 articles</div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lassuranceenmouvement.com/2026/12/14/assurance-et-ia-quels-effets-sur-lemploi/" target="_blank">Assurance et IA : quels effets sur l'emploi ?</a></h3>
+<div class="meta">L'Assurance en Mouvement (synthèse des plans européens et du ROMA 2026) • 14/12/2026 • Secteur : assurance <span class="flag fort">Risque : Fort</span></div>
+<p>Les plans européens convergent : environ 800 postes chez Generali Deutschland d'ici fin 2030 (9 % des 9 100 salariés), environ 1 000 chez Ergo (groupe Munich Re, avec jusqu'à 500 reconversions internes), 1 500 à 1 800 chez Allianz Partners (7 à 8 % de ses effectifs) et environ 1 000 chez ASR Nederland d'ici 2029 (près de 15 %). Tous s'appuient sur le volontariat, les départs naturels et un investissement technologique parallèle. En France, l'emploi progresse encore — 162 700 salariés fin 2025 (+0,9 %), 89,5 % formés en 2025, 54 % de cadres — mais les recrutements reculent de 8,3 % (18 400) et les alternants de 4,6 % (7 200), une première depuis 2016. Les fonctions exposées sont la relation client au téléphone, l'assistance, les sinistres simples et le traitement documentaire ; la souscription de risques complexes, l'expertise et le conseil restent épargnés.</p>
+<div class="tags"><span class="tag">assurance</span><span class="tag">plans d'effectifs</span><span class="tag">ROMA 2026</span><span class="tag">reconversion</span><span class="tag">France</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lassuranceenmouvement.com/2026/12/09/ia-et-suppression-demploi-dans-lassurance-un-lien-assume" target="_blank">ASR Nederland assume un lien direct entre 250 M€ d'IA et 1 000 suppressions de postes</a></h3>
+<div class="meta">L'Assurance en Mouvement (plan Evolution+ d'ASR, journées investisseurs) • 09/12/2026 • Secteur : assurance <span class="flag fort">Risque : Fort</span></div>
+<p>ASR Nederland prévoit 250 millions d'euros d'investissements dans l'IA et les nouvelles technologies sur 2027-2029, pour 70 millions d'euros d'économies annuelles à partir de 2029 — et environ 1 000 suppressions de postes en trois ans, près de 15 % de ses 6 600 salariés, par départs naturels. Le plan prévoit aussi un rachat d'actions annuel de 250 millions et plus d'un milliard sur la période. Generali chiffre de son côté plus de 200 millions d'euros de bénéfice récurrent cumulé grâce à l'IA fin 2026, et vise plus de 350 millions en 2027, sans lier explicitement l'IA aux effectifs. L'OEMA conclut que l'IA transforme davantage le contenu des métiers qu'elle ne supprime d'emplois ; en France, l'accord IA de la Maif exclut tout licenciement économique lié à l'IA, celui d'Axa France arrivant à échéance le 31 décembre 2026.</p>
+<div class="tags"><span class="tag">ASR</span><span class="tag">assurance</span><span class="tag">rentabilité</span><span class="tag">dialogue social</span><span class="tag">Maif</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.journaldunet.com/intelligence-artificielle/1560445-developpeurs-la-grande-depression/" target="_blank">Développeurs, la grande dépression : mission de trois semaines ramenée à cinq jours</a></h3>
+<div class="meta">Journal du Net (Benjamin Polge) • 15/12/2026 • Secteur : informatique <span class="flag fort">Risque : Fort</span></div>
+<p>Les développeurs racontent ce qui a basculé depuis 2025 avec les agents et les modèles de raisonnement : presque plus de code à la main, et une mission qui prenait trois semaines se fait en cinq jours — facturée au temps passé, elle ne peut plus l'être trois semaines. Les ESN ont moins besoin de développeurs et les freelances sautent les premiers ; sur Malt, entre 2024 et 2025, la part de PHP dans les projets publiés recule de 33 %, celle de Java de 32 %, de React.js de 16 % et de JavaScript de 15 %. Perte de sens, recrutements junior à l'arrêt, reconversions vers les métiers manuels : la profession n'a pas disparu, elle a changé de nature et le modèle économique du temps passé se fissure.</p>
+<div class="tags"><span class="tag">développeurs</span><span class="tag">ESN</span><span class="tag">freelances</span><span class="tag">TJM</span><span class="tag">reconversion</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.informatiquenews.fr/ia-et-emploi-jeunes-diplomes-collectif-generation-ia-252207" target="_blank">IA et emploi : 43 % des ESN réduisent leurs recrutements de jeunes diplômés</a></h3>
+<div class="meta">Informatique News (bilan Numeum-Xerfi, Collectif Génération IA de Workday) • 10/12/2026 • Secteur : informatique <span class="flag fort">Risque : Fort</span></div>
+<p>Alors que le marché français du numérique doit progresser de 3,5 % en 2026, 43 % des ESN interrogées déclarent réduire leurs recrutements de jeunes diplômés au second semestre par rapport à 2025. Workday a lancé le 4 décembre à Paris le Collectif Génération IA avec France Travail, Valeo, SKEMA, l'UTC, Onepoint et Generation France, sans syndicats ni budget annoncé : quatre chantiers au premier semestre 2027 (cursus, rôles juniors, recrutement et onboarding, mentorat intergénérationnel), recommandations en juin 2027. Le Baromètre Talents 2026 Ipsos-BVA pour SKEMA et EY mesure que 74 % des étudiants jugent l'IA menaçante pour les postes juniors, et Workday estime que 50 à 60 % des tâches qui forment aujourd'hui les débutants seraient automatisables — d'où le risque d'une dette de connaissances.</p>
+<div class="tags"><span class="tag">ESN</span><span class="tag">jeunes diplômés</span><span class="tag">Workday</span><span class="tag">mentorat</span><span class="tag">Numeum</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="http://www.mediaterranee.com/1522026-une-refonte-informatique-couterait-229-postes-la-societe-generale.html" target="_blank">Société Générale : une refonte informatique qui coûterait 224 postes nets d'ici fin 2028</a></h3>
+<div class="meta">Mediaterranee (d'après un document interne révélé par la presse économique) • 15/12/2026 • Secteur : banque <span class="flag modere">Risque : Modéré</span></div>
+<p>Un document interne, révélé par la presse économique le 14 décembre, prévoit 229 suppressions de postes en France et 5 créations dans la réorganisation de l'informatique du groupe, soit 224 emplois nets en moins d'ici fin 2028, sur environ 40 000 collaborateurs en France. Le projet passe notamment par l'externalisation de certaines activités informatiques et vise plus de 80 % de systèmes sur le cloud à l'horizon 2030. La banque privilégierait départs naturels et mobilité interne. Ce projet est distinct du plan du 22 janvier 2026 (1 800 suppressions nettes d'ici fin 2027, sans le réseau d'agences) : mis bout à bout, plus de 2 000 emplois nets en moins en France. La CGT dénonçait en janvier une « politique du fait accompli » reposant sur une attrition naturelle estimée à 5 %.</p>
+<div class="tags"><span class="tag">Société Générale</span><span class="tag">banque</span><span class="tag">informatique</span><span class="tag">externalisation</span><span class="tag">cloud</span></div>
+</div>
+</div>
+</div>
+<div class="card accomp full-card">
+<div class="card-head" id="zone-dispositifs-d-accompagnement-aux-mutations"><div class="card-title">🔄 Dispositifs d'accompagnement aux mutations<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div><div class="meta">5 articles</div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://presse.macif.fr/actualites/accord-rh-inedit-sur-l-ia-la-macif-prend-des-engagements-sur-4-ans-concernant-la-preservation-de-l-emploi-les-competences-et-le-dialogue-social-e6df8-821df.html" target="_blank">La Macif signe un accord collectif de 4 ans sur l'IA : emploi, compétences, dialogue social</a></h3>
+<div class="meta">Presse Macif (communiqué, accord avec CFE-CGC et CFDT) • 11/12/2026 • Secteur : assurance <span class="flag">Statut : Existant</span></div>
+<p>Après les premiers résultats de sa Chaire IA avec Inria et Matrice, la Macif signe avec la CFE-CGC et la CFDT un accord collectif de 4 ans sur le dialogue social à l'ère de l'IA, structuré autour de quatre piliers : un dialogue social continu (commission dédiée chargée de suivre tous les outils IA déployés, d'anticiper l'évolution des métiers et d'éclairer le CSE central, avec échanges annuels croisés direction, partenaires sociaux et experts) ; la sécurisation des parcours par des études d'impact RH systématiques en amont et en aval des déploiements, avec mesures renforcées pour les métiers les plus exposés ; la préservation de l'emploi — l'introduction d'un système d'IA ne constituera pas, à elle seule, un motif de licenciement économique sur la durée du prochain plan stratégique ; et la prévention de la surcharge cognitive via une expertise interne en ergonomie cognitive.</p>
+<div class="tags"><span class="tag">Macif</span><span class="tag">accord d'entreprise</span><span class="tag">GEPP</span><span class="tag">impact RH</span><span class="tag">ergonomie cognitive</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.observatoire-metiers-banque.fr/evenements/evenements-omb/thinkbankers-digitalisation-des-metiers-de-la-relation-client/" target="_blank">Observatoire des métiers de la banque : la digitalisation transforme la relation client</a></h3>
+<div class="meta">Observatoire des métiers de la banque (OMB, étude Oasys / Ipsos bva) • 10/12/2026 • Secteur : banque <span class="flag">Statut : Existant</span></div>
+<p>L'OMB a restitué le 10 décembre, au sein de la Fédération bancaire française, son étude « Impact de la digitalisation sur les métiers de la relation client », réalisée avec Oasys et Ipsos bva sur un double échantillon collaborateurs/clients. La relation client représente près de la moitié des effectifs bancaires. Enseignements : le digital s'impose mais l'humain reste essentiel ; le conseiller bancaire évolue vers davantage d'accompagnement ; les gains d'efficacité s'accompagnent de nouvelles obligations ; les usages sont contrastés selon les profils ; la formation et la maîtrise des outils sont des leviers essentiels ; et l'appropriation de l'IA exige du temps, de la pratique et de l'accompagnement.</p>
+<div class="tags"><span class="tag">OMB</span><span class="tag">banque</span><span class="tag">relation client</span><span class="tag">étude</span><span class="tag">formation</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://actuformation.fr/articles/akto-enquete-ia-besoins-formation-secteur-services" target="_blank">AKTO lance une enquête nationale sur l'IA dans les entreprises de services</a></h3>
+<div class="meta">ActuFormation (enquête OPCO AKTO lancée le 8 décembre) • 09/12/2026 • Secteur : assurance <span class="flag">Statut : En cours de déploiement</span></div>
+<p>L'opérateur de compétences des services interroge simultanément dirigeants et salariés de ses branches pour croiser les regards sur trois axes : les usages réels (quels outils, quelles fonctions — relation client, gestion administrative, production de contenu, analyse de données —, quelle fréquence, qui), les impacts sur les métiers et compétences (gestes qui ont évolué, disparu ou émergé), et les besoins de formation (compétences à développer, adéquation des dispositifs existants). Les résultats doivent alimenter les commissions paritaires de branches et orienter les priorités de financement d'AKTO en formation continue et en apprentissage. Un signal à suivre pour la branche assurance dès qu'il sera publié.</p>
+<div class="tags"><span class="tag">AKTO</span><span class="tag">OPCO</span><span class="tag">enquête</span><span class="tag">services</span><span class="tag">besoins de formation</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.chance.co/fr/blog/former-salaries-ia-obligation-maitrise-ia-plan-developpement" target="_blank">Former les salariés à l'IA : ce que l'article 4 de l'AI Act impose vraiment (et qui paie)</a></h3>
+<div class="meta">Chance (guide juridique, code du travail au 7 décembre 2026) • 09/12/2026 • Secteur : transversal <span class="flag">Statut : Existant</span></div>
+<p>Depuis le 27 juillet 2026, l'article 4 de l'AI Act demande à l'employeur qui fait utiliser un outil d'IA de prendre « des mesures pour favoriser le développement de la maîtrise de l'IA » par son personnel, sans exiger de niveau garanti ni de sanction propre ; s'y ajoute l'obligation d'adaptation du code du travail (L6321-1). Le guide propose une méthode en cinq temps — recenser outils et usages, former par groupes d'usage, choisir le format, garder une trace, faire le point en entretien de parcours professionnel (première année puis tous les quatre ans). Financement : budget de l'entreprise d'abord ; pour les moins de 50 salariés, l'OPCO peut prendre en charge si le dossier est accepté, rejet motivé sous deux mois ; CPF avec accord exprès, certifiant, plafond 1 500 € au répertoire spécifique, 150 € de participation depuis le 2 avril 2026. Formation sur le temps de travail = temps rémunéré ; hors temps, accord collectif ou accord écrit du salarié, limité à 30 heures par an.</p>
+<div class="tags"><span class="tag">AI Act</span><span class="tag">article 4</span><span class="tag">formation</span><span class="tag">OPCO</span><span class="tag">CPF</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.wavestone.com/fr/news/a-lheure-de-lia-comment-wavestone-prepare-la-prochaine-generation-de-consultants/" target="_blank">Wavestone consacre 2 % de sa masse salariale à la formation IA et embauche 1 000 talents Tech & IA</a></h3>
+<div class="meta">Wavestone (news, Laure Michel, directrice du recrutement) • 14/12/2026 • Secteur : informatique <span class="flag">Statut : En cours de déploiement</span></div>
+<p>Alors que 24 % de son chiffre d'affaires vient de missions IA, Wavestone maintient l'ambition de recruter 1 000 talents Tech & IA dans le monde en 2026 et consacre 2 % de sa masse salariale à la formation à l'IA, soit 25 000 jours : programme AI&Me en partie développé avec DataCamp, licence Microsoft 365 Copilot accessible à tous, accès à Claude dans un environnement sécurisé et parcours d'usage responsable à chaque arrivée. Le recrutement utilise l'IA pour simplifier la gestion des candidatures et libérer du temps d'échange, « sans lui déléguer les décisions ». Le cabinet assume un temps d'apprentissage long : accélérer la montée en responsabilité des juniors ne signifie pas faire l'économie du temps d'apprentissage, et 70 % des stagiaires poursuivent en CDI.</p>
+<div class="tags"><span class="tag">Wavestone</span><span class="tag">ESN</span><span class="tag">formation IA</span><span class="tag">AI&Me</span><span class="tag">recrutement</span></div>
+</div>
+</div>
+</div>
+<div class="card prospec full-card">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔭 Prospective : travail, IA et société<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div><div class="meta">5 articles</div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.oecd.org/fr/publications/perspectives-economiques-de-l-ocde-volume-2026-numero-2_c58a2ff8-fr/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html" target="_blank">OCDE : l'IA peut ajouter 0,2 à 0,6 point de productivité par an, sans effet visible sur l'emploi global</a></h3>
+<div class="meta">OCDE — Perspectives économiques, volume 2026/2 (4 décembre 2026) • 04/12/2026 • Secteur : transversal <span class="flag">Horizon : Moyen 2-5 ans</span></div>
+<p>Le chapitre spécial des Perspectives économiques estime que l'adoption actuelle de l'IA crée déjà des possibilités de gains de productivité multifactorielle de 0,2 à 0,6 point par an, mais prévient que la matérialisation peut suivre une courbe en J — coûts d'abord, gains progressifs — et que les données macro ne permettent pas encore de les attester. Aucun effet visible sur l'emploi global à ce jour ; à un niveau plus fin, certains métiers et groupes de compétences sont touchés, notamment les débuts de carrière dans les secteurs exposés, « effets relativement faibles, sans consensus entre les études ». Les enquêtes 2026 montrent que 47 % des employeurs concernés jugent les débutants plus touchés (9 % l'inverse), mais seulement 1,7 % des adoptants sont dans cette situation. À l'avenir, tout dépendra de la substitution ou de la complémentarité, et de la capacité de réallocation des travailleurs.</p>
+<div class="tags"><span class="tag">OCDE</span><span class="tag">productivité</span><span class="tag">emploi</span><span class="tag">réallocation</span><span class="tag">compétences</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lefilia.fr/article/6605561-selon-une-enquete-de-l-ocde-l-ia-generative-reste-marginale-au-travail-malgre-un-usage-repandu-chez-les-adultes" target="_blank">L'IA générative reste marginale dans le travail : 19 à 41 % d'utilisateurs selon les pays, 6 % en usage quotidien</a></h3>
+<div class="meta">Le Fil IA (enquête OCDE / Google / Ipsos, 62 pays, plus de 70 000 personnes) • 11/12/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>Dans la plupart des pays de l'OCDE, 60 à 75 % des adultes déclarent utiliser l'IA générative à des fins personnelles ou professionnelles ; la part de ceux qui l'utilisent pour leur travail tombe à 19-41 % selon les pays, et seuls 6 % en moyenne en font un usage quotidien professionnel. Environ une personne sur quatre en France s'en servirait dans le cadre professionnel. Les freins cités varient selon le revenu : préoccupations de confidentialité et de biais dans les pays riches, manque de formation et accès numérique limité dans les pays à revenu plus faible. Usage périphérique donc, pas adoption profonde : les fonctions support et les tâches secondaires sont les premières touchées.</p>
+<div class="tags"><span class="tag">OCDE</span><span class="tag">enquête mondiale</span><span class="tag">usages</span><span class="tag">frictions</span><span class="tag">confiance</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.larozepartners.com/articles/ai-act-recrutement-calendrier" target="_blank">AI Act et recrutement : ce qui s'applique déjà, ce qui est reporté au 2 décembre 2027</a></h3>
+<div class="meta">Laroze Partners (Sam Lozinguez, analyse juridique) • 11/12/2026 • Secteur : transversal <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>L'annexe III, point 4, classe à haut risque les systèmes d'IA de recrutement ou de sélection (offres ciblées, analyse et filtrage des candidatures, évaluation des candidats) et les décisions sur la relation de travail : promotion, licenciement, répartition des tâches, suivi et évaluation des performances. Le règlement (UE) 2026/1744 du 8 juillet 2026, publié le 24 juillet et en vigueur le 27 juillet, reporte les sections 1 à 3 du chapitre III au 2 décembre 2027 pour l'annexe III (et au 2 août 2028 pour l'annexe I). Déjà applicables : les interdictions de l'article 5 et la maîtrise de l'IA (article 4, réécrit au 27 juillet 2026), la transparence de l'article 50 depuis le 2 août 2026, avec fin de délai le 2 décembre 2026 pour les systèmes déjà sur le marché. Le considérant 40 motive le report par la disponibilité tardive des normes et des autorités : restent douze mois pour inventorier ce qui est déjà utilisé.</p>
+<div class="tags"><span class="tag">AI Act</span><span class="tag">recrutement</span><span class="tag">haut risque</span><span class="tag">calendrier</span><span class="tag">conformité</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.isfb.ch/2026/12/07/banque-et-intelligence-artificielle-quels-metiers-demain-et-quelles-perspectives-pour-les-professionnels/" target="_blank">Banque et IA : 94 % des collaborateurs romands devront renforcer leurs compétences d'ici 2030-2035</a></h3>
+<div class="meta">ISFB — Observatoire des compétences bancaires (d'après le WEF Future of Jobs 2027) • 07/12/2026 • Secteur : banque <span class="flag">Horizon : Long terme (>5 ans)</span></div>
+<p>L'ISFB confronte le Future of Jobs 2027 (217 millions de créations, 128 millions de déplacements, +89 millions nets d'ici 2032 ; 40 % des compétences fondamentales à faire évoluer ; 64 travailleurs sur 100 à former, 14 % risquant de ne rien recevoir ; six transitions sur dix changeant de famille professionnelle) à son Observatoire : huit banques romandes, 230 collaborateurs, dont 47 % anticipent une stabilité de leurs effectifs, 37 % une diminution et 14 % une hausse. 94 % estiment devoir renforcer leurs compétences à l'horizon 2030-2035 et 84 % veulent d'abord progresser en IA, mais près de deux tiers jugent ce développement principalement de leur propre responsabilité — le manque de temps étant le premier obstacle. Trois trajectoires à 2035 sont distinguées : continuité, transformation, rupture.</p>
+<div class="tags"><span class="tag">banque</span><span class="tag">WEF</span><span class="tag">compétences</span><span class="tag">Suisse romande</span><span class="tag">scénarios</span></div>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.insee.fr/fr/statistiques/8996952" target="_blank">Insee : 18 % des entreprises utilisent l'IA en 2025, et l'emploi des jeunes recule de 7,4 % dans l'informatique</a></h3>
+<div class="meta">Insee (Insee Références, chapitre IA, numérique et transformations technologiques) • 04/12/2026 • Secteur : informatique <span class="flag">Horizon : Court terme (<2 ans)</span></div>
+<p>La part des entreprises de 10 salariés ou plus qui déclarent utiliser au moins une technologie d'IA est passée de 6 % en 2023 à 10 % en 2024 puis 18 % en 2025 ; ces entreprises réalisent 66 % du chiffre d'affaires et emploient 59 % des salariés du champ marchand hors finance et assurance. L'écart par taille se creuse : 15 % pour les moins de 50 salariés, 31 % de 50 à 249, 58 % pour 250 et plus ; la France rejoint la moyenne de l'Union (20 %). Les métiers « analyse de données et IA » pèsent 2,5 % des métiers du numérique (1,4 % en 2009). Fin 2025, l'emploi salarié des 15-29 ans hors alternants recule de 7,4 % sur un an dans les activités informatiques, contre −0,7 % pour l'ensemble du marchand non agricole : la baisse des activités informatiques et services d'information depuis fin 2023 (−3,0 %) est entièrement imputable aux jeunes.</p>
+<div class="tags"><span class="tag">Insee</span><span class="tag">adoption</span><span class="tag">jeunes</span><span class="tag">informatique</span><span class="tag">statistiques</span></div>
+</div>
+</div>
+</div>
+
+  <div class="card full-card">
+    <div class="card-head" id="zone-images-schemas-analyses"><div class="card-title">🖼️ Images &amp; schémas analysés<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body synthese">
+      Aucun schéma de données directement réutilisable cette semaine : les sources retenues publient surtout des tableaux et des encarts. Six éléments chiffrés méritent d'être reconstruits en support DRH : la courbe en J de l'OCDE (gains de productivité de 0,2 à 0,6 point par an, coûts d'abord) ; le triptyque de l'enquête mondiale OCDE/Google/Ipsos (60-75 % d'utilisateurs, 19-41 % au travail, 6 % quotidiens, 20 % sur les tâches centrales) ; le descriptif Insee de l'adoption (6 % → 10 % → 18 % des entreprises entre 2023 et 2025, et −7,4 % d'emploi des 15-29 ans dans l'informatique fin 2025) ; le tableau des plans européens d'assurance (Generali Deutschland 800, Ergo 1 000 dont 500 reconversions, Allianz Partners 1 500-1 800, ASR Nederland 1 000 sur 6 600 salariés) ; le classement des usages utiles des agents IA en assurance (développement logiciel 70 %, assistance interne 60 %, sinistres 53 %, tri des soumissions 50 %, service client 44 %, avec 71 % de validation humaine) ; et l'effort formation de Wavestone (2 % de la masse salariale, 25 000 jours, 1 000 recrutements Tech & IA).
+    </div>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head" id="zone-synthese"><div class="card-title">📊 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body signals">
+      <ol>
+<li><strong>1. L'assurance européenne passe du discours prudent au lien assumé entre IA et effectifs</strong> — ASR Nederland relie explicitement 250 M€ d'investissements technologiques à 1 000 suppressions de postes (près de 15 % de ses effectifs) d'ici 2029 ; Generali Deutschland (800), Ergo (1 000, dont jusqu'à 500 reconversions) et Allianz Partners (1 500 à 1 800) ont déjà ouvert la voie, tous par départs naturels et volontariat. En France, l'emploi continue de croître (162 700 salariés fin 2025, +0,9 %) mais les recrutements reculent de 8,3 % pour la deuxième année : le pays tient pour l'instant grâce à des accords collectifs — la Maif exclut tout licenciement économique lié à l'IA, celui d'Axa France arrive à échéance le 31 décembre 2026.
+<div class="signal-src">Sources : <a href="https://www.lassuranceenmouvement.com/2026/12/09/ia-et-suppression-demploi-dans-lassurance-un-lien-assume" target="_blank">https://www.lassuranceenmouvement.com/2026/12/09/ia-et-suppression-demploi-dans-lassurance-un-lien-assume</a> · <a href="https://www.lassuranceenmouvement.com/2026/12/14/assurance-et-ia-quels-effets-sur-lemploi/" target="_blank">https://www.lassuranceenmouvement.com/2026/12/14/assurance-et-ia-quels-effets-sur-lemploi/</a> · <a href="https://presse.macif.fr/actualites/accord-rh-inedit-sur-l-ia-la-macif-prend-des-engagements-sur-4-ans-concernant-la-preservation-de-l-emploi-les-competences-et-le-dialogue-social-e6df8-821df.html" target="_blank">https://presse.macif.fr/actualites/accord-rh-inedit-sur-l-ia-la-macif-prend-des-engagements-sur-4-ans-concernant-la-preservation-de-l-emploi-les-competences-et-le-dialogue-social-e6df8-821df.html</a></div></li>
+<li><strong>2. Le gel frappe d'abord les débuts de carrière, pas encore les effectifs installés</strong> — 43 % des ESN réduisent leurs recrutements de jeunes diplômés au second semestre pendant que le marché du numérique progresse de 3,5 % ; l'Insee mesure −7,4 % d'emploi des 15-29 ans (hors alternants) dans les activités informatiques fin 2025, et une baisse de 3,0 % des effectifs du secteur depuis fin 2023 entièrement imputable aux jeunes. Côté développeurs, une mission de trois semaines passe à cinq jours et la facturation au temps passé devient intenable (Malt : PHP −33 %, Java −32 % entre 2024 et 2025). Les études internationales ne trouvent toujours pas d'effet sur l'emploi global : l'ajustement se fait par les entrées.
+<div class="signal-src">Sources : <a href="https://www.informatiquenews.fr/ia-et-emploi-jeunes-diplomes-collectif-generation-ia-252207" target="_blank">https://www.informatiquenews.fr/ia-et-emploi-jeunes-diplomes-collectif-generation-ia-252207</a> · <a href="https://www.insee.fr/fr/statistiques/8996952" target="_blank">https://www.insee.fr/fr/statistiques/8996952</a> · <a href="https://www.journaldunet.com/intelligence-artificielle/1560445-developpeurs-la-grande-depression/" target="_blank">https://www.journaldunet.com/intelligence-artificielle/1560445-developpeurs-la-grande-depression/</a></div></li>
+<li><strong>3. La supervision humaine devient un poste, avec ses compétences propres et son risque de validation par habitude</strong> — La Geneva Association (53 assureurs) compte six assureurs sur dix ayant déployé des agents IA, dont 71 % cantonnent l'usage le plus autonome à une validation humaine sur points de contrôle ; le Cigref exige une identité, un registre et un responsable désigné par agent. Deux risques humains sont documentés : approuver trop vite de longues listes de recommandations, et perdre l'expérience terrain qui permet de repérer les erreurs de l'agent. Réma Conseil ajoute le deskilling et la nécessité d'un human-in-the-loop réel (compétences, temps, autorité) ; Wavestone chiffre l'effort de formation à 2 % de sa masse salariale.
+<div class="signal-src">Sources : <a href="https://www.lassuranceenmouvement.com/2026/12/13/responsable-dagent-ia-le-metier-qui-manque-a-lassurance/" target="_blank">https://www.lassuranceenmouvement.com/2026/12/13/responsable-dagent-ia-le-metier-qui-manque-a-lassurance/</a> · <a href="https://www.rema-conseil.com/ia-rh/" target="_blank">https://www.rema-conseil.com/ia-rh/</a> · <a href="https://www.wavestone.com/fr/news/a-lheure-de-lia-comment-wavestone-prepare-la-prochaine-generation-de-consultants/" target="_blank">https://www.wavestone.com/fr/news/a-lheure-de-lia-comment-wavestone-prepare-la-prochaine-generation-de-consultants/</a></div></li>
+<li><strong>4. L'accord collectif s'installe comme le lieu réel du cadrage, mais l'encadrement reste très inégal</strong> — La Macif signe pour quatre ans un accord qui systématise les études d'impact RH en amont et en aval, exclut le licenciement économique au seul motif de l'IA et crée une commission de suivi des outils, jusqu'à l'ergonomie cognitive. Les obligations légales sont ailleurs : l'article 4 de l'AI Act demande des mesures de maîtrise de l'IA sans programme ni sanction propre, et le financement passe par le budget de l'entreprise, l'OPCO sous 50 salariés ou le CPF. Or l'enquête RH HEC Montréal/CRHA montre que l'encadrement progresse surtout dans les grandes organisations ; les PME — et les branches qui viennent seulement de lancer leur enquête, comme AKTO — restent en retrait.
+<div class="signal-src">Sources : <a href="https://presse.macif.fr/actualites/accord-rh-inedit-sur-l-ia-la-macif-prend-des-engagements-sur-4-ans-concernant-la-preservation-de-l-emploi-les-competences-et-le-dialogue-social-e6df8-821df.html" target="_blank">https://presse.macif.fr/actualites/accord-rh-inedit-sur-l-ia-la-macif-prend-des-engagements-sur-4-ans-concernant-la-preservation-de-l-emploi-les-competences-et-le-dialogue-social-e6df8-821df.html</a> · <a href="https://www.chance.co/fr/blog/former-salaries-ia-obligation-maitrise-ia-plan-developpement" target="_blank">https://www.chance.co/fr/blog/former-salaries-ia-obligation-maitrise-ia-plan-developpement</a> · <a href="http://carrefourrh.org/nouvelles/2026/12/IA-au-travail-accompagnement-et-encadrement" target="_blank">http://carrefourrh.org/nouvelles/2026/12/IA-au-travail-accompagnement-et-encadrement</a></div></li>
+<li><strong>5. Les outils arrivent vite, l'usage reste périphérique — et c'est là que le temps de contrôle se cache</strong> — 60 à 75 % des adultes utilisent l'IA générative, mais 19 à 41 % seulement au travail et 6 % quotidiennement ; 18 % des entreprises françaises l'utilisent, et 20 % des salariés s'en servent pour leurs tâches centrales. Sur le terrain, les éditeurs livrent des agents qui préparent et proposent (import paie de PrismHR, filtre « Analyse IA » de Hellowork) en réservant la validation à un humain : le gain se joue sur les tâches secondaires, tandis que le temps de vérification, lui, augmente — et que l'OCDE situe les gains de productivité à 0,2-0,6 point par an, sur une courbe en J.
+<div class="signal-src">Sources : <a href="https://www.lefilia.fr/article/6605561-selon-une-enquete-de-l-ocde-l-ia-generative-reste-marginale-au-travail-malgre-un-usage-repandu-chez-les-adultes" target="_blank">https://www.lefilia.fr/article/6605561-selon-une-enquete-de-l-ocde-l-ia-generative-reste-marginale-au-travail-malgre-un-usage-repandu-chez-les-adultes</a> · <a href="https://www.unite.ai/fr/prismhr-launches-spectrum-ai-models-for-hr-and-payroll-workflows/" target="_blank">https://www.unite.ai/fr/prismhr-launches-spectrum-ai-models-for-hr-and-payroll-workflows/</a> · <a href="https://recruteur-help.hellowork.com/hc/fr/articles/53846768446225-Les-%C3%A9volutions-de-d%C3%A9cembre-2026" target="_blank">https://recruteur-help.hellowork.com/hc/fr/articles/53846768446225-Les-%C3%A9volutions-de-d%C3%A9cembre-2026</a></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card full-card">
+    <div class="card-head" id="zone-tableau-de-bord-des-metiers"><div class="card-title">🗺️ Tableau de bord des métiers à risque<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+    <div class="card-body">
+      <div class="dash-scroll">
+        <table class="dash">
+          <thead>
+            <tr><th>Secteur</th><th>Métier</th><th>Niveau de risque IA</th><th>Horizon</th><th>Piste de reconversion prioritaire</th></tr>
+          </thead>
+          <tbody>
+<tr><td>Assurance</td><td>Relation client téléphonique, assistance, gestion de sinistres simples</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Sinistres complexes, expertise fraude, relation conseiller — quatre plans européens passent par départs naturels et reconversion (Ergo : jusqu'à 500)</td></tr>
+<tr><td>Assurance</td><td>Souscription risques complexes, expertise, conseil</td><td class="riskcell w">Faible</td><td>2-5 ans</td><td>IA en assistance et préparation, décision et conseil maintenus — l'OEMA conclut à une transformation du contenu plus qu'à une suppression d'emplois</td></tr>
+<tr><td>Assurance</td><td>Encadrement IA / responsable d'agent IA</td><td class="riskcell w">Faible</td><td>&lt; 2 ans</td><td>Nouveau rôle : identité, registre, validation humaine, formation continue — exigence portée par la Geneva Association et le Cigref</td></tr>
+<tr><td>Banque</td><td>Informatique interne et prestataires IT</td><td class="riskcell m">Modéré</td><td>2-5 ans</td><td>Cloud, externalisation, mobilité interne — Société Générale : 224 postes nets en moins d'ici fin 2028, en plus du plan de janvier 2026</td></tr>
+<tr><td>Banque</td><td>Conseillers de la relation client</td><td class="riskcell m">Modéré</td><td>2-5 ans</td><td>Accompagnement, maîtrise des outils, temps et pratique — la relation client pèse près de la moitié des effectifs de la branche (OMB)</td></tr>
+<tr><td>Informatique / ESN</td><td>Développeurs et testeurs juniors</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Vibe coding, revue de code, expertise sectorielle — 43 % des ESN réduisent l'embauche de jeunes diplômés, −7,4 % d'emploi des 15-29 ans en informatique</td></tr>
+<tr><td>Informatique / ESN</td><td>Freelances et missions facturées au temps passé</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Recomposition vers le conseil, l'architecture et l'expertise — une mission de trois semaines passée à cinq jours casse le modèle de facturation</td></tr>
+<tr><td>Informatique</td><td>Data, IA et ingénierie d'agents</td><td class="riskcell w">Faible</td><td>&lt; 2 ans</td><td>Orchestration d'agents, gouvernance, sécurité — Wavestone vise 1 000 talents Tech & IA et consacre 2 % de sa masse salariale à la formation</td></tr>
+<tr><td>Transversal RH</td><td>Recrutement et tri des candidatures</td><td class="riskcell f">Fort</td><td>&lt; 2 ans</td><td>Explicabilité, validation humaine réelle, AIPD, information du CSE — haut risque AI Act au 2 décembre 2027</td></tr>
+<tr><td>Transversal RH</td><td>Formation et développement des compétences</td><td class="riskcell m">Modéré</td><td>&lt; 2 ans</td><td>Article 4 de l'AI Act, OPCO/CPF, période de reconversion — un plan par groupes d'usage et une trace écrite des actions</td></tr>
+<tr><td>Transversal RH</td><td>Supervision des agents et managers de proximité</td><td class="riskcell m">Modéré</td><td>&lt; 2 ans</td><td>Temps de contrôle, validation par habitude, ergonomie cognitive — la Macif en fait un pilier d'accord collectif</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Généré le 16 décembre 2026 par Hermes (skill veille-rh-ia). Fichiers : veille-RH-IA-2026-12-16.md + .html</p>
+    <p>Corpus : 20 articles, 4 axes, dates de publication vérifiées page par page (HTTP 200 + métadonnée de publication).</p>
+    <p>Destinataire du thème : reynald.chapuis@creditmutuel.fr (CCI : dorninem@e-i.com)</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
