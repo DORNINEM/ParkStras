@@ -1,0 +1,578 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille Innovations Diabète — 16 décembre 2026</title>
+<style>
+    :root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background: radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent), radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent), var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,#0f172a);
+      border-radius:18px; color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,#0f172a,#0b1220);
+      border-radius:14px; padding:14px 16px;
+    }
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:#40dcff;color:#010409;border-color:#40dcff}
+    .pill.green{background:#7bffb2;color:#010409;border-color:#7bffb2}
+    .pill.yellow{background:#ffb347;color:#010409;border-color:#ffb347}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,#0f172a,#0b1220);border-radius:18px;box-shadow:var(--shadow)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:#e5e7eb}
+    html[data-theme="light"] .item p{color:#1f2937}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    .footer p{margin:4px 0}
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-diabete-2026-12-16.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">5</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🇪🇺 Europe</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-prospective-recherche">🔬 Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 5 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">France</a><a class="vt" href="#zone-europe">Europe</a><a class="vt" href="#zone-monde">Monde</a><a class="vt" href="#zone-prospective-recherche">Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🩺 Veille Innovations Diabète</h1>
+      <p>Sources FR prioritaires • Technologies, capteurs MCG, pompes &amp; pancréas artificiel, recherche, Big Pharma — généré par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-16">16 décembre 2026</time>
+  </header>
+  <div class="kpis">
+    <div class="kpi kpi-click" onclick="jumpTo('zone-france')" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-europe')" title="Aller à la section 🇪🇺 Europe"><div class="label">🇪🇺 Europe</div><div class="value">2</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-monde')" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">5</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 12 articles</span>
+    <span class="pill green">📅 16 décembre 2026</span>
+    <span class="pill yellow">🔬 4 cartes Prospective</span>
+  </div>
+
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.sapsante.com/a-propos/3485325_c-est-aujourd-hui-dexcom-g7-boucle-mylife-camaps-fx-pris-en-charge-10-12-2026" target="_blank">Dexcom G7 remboursé avec la boucle mylife CamAPS FX : c'est effectif depuis le 10 décembre</a></h3>
+<div class="meta">SAP Santé (veille réglementaire ; arrêtés du 26 novembre 2026) • 10/12/2026</div>
+<p>Depuis le 10 décembre 2026, le capteur de glucose en continu Dexcom G7 est remboursable en association avec la boucle semi-fermée mylife CamAPS FX, chez l'adulte comme chez l'enfant atteint de diabète de type 1 dès l'âge de 2 ans. La mesure découle de deux arrêtés du 26 novembre 2026, publiés au Journal officiel du 27 novembre, qui élargissent les conditions de prise en charge du système et modifient les règles de facturation du capteur. Le public visé reste celui des patients déjà traités par pompe externe, avec au moins 8 unités d'insuline par jour, dont l'objectif glycémique n'est pas atteint malgré une insulinothérapie intensive bien conduite. La prescription initiale relève d'un centre initiateur de pompes à insuline et suppose l'accord préalable de l'Assurance maladie ; une période d'essai d'un mois précède une évaluation à trois mois, la poursuite du traitement exigeant notamment un temps de port du capteur et un usage effectif de la boucle semi-fermée d'au moins 75 % chacun. Côté facturation, le code LPP 1128268 du capteur s'utilise désormais aussi avec le code 1105920, en complément des codes 1144586 et 1168115 déjà prévus par la nomenclature. La prise en charge est ouverte jusqu'au 15 février 2031. D'après la presse professionnelle, Dexcom G7 rejoint ainsi les trois capteurs déjà pris en charge avec ce dispositif — Dexcom G6, FreeStyle Libre 3 et FreeStyle Libre 3 Plus —, dans un système qui associe la pompe mylife YpsoPump, le capteur et l'application CamAPS FX dont l'algorithme ajuste automatiquement le débit basal. Pour la veille, l'intérêt de cette entrée est moins l'annonce d'un produit que la démonstration d'un mécanisme : le remboursement d'une boucle dépend désormais de la combinaison pompe-capteur-algorithme retenue, et non plus du seul capteur. La conséquence pratique est immédiate pour les officines et les prestataires : une base de codes mal à jour produit un rejet de facturation, alors que le patient, lui, est déjà équipé.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lemoniteurdespharmacies.fr/profession/socio-professionnel/capteurs-de-glycemie-sondes-perineales-la-repression-des-fraudes-epingle-16-vendeurs-en-ligne-sur-18-controles" target="_blank">Capteurs de glycémie vendus en ligne : la Répression des fraudes épingle 16 opérateurs sur 18 contrôlés</a></h3>
+<div class="meta">Le Moniteur des pharmacies (d'après l'enquête DGCCRF publiée le 14 décembre 2026) • 15/12/2026</div>
+<p>La Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF) a publié le 14 décembre 2026 les résultats d'une enquête menée en 2024 et 2025 auprès de 18 opérateurs vendant en ligne des dispositifs médicaux, portant sur 31 produits destinés au grand public dans deux domaines : le diabète et l'incontinence urinaire. Le constat est sévère : 16 opérateurs sur 18 présentaient des produits non conformes à la réglementation européenne, un niveau de manquement qualifié de particulièrement élevé. Les anomalies les plus fréquentes sont l'absence des coordonnées du fabricant, du marquage CE, de la mention « dispositif médical » et de la notice d'utilisation en français. L'enquête a aussi révélé des produits détournés de leur destination médicale : des capteurs de glycémie étaient commercialisés à des fins d'amaigrissement, et des allégations non justifiées promettaient une réduction de l'acné grâce au suivi de la glycémie. Certains vendeurs présents sur des places de marché se sont révélés être des structures fictives, commercialisant des produits ne satisfaisant à aucune exigence applicable. Les contrôles ont donné lieu à cinq avertissements, quatre injonctions et deux retraits d'annonces, les professionnels s'étant montrés globalement coopératifs. Le Moniteur rappelle, pour les pharmaciens, les obligations de base : identification du fabricant, marquage CE, notice en français, déclaration de commercialisation auprès de l'ANSM, et inscription dans la matériovigilance. Pour la veille, ce dossier complète utilement le tableau des innovations : à mesure que le capteur de glucose devient un objet grand public — vendu hors ordonnance, promu sur les réseaux sociaux, parfois pour des usages sans rapport avec le diabète —, la question de la conformité et de la fiabilité du produit prend autant de poids que celle de sa précision clinique. Il fait écho à l'alerte commune ANSM-DGCCRF de 2025 sur les montres et bagues prétendant mesurer la glycémie sans piqûre, dont aucune n'a démontré sa fiabilité.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.federationdesdiabetiques.org/federation/actualites/resultats-du-barometre-ifop-dastri-2026-que-faites-vous-de-vos-aiguilles-stylos-et-capteurs" target="_blank">Baromètre IFOP-DASTRI 2026 : la boîte violette, qui recycle pompes et capteurs, reste mal connue</a></h3>
+<div class="meta">Fédération Française des Diabétiques (baromètre Patients IFOP-DASTRI 2026) • 15/12/2026</div>
+<p>La Fédération Française des Diabétiques a publié le 15 décembre 2026 les résultats du baromètre Patients IFOP-DASTRI 2026 consacré à la gestion des déchets de soins perforants (DASRI). Les bons gestes progressent : 81 % des patients rangent leurs déchets dans un contenant dédié, boîte jaune ou boîte violette, mais 19 % les jettent encore en vrac avec les ordures ménagères ou dans le bac de tri. 68 % rapportent leur boîte pleine dans un point de collecte DASTRI, sur les plus de 20 000 que compte la France, dont plus de 19 000 pharmacies ; à l'inverse, 9 % jettent la boîte à la poubelle et 4 % dans le bac de tri. Les écarts de comportement restent très marqués : le bon geste est adopté par 94 % des personnes de 65 ans et plus, contre 25 % des moins de 35 ans, et par 95 % des adhérents d'une association de patients. Le point le plus instructif concerne les dispositifs technologiques. Les boîtes jaunes sont incinérées ; les boîtes violettes, elles, alimentent l'unité DASTRI LAB, où plastiques, métaux, piles et cartes électroniques des pompes patch et des capteurs de glucose sont séparés pour être recyclés. Or 60 % des utilisateurs de ces dispositifs ignorent que la boîte violette sert à les recycler : seuls 48 % des utilisateurs de pompes patch y déposent leurs pompes, et 29 % des applicateurs de capteurs y déposent les leurs. Les deux freins cités sont la méconnaissance de la boîte violette (55 %) et son absence en pharmacie (29 %). L'expérimentation RECYPEN, étendue depuis début 2026 à tout l'Hexagone, progresse lentement : 18 % des utilisateurs y déposent leurs stylos préremplis après retrait de l'aiguille, 42 % les mettent encore dans la boîte jaune et 26 % avec les ordures ménagères ; 95 % des personnes ayant adopté le geste souhaitent sa pérennisation au-delà de septembre 2027. La Fédération note enfin que 92 % des répondants se disent sensibles à l'impact environnemental de leurs traitements et que 90 % sont encouragés à trier lorsqu'ils savent ce que deviennent les dispositifs. Pour la veille, cette enquête rappelle que l'innovation en diabétologie ne se limite pas à la mesure : chaque capteur et chaque pompe a une fin de vie, et la filière de recyclage existe déjà mais reste invisible pour une majorité d'utilisateurs.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.federationdesdiabetiques.org/federation/actualites/diabetes-pompe-a-insuline-et-sexualite-lentretien-avec-emma-puech-helin-sexologue" target="_blank">Diabètes, pompe à insuline et sexualité : l'entretien avec une sexologue</a></h3>
+<div class="meta">Fédération Française des Diabétiques • 11/12/2026</div>
+<p>La Fédération Française des Diabétiques a mis en ligne le 11 décembre 2026 un entretien consacré à la vie intime avec une pompe à insuline, mené avec Emma Puech Hélin, docteur en pharmacie et sexologue. Le format s'adresse autant aux personnes vivant avec un diabète traité par pompe qu'à leurs partenaires, et prolonge le temps fort « Diabètes et santé sexuelle : parlons-en sans tabou ! » organisé par la Fédération à l'occasion de la Journée mondiale de la santé sexuelle. L'entretien aborde une série de questions très concrètes : le rôle du sexologue dans l'accompagnement des personnes diabétiques, la charge mentale liée à la maladie et sa répercussion dans la vie intime, les préoccupations spécifiques liées au port de la pompe, les recommandations en cas de débranchement du dispositif, les premières relations, les manières d'aborder son diabète avec un nouveau partenaire et la place de ce dernier. Les conseils portent sur l'intégration du dispositif dans la vie intime et sur la préservation de l'intimité, sans que le dispositif devienne le sujet de la relation. La Fédération renvoie vers le site pompeainsuline.org pour consulter l'entretien, et vers deux visioconférences : l'une avec le Dr Jean-Baptiste Julla, endocrino-diabétologue au Centre du diabète et de ses complications de l'hôpital Lariboisière à Paris, sur les études, les soirées, l'intimité et les imprévus ; l'autre avec la Dre Emmanuelle Lecornet-Sokol, endocrinologue, Emma Puech-Hélin et une Bénévole Patient Expert de l'AFD 20. Pour la veille, l'intérêt de cette entrée est de rappeler ce que les comparatifs de capteurs ne montrent jamais : la charge d'un dispositif se mesure aussi dans la vie sociale et intime, et l'acceptation d'une pompe ou d'un capteur dépend autant de l'accompagnement que de ses performances. C'est le même fil que celui du baromètre des déchets : l'objet technique ne s'intègre que si son usage quotidien est accompagné.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://invs.santepubliquefrance.fr/etudes-et-enquetes/diab-lab-une-etude-pour-mieux-comprendre-et-prevenir-le-diabete-a-la-reunion-et-en-guyane" target="_blank">Diab-Lab : Santé publique France croise les données pour mieux suivre le diabète à La Réunion et en Guyane</a></h3>
+<div class="meta">Santé publique France (programme européen JACARDI) • 11/12/2026</div>
+<p>Santé publique France a annoncé le 11 décembre 2026 le lancement de Diab-Lab, un projet pilote mené à La Réunion et en Guyane pour améliorer la surveillance épidémiologique du diabète et de ses complications. L'approche repose sur le croisement de plusieurs sources de données, là où les dispositifs actuels ne permettent pas de suivre précisément l'évolution des facteurs de risque de complications. Trois sources complémentaires sont mobilisées : les résultats d'analyses biologiques de laboratoires publics et privés, les données médico-administratives du Système national des données de santé (SNDS) et les données de l'étude Entred 3. L'étude porte sur les résultats d'analyses biologiques réalisées entre 2018 et 2029 auprès de personnes ayant effectué au moins un dosage d'hémoglobine glyquée dans l'un des laboratoires partenaires de l'une des deux régions. L'objectif est triple : enrichir les connaissances sur l'état de santé des personnes vivant avec un diabète, suivre son évolution dans le temps et décrire les inégalités territoriales et socio-économiques. Le contexte justifie l'initiative : en 2023, 3,8 millions de personnes étaient traitées par médicament pour un diabète en France, soit 5,6 % de la population, et la prévalence est particulièrement élevée à La Réunion et en Guyane, où la maladie constitue un enjeu majeur de santé publique. Diab-Lab s'inscrit dans le programme européen JACARDI, qui vise à renforcer la prévention et la lutte contre les maladies cardiovasculaires et le diabète. Pour la veille, cette entrée ne porte pas sur un dispositif mais sur l'infrastructure de données qui conditionne l'évaluation des innovations : sans mesure territoriale fiable de l'HbA1c et des complications, ni le déploiement des capteurs ni celui des boucles fermées ne peuvent être rapportés à leurs bénéfices réels outre-mer, où l'accès aux spécialistes est structurellement plus contraint.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🇪🇺 Europe<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.ansa.it/canale_saluteebenessere/notizie/diabete/2026/12/15/obesita-e-diabete-lue-approva-la-pillola-a-somministrazione-giornaliera_5a7d8d57-f1a6-44d0-90da-21662f71da23.html" target="_blank">Orforglipron : la Commission européenne autorise la première pilule non peptidique agoniste du GLP-1 pour le poids et le diabète de type 2</a></h3>
+<div class="meta">ANSA (d'après le communiqué d'Eli Lilly et la décision de la Commission du 14 décembre 2026) • 15/12/2026</div>
+<p>La Commission européenne a accordé le 14 décembre 2026 l'autorisation de mise sur le marché à l'orforglipron, commercialisé sous le nom de Foundayo par Eli Lilly, et l'annonce a été rendue publique le 15 décembre. Le traitement s'administre une fois par jour, sans restriction liée au jeûne, pour la gestion du poids — perte et maintien — chez les adultes obèses ou en surpoids présentant au moins une comorbidité liée au poids, et pour le traitement des adultes atteints de diabète de type 2 insuffisamment contrôlé, en monothérapie lorsque la metformine est jugée inappropriée ou en association à d'autres médicaments du diabète. L'autorisation a une portée symbolique : il s'agit de la première petite molécule non peptidique agoniste du récepteur du GLP-1 autorisée dans l'Union européenne pour ces deux indications, là où les traitements disponibles jusqu'ici étaient des peptides injectables ou une forme orale peptidique. La décision repose sur deux programmes de phase 3, ATTAIN pour l'obésité et ACHIEVE pour le diabète de type 2, qui ont ensemble évalué la molécule chez plus de 10 000 adultes. Dans ATTAIN-1, les patients sous dose la plus élevée ayant poursuivi le traitement ont perdu en moyenne 12,4 kg, soit 12,4 % de leur poids corporel, contre 1,0 kg dans le groupe placebo ; en incluant tous les participants traités, la perte atteint 11,3 kg contre 2,4 kg. Dans ACHIEVE-3, 37 % des participants sous dose maximale ont atteint une hémoglobine glyquée considérée comme normale chez une personne sans diabète, selon les chiffres cités par l'agence. Les effets indésirables les plus fréquents restent gastro-intestinaux. Lilly prévoit un lancement européen avant la fin de 2026, la disponibilité devant varier selon les pays et les procédures nationales de fixation du prix et du remboursement ; la molécule est déjà approuvée dans quatorze pays pour le poids, le diabète de type 2 ou les deux. Pour la veille, cette autorisation déplace la concurrence du stylo vers le comprimé et pose une question d'accès très concrète : en France, aucune décision de remboursement n'est acquise, et l'expérience du sémaglutide oral, disponible depuis novembre 2026 mais non remboursé sous cette forme, montre que l'arrivée sur le marché ne suffit pas à ouvrir l'accès.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://link.springer.com/article/10.1007/s00125-026-06945-6" target="_blank">Diabète gestationnel : la mesure continue du glucose le repère dès 12 semaines d'aménorrhée</a></h3>
+<div class="meta">Diabetologia (cohorte prospective britannique, 395 grossesses à risque) • 10/12/2026</div>
+<p>Une étude prospective britannique publiée le 10 décembre 2026 dans Diabetologia évalue l'utilité de la mesure continue du glucose (MCG) pour détecter précocement une dysglycémie de la grossesse et la relier au diabète gestationnel, à la macrosomie et aux troubles hypertensifs de la grossesse. Trois cent quatre-vingt-quinze femmes présentant des facteurs de risque de diabète gestationnel ont porté un capteur masqué pendant quatorze jours (FreeStyle Libre Pro) à cinq moments : à 12 ± 2 semaines d'aménorrhée, à 20 ± 2, à 28 ± 2 et à 36 ± 2 semaines, puis dans les deux premières semaines du post-partum. Cinquante et une participantes, soit 13 %, ont développé un diabète gestationnel, 10 % ont donné naissance à un enfant de poids élevé pour l'âge gestationnel et 9 % ont présenté un trouble hypertensif. Le résultat principal est que, dès 12 semaines, les femmes qui développeront un diabète gestationnel présentent déjà une glycémie moyenne plus élevée (5,3 contre 4,8 mmol/L) et passent moins de temps dans la cible de 3,5 à 7,8 mmol/L (93 % contre 96 %), comme dans la cible serrée de 3,5 à 6,7 mmol/L (85 % contre 91 %). Les indicateurs du premier trimestre prédisent le diabète gestationnel avec une aire sous la courbe de 0,77, et prédisent la macrosomie et les troubles hypertensifs avec une performance comparable à celle de l'hyperglycémie provoquée par voie orale à 28 semaines. En post-partum, les femmes ayant eu un diabète gestationnel conservent un temps dans la cible serrée plus faible (93 % contre 96 %) et passent plus de temps au-dessus de 7,8 mmol/L. Pour la veille, cette étude déplace le capteur du terrain du traitement vers celui du dépistage : là où le diagnostic repose aujourd'hui sur une épreuve biologique tardive, un port de quatorze jours au premier trimestre apporte une information prédictive. Les auteurs restent prudents — cohorte observationnelle, seuils exploratoires —, mais la question posée est celle de la place du capteur dans le parcours de grossesse, à un moment où son remboursement reste strictement encadré en France.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.boursorama.com/bourse/actualites/la-fda-americaine-approuve-le-comprime-foundayo-de-lilly-pour-les-adultes-atteints-de-diabete-de-type-2-ffc49ecda41c1d49976532d908145b55" target="_blank">La FDA approuve Foundayo (orforglipron) dans le diabète de type 2, une semaine avant le feu vert européen</a></h3>
+<div class="meta">Boursorama (dépêche Reuters, d'après la FDA et Eli Lilly) • 12/12/2026</div>
+<p>L'Agence américaine du médicament a approuvé le vendredi 11 décembre 2026 le comprimé Foundayo (orforglipron) d'Eli Lilly pour aider les adultes atteints de diabète de type 2 à réduire leur glycémie, étendant ainsi l'usage du médicament au-delà de l'obésité, pour laquelle il était autorisé depuis avril 2026. Le traitement s'administre une fois par jour, à tout moment de la journée, avec ou sans nourriture, en complément d'une alimentation hypocalorique et d'une activité physique accrue. L'autorisation s'appuie sur cinq études cliniques menées chez des adultes dont la glycémie n'était pas suffisamment contrôlée, en monothérapie comme en association avec d'autres antidiabétiques, insuline comprise. Dans l'essai ACHIEVE-3, sur 52 semaines, la molécule a abaissé l'hémoglobine glyquée de 1,7 point à la dose de 9 mg et de 1,9 point à 17,2 mg, contre 1,2 et 1,5 point pour le sémaglutide oral de Novo Nordisk à 7 et 14 mg ; les participants sous dose la plus élevée ont perdu en moyenne 18 livres, contre 11 livres sous sémaglutide oral. Dans ACHIEVE-2, la baisse a atteint 1,6 point contre 0,7 point pour la dapagliflozine 10 mg. Le profil de tolérance est celui de la classe, avec des effets gastro-intestinaux fréquents ; l'étiquette porte un avertissement encadré sur le risque de tumeurs des cellules C de la thyroïde et un nouvel avertissement sur la neuropathie optique ischémique antérieure non artéritique, risque signalé par la FDA pour les médicaments du GLP-1 en novembre. Deux des trois principaux gestionnaires de prestations pharmaceutiques américains rembourseront le produit dans cette indication, et une carte d'épargne peut ramener le coût mensuel à 25 dollars pour les patients éligibles. La FDA a examiné le dossier dans le cadre de son programme pilote de priorité nationale. Un point mérite d'être souligné : la comparaison directe avec la dose de 25 mg de sémaglutide oral, autorisée début décembre, n'a pas été faite. Pour la veille, le séquencement des deux décisions — FDA le 11 décembre, Commission européenne le 14 — illustre la vitesse nouvelle des homologations dans cette classe, et rend d'autant plus nécessaire la lecture critique des comparaisons indirectes.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.medtechdive.com/news/ada-backs-broader-use-of-cgms-in-new-guidelines/877375/" target="_blank">L'ADA élargit ses recommandations de capteurs aux diabétiques non traités par insuline</a></h3>
+<div class="meta">MedTech Dive (d'après les standards of care actualisés de l'American Diabetes Association) • 15/12/2026</div>
+<p>L'American Diabetes Association a renforcé ses recommandations sur la mesure continue du glucose dans la mise à jour de ses standards de soins, en incluant désormais les personnes diabétiques qui ne prennent pas d'insuline ; la décision a été rendue publique le lundi 14 décembre et rapportée le lendemain par MedTech Dive. La société savante recommande le capteur pour les personnes traitées par insuline ou par tout autre traitement du diabète, avec un niveau de preuve A chez l'adulte — le plus élevé — mais un niveau E, plus faible, chez l'enfant et l'adolescent. Pour les analystes, il s'agit d'un changement important : la recommandation ne segmente plus la population non insulinotraitée et couvre l'ensemble de ce groupe, là où les textes précédents restaient plus restrictifs. Les standards citent les données de l'étude conduite par Dexcom chez des diabétiques de type 2 sans insuline, dont le volume de preuves s'accroît. Le texte recommande par ailleurs la surveillance des cétones — par urine, par sang ou par les nouveaux capteurs continus de cétones — avec un niveau de preuve E, en rappelant que si ces capteurs mesurent correctement glucose et cétones, les données manquent sur leur bénéfice clinique global et qu'aucun essai de grande ampleur n'a démontré la prévention de l'acidocétose. Le calendrier compte : la proposition de couverture du Center for Medicare and Medicaid Services, plus restrictive qu'attendu, doit être discutée lors d'une réunion publique le 6 janvier 2027, et les analystes estiment que les nouvelles recommandations pèseront dans ce débat. Pour la veille, cette séquence montre comment se construit l'accès : une société savante élargit d'abord l'indication clinique, un payeur discute ensuite les conditions de prise en charge. L'écart entre les deux — recommandation large, remboursement étroit — est exactement celui qui a fait chuter les titres des fabricants début décembre.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.type1strong.org/blog-post/four-tubeless-insulin-pumps-in-2027-no-longer-just-one-option" target="_blank">Quatre pompes à insuline sans tubulure en 2027 : la fin d'un monopole de fait</a></h3>
+<div class="meta">Type 1 Strong (synthèse d'après les autorisations FDA de septembre à novembre 2026) • 14/12/2026</div>
+<p>Pendant des décennies, l'Omnipod d'Insulet a été la seule pompe à insuline sans tubulure vendue aux États-Unis. Ce monopole de fait prend fin en 2027 : une synthèse publiée le 14 décembre 2026 rappelle que trois nouveaux dispositifs ont reçu le feu vert de la FDA entre septembre et novembre 2026 — le Mint de Beta Bionics, le Mobi Tubeless de Tandem et le MiniMed Fit —, tandis qu'Insulet prépare l'Omnipod 6, encore en cours d'examen. Tous s'associent à un capteur de glucose et à un algorithme de délivrance automatisée, mais les formats diffèrent nettement. Le MiniMed Fit, autorisé le 13 novembre et annoncé le 16, embarque un réservoir de 300 unités, soit 50 % de plus que les réservoirs de 200 unités de l'Omnipod, du Mint et du Mobi ; il se porte jusqu'à sept jours, mais seulement pour les personnes utilisant moins de 42 unités par jour. Son algorithme SmartGuard ajuste la délivrance toutes les cinq minutes et une technologie de détection des repas ajoute de l'insuline lorsqu'un bolus a été oublié ou sous-estimé. Il est autorisé dès 7 ans pour les diabètes de type 1 et 2, se combine au capteur Simplera Sync (7 jours) ou à l'Instinct d'Abbott (15 jours), et sera distribué par le canal de la pharmacie, une rupture avec le circuit habituel du matériel médical à domicile. Le Mobi Tubeless de Tandem n'est pas une nouvelle pompe mais une cartouche et un set de perfusion sans tubulure adaptés au Mobi existant : set sept jours, cartouche trois jours, compatibilité avec les Dexcom G6 et G7, intégration du Libre 3 Plus en préparation, lancement complet au premier semestre 2027 et réservé aux patients dont l'assurance couvre les fournitures en pharmacie. Quant à l'Omnipod 6, Insulet a déposé un second dossier 510(k) en novembre et vise une sortie simultanée aux États-Unis et à l'international, avec des données précoces montrant 76 % de temps dans la cible même lorsque les bolus manuels sont moins fréquents. Pour la veille, cette concurrence change la nature du choix : il ne portera plus sur l'existence d'une pompe sans tubulure, mais sur le couple réservoir-durée de port et sur la voie de remboursement, pharmacie ou matériel médical. La disponibilité annoncée n'est pas la couverture, et l'écart entre autorisation et remboursement reste la variable décisive.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://cyberinsider.co.uk/glucose-monitor-research-exposes-connected-medical-device-weaknesses/" target="_blank">Capteurs de glucose : des chercheurs révèlent des failles de sécurité dans deux modèles chinois</a></h3>
+<div class="meta">Cyber Insider (travaux de Doyensec présentés à Black Hat Europe le 10 décembre 2026) • 11/12/2026</div>
+<p>Des chercheurs en sécurité de la société Doyensec ont identifié des failles dans des capteurs de glucose en continu de deux fabricants, Sinocare et Sibionics, selon des travaux présentés à Black Hat Europe à Londres le 10 décembre 2026 et rapportés le lendemain. L'évaluation a porté sur quatre modèles de capteurs de fabricants différents, et les problèmes concernent les communications sans fil entre les capteurs et les applications qui les accompagnent. Pour le dispositif de Sibionics, les chercheurs décrivent une exposition de mesures de glucose privées ; pour celui de Sinocare, c'est l'intégrité des valeurs affichées à l'utilisateur qui est en cause. Ce sont deux classes de risque distinctes : dans un cas une fuite de données de santé, dans l'autre la possibilité qu'une application présente une lecture altérée. Les chercheurs ne rapportent ni dommage patient établi, ni exploitation constatée en dehors de leur évaluation, et leurs conclusions ne concernent que les produits testés : elles ne permettent pas d'extrapoler à l'ensemble des capteurs du marché. Le volet industriel est instructif : selon Doyensec, Sinocare n'a pas répondu à ses relances après réception du rapport, tandis que Sibionics a reporté les travaux correctifs, avec une échéance annoncée en décembre. Pour la veille, ce dossier touche un point que la course à la miniaturisation et au prix rend structurel : un capteur de glucose est un dispositif médical connecté, qui transmet des données de santé par radio et les fait interpréter par une application. Sa sécurité informatique relève donc de la même exigence que sa précision métrologique, et le calendrier des correctifs — plusieurs mois après la divulgation, sur des appareils déjà portés par des patients — reste le point faible de la filière. Cela fait écho aux contrôles de conformité publiés la même semaine en France par la DGCCRF.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.jpost.com/health-and-wellness/article-917970" target="_blank">Israël : la caisse Clalit devient la première à proposer l'insuline hebdomadaire en pharmacie</a></h3>
+<div class="meta">The Jerusalem Post (Clalit Health Services) • 13/12/2026</div>
+<p>La caisse d'assurance maladie israélienne Clalit a annoncé le 13 décembre 2026 qu'elle serait la première de son pays à proposer l'insuline hebdomadaire Awiqli, à base d'icodec, dans ses pharmacies, pour les adultes atteints de diabète de type 2 qui ont besoin d'une insuline basale. Le médicament, développé par Novo Nordisk, remplace les injections quotidiennes d'insuline basale par une seule injection par semaine, le même jour chaque semaine. Les patients munis d'une ordonnance pourront l'obtenir sans autorisation préalable. « Le passage d'une injection quotidienne à une injection par semaine est une évolution significative », a déclaré la Dre Hadar Deskin-Bitan, responsable du diabète et de l'endocrinologie chez Clalit : « cela permet de simplifier sensiblement la routine de traitement, d'alléger le fardeau quotidien de la gestion du diabète et d'aider les patients à respecter leur traitement. » La caisse insiste néanmoins sur la nécessité d'une supervision médicale lors de la transition, et sur l'accompagnement des patients au-delà du seul médicament. L'insuline icodec est autorisée dans l'Union européenne depuis mai 2024 pour le traitement du diabète chez l'adulte ; sa notice précise que, dans le diabète de type 1, elle doit être associée à une insuline prandiale et qu'elle expose à un risque d'hypoglycémie plus élevé que l'insuline dégludec, ce qui conduit à ne la prescrire que si un bénéfice clair du schéma hebdomadaire est attendu. Le déploiement reste très inégal selon les pays, et le remboursement relève de chaque système de santé. Pour la veille, cette annonce est le premier cas documenté d'accès courant — et non d'essai — à une insuline hebdomadaire : elle déplace la question de l'efficacité vers celle de l'observance et de la logistique, dans une maladie où les oublis d'injection basale sont fréquents. Elle préfigure aussi le débat européen sur le prix d'une simplification posologique qui ne réduit pas le nombre total d'injections de bolus.</p>
+</div>
+</div>
+</div>
+  </div>
+
+  <div class="arxiv-section">
+    <h2 id="zone-prospective-recherche">🔬 Prospective &amp; Recherche<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head" id="zone-recherche-essais-precoces"><div class="card-title">Recherche &amp; essais précoces<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+        <div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://doi.org/10.1177/15209156261507446" target="_blank">Boucle fermée dans le diabète de type 2 : 85,4 % de temps dans la cible avec le MiniMed 780G et le capteur Simplera Sync</a></h3>
+<div class="meta">Diabetes Technology & Therapeutics (essai IMPACT2D, phase 2) • 09/12/2026</div>
+<p>Une étude publiée le 9 décembre 2026 dans Diabetes Technology & Therapeutics rapporte les résultats de la phase 2 de l'essai IMPACT2D, qui évalue le système MiniMed 780G associé au capteur Simplera Sync, un capteur jetable tout-en-un, chez des adultes atteints de diabète de type 2 traités par insuline. L'essai, mené sur 31 sites, a inclus une cohorte naïve de 236 participants n'ayant jamais utilisé le système, âgés en moyenne de 59,7 ans, avec une période de préparation d'environ 21 jours en boucle ouverte ou hybride, suivie d'une période d'étude d'environ 90 jours en boucle fermée hybride avancée. Un second groupe de 66 participants, issus de la phase 1, a suivi la même période avec le nouveau capteur. Le temps passé dans la cible glycémique a atteint 85,4 % sur l'ensemble de la cohorte à la fin de l'étude, et les critères de non-infériorité comme de supériorité ont été atteints. L'hémoglobine glyquée a reculé de 7,7 % à 6,9 % chez les participants naïfs et de 7,1 % à 6,8 % chez ceux venus de la phase 1. Le temps passé au-dessus de la cible a nettement diminué, de 23,4 % à 14,8 % chez les naïfs et de 21,2 % à 16,0 % chez les autres, tandis que le temps passé sous la cible est resté inférieur à 0,5 % dans les deux groupes. Les événements indésirables graves sont restés rares : deux hypoglycémies sévères, une acidocétose survenue pendant la période de préparation et aucun état hyperosmolaire. Pour la veille, ces chiffres comptent parce que la boucle fermée reste majoritairement prescrite dans le diabète de type 1 : ils documentent sa performance dans une population plus âgée, souvent moins technophile et majoritaire en volume. Deux limites doivent être gardées en tête : l'essai est à bras unique, sans groupe témoin parallèle, et la période d'étude est courte. Ils alimentent néanmoins le mouvement, engagé par plusieurs fabricants, d'extension de l'indication au diabète de type 2 insulinotraité.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.internationalclinics.net/fr/news/capteur-glucose-injectable-infrarouge-materiau-moins-cher/" target="_blank">Un capteur de glucose injectable lit la glycémie par la lumière avec un matériau dix fois moins cher</a></h3>
+<div class="meta">International Clinics (travaux de l'université Texas A&M) • 13/12/2026</div>
+<p>Des chercheurs de l'université Texas A&M développent un capteur de glucose injectable expérimental qui mesure la glycémie par la lumière proche infrarouge, selon des travaux rapportés le 13 décembre 2026. Le principe diffère de celui des capteurs enzymatiques actuels : le dispositif utilise des molécules fluorescentes, et le glucose entre en concurrence avec un sucre fluorescent pour des sites de liaison sur une protéine, la concanavaline A ; lorsque le glucose augmente, le signal lumineux change. Le verrou économique de cette approche tenait au composé utilisé pour occuper les sites de liaison. L'équipe montre que le β-mannopentaose offre des performances comparables à l'α-mannopentaose, beaucoup plus coûteux, pour environ un dixième du coût, y compris dans un liquide interstitiel artificiel imitant le milieu sous-cutané. « L'option moins chère n'était pas vraiment un compromis », souligne l'auteur principal, le Dr Sayantan Tripathy. Plus de 94 % du système de détection restait en place dans l'hydrogel après sept jours lors des tests de stabilité. Le capteur n'en est qu'au stade de la preuve de concept et n'a pas été testé chez des patients. Pour la veille, l'intérêt de ce travail est de rappeler que le coût du capteur est devenu un paramètre clinique : c'est lui qui décide de la couverture d'un patient dans un système de remboursement contraint, et donc de l'accès réel à la mesure continue. Un matériau dix fois moins cher, s'il se confirme in vivo et chez l'humain, attaquerait précisément le maillon qui limite l'extension du capteur aux diabétiques de type 2 non insulinotraités. La route reste longue : biocompatibilité, dérive du signal, durée de port et stérilité sont autant d'obstacles non franchis.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2857975" target="_blank">Adoption des technologies : un accompagnant dédié n'améliore pas l'usage des dispositifs, mais le moment compte</a></h3>
+<div class="meta">JAMA Network Open (essai randomisé IMPACT, Johns Hopkins) • 14/12/2026</div>
+<p>Un essai randomisé publié le 14 décembre 2026 dans JAMA Network Open évalue si un accompagnant non soignant, spécialisé dans les technologies du diabète, améliore l'usage des dispositifs avancés chez des enfants et des adultes atteints de diabète de type 1. L'essai a inclus 74 enfants de 5 à 20 ans et 74 adultes de 21 à 75 ans, suivis six mois, répartis entre un accompagnement personnalisé — guidance, dépannage, éducation — et la prise en charge habituelle. Le critère principal était la progression d'un score d'utilisation des technologies à trois mois. Résultat : 58,8 % des participants ont progressé, mais la différence entre les deux groupes n'est pas significative (64,4 % contre 53,3 %, p = 0,14). En revanche, deux facteurs ressortent : les patients qui découvraient les technologies avaient une probabilité nettement plus élevée de progresser (rapport de cotes de 2,23), tandis qu'une hémoglobine glyquée élevée au départ diminuait cette probabilité (0,77). Les auteurs concluent que des discussions précoces sur la technologie, portées par des membres de l'équipe formés cliniquement, répondent mieux à la complexité de ces dispositifs qu'un accompagnant formé aux technologies mais non soignant. Pour la veille, ce résultat négatif est utile : il déplace l'attention de l'outil vers le moment de la décision. Les innovations de mesure et de délivrance automatisées butent moins sur la technique que sur le moment où elles sont proposées et sur le niveau d'équilibre glycémique auquel elles arrivent. C'est un point que les programmes de remboursement, qui raisonnent en critères d'éligibilité, intègrent rarement.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.nature.com/articles/s41467-026-80139-x" target="_blank">Diabète de type 1 : SMAD7, la protéine qui rend les lymphocytes T insensibles aux cellules régulatrices</a></h3>
+<div class="meta">Nature Communications (étude publiée le 14 décembre 2026) • 14/12/2026</div>
+<p>Une étude publiée le 14 décembre 2026 dans Nature Communications décrit un mécanisme par lequel les lymphocytes T autoréactifs échappent à la régulation immunitaire dans le diabète de type 1. Les chercheurs montrent que les cellules T de souris non obèses diabétiques et de patients atteints de diabète de type 1 répondent moins bien au TGF-β, la principale cytokine immunosuppressive produite par les lymphocytes T régulateurs (Treg) : l'inhibition de la prolifération, l'expression de PD-1 et l'induction de FOXP3 sont toutes réduites par rapport à des témoins non auto-immuns. Ce défaut fonctionnel s'accompagne d'une surexpression de SMAD7, le principal régulateur négatif de la voie TGF-β, et d'une phosphorylation réduite des médiateurs SMAD2/3. In vivo, l'invalidation génétique de SMAD7 dans les cellules T, ou son blocage pharmacologique par un oligonucléotide antisens, augmente la sensibilité au TGF-β et réduit l'insulite comme l'incidence du diabète. Pour la veille, ce travail éclaire une question centrale des immunothérapies du diabète de type 1 : pourquoi certaines approches fondées sur les Treg échouent chez une partie des patients. Il ne s'agit ni d'un traitement ni d'un essai clinique, mais d'une cible mécaniste — SMAD7 — testée chez l'animal et sur des cellules humaines, qui pourrait compléter les stratégies de protection des cellules bêta. La transposition humaine reste à démontrer, avec l'écueil habituel de la modulation immunitaire : lever la résistance au TGF-β dans les lymphocytes T pourrait aussi affecter la tolérance immunitaire globale.</p>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Généré le 16 décembre 2026 par Hermes (veille-diabete). Fichiers : veille-diabete-2026-12-16.md + .html. Fenêtre de recherche : 7 jours (9 – 16 décembre 2026). Contenu 100 % en français, sources anglophones traduites.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");
+</script>
+  </div>
+</div>
+
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<!-- EDO JARVIS widget (réservé veille diabète — à coller juste avant </body>) -->
+<div id="edo-widget" title="EDO — cœur de la veille">
+  <div class="edo-ring r1"></div>
+  <div class="edo-ring r2"></div>
+  <div class="edo-ring r3"></div>
+  <div class="edo-core">EDO</div>
+</div>
+<style>
+#edo-widget{position:fixed;right:22px;bottom:22px;width:58px;height:58px;z-index:9998;
+  pointer-events:none;font-family:'Rajdhani',sans-serif}
+#edo-widget .edo-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+#edo-widget .r1{border-top-color:#40dcff;border-right-color:#40dcff33;animation:edoSpin 3.2s linear infinite}
+#edo-widget .r2{inset:6px;border-bottom-color:#7bffb2;border-left-color:#7bffb233;animation:edoSpin 2.1s linear infinite reverse}
+#edo-widget .r3{inset:12px;border-top-color:#ffb347;border-right-color:#ffb34733;animation:edoSpin 1.4s linear infinite}
+#edo-widget .edo-core{position:absolute;inset:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,#0a2233 0%,#010409 80%);color:#40dcff;font-size:11px;font-weight:700;
+  letter-spacing:1px;box-shadow:0 0 10px #40dcff88, inset 0 0 6px #40dcff44;
+  animation:edoPulse 2.4s ease-in-out infinite}
+@keyframes edoSpin{to{transform:rotate(360deg)}}
+@keyframes edoPulse{0%,100%{box-shadow:0 0 8px #40dcff66, inset 0 0 5px #40dcff33}
+  50%{box-shadow:0 0 16px #40dcffcc, inset 0 0 9px #40dcff66}}
+@media (prefers-reduced-motion:reduce){#edo-widget .edo-ring,#edo-widget .edo-core{animation:none}}
+</style>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
