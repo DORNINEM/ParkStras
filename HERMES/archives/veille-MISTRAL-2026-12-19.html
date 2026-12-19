@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Mistral AI — 19 décembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+    :root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --radius:18px;
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+    .wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+    header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
+    h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
+    h1::after{content:'';display:block;width:120px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent),transparent)}
+    header p{margin:6px 0 0;color:var(--muted)}
+    time{color:var(--accent-2);font-weight:600;white-space:nowrap}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi .value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+    .kpi-click{cursor:pointer;transition:border-color .2s,transform .15s}
+    .kpi-click:hover{border-color:rgba(64,220,255,.55);transform:translateY(-2px)}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+    .pill{border-radius:999px;padding:6px 14px;font-size:.85rem;border:1px solid var(--border)}
+    .pill.blue{background:rgba(64,220,255,.12);border-color:rgba(64,220,255,.4)}
+    .pill.green{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+    .pill.amber{background:rgba(255,179,71,.12);border-color:rgba(255,179,71,.4)}
+    .synthese{background:linear-gradient(90deg,rgba(64,220,255,.10),rgba(64,220,255,.02));border:1px solid rgba(64,220,255,.35);border-radius:var(--radius);padding:14px 18px;margin:16px 0 8px}
+    .synthese strong{color:var(--accent)}
+    .section-title{margin:34px 0 4px;color:var(--accent);font-size:1.35rem;letter-spacing:.5px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+    .card{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card-head{padding:12px 18px;border-bottom:1px solid var(--border)}
+    .card-title{font-weight:700;letter-spacing:.3px}
+    .card-body{padding:8px 18px 14px}
+    .item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .item:last-child{border-bottom:none}
+    .item h3{margin:0 0 4px;font-size:1.02rem}
+    .item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(64,220,255,.5)}
+    .item h3 a:hover{color:var(--accent)}
+    .meta{font-size:.8rem;color:var(--accent-2);margin-bottom:6px;letter-spacing:.03em}
+    .item p{margin:0;color:var(--muted)}
+    .jalons{margin:0;padding-left:20px;color:var(--muted)}
+    .jalons li{margin:9px 0}
+    .jalons b{color:var(--accent-2)}
+    .jalons a{color:var(--accent);text-decoration:none}
+    .jalons a:hover{text-decoration:underline}
+    .weak .w-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+    .weak .w-item:last-child{border-bottom:none}
+    .weak .w-item p{margin:0 0 6px;color:var(--muted)}
+    .weak .w-item p strong{color:var(--ink)}
+    .weak .w-item ul{margin:0;padding-left:18px}
+    .weak .w-item li{font-size:.8rem;word-break:break-all;margin:3px 0}
+    .weak .w-item li a{color:var(--accent);text-decoration:none}
+    .weak .w-item li a:hover{text-decoration:underline}
+    .tarifs{background:linear-gradient(90deg,rgba(255,179,71,.10),rgba(64,220,255,.03));border:1px solid rgba(255,179,71,.35);border-radius:var(--radius);padding:14px 18px;margin:24px 0 8px}
+    .tarifs h2{margin:0 0 8px;color:var(--accent-2);font-size:1.25rem;letter-spacing:.5px}
+    .tarifs p{margin:6px 0;color:var(--muted)}
+    .tarifs ul{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+    .tarifs li{margin:7px 0}
+    .tarifs b, .tarifs strong{color:var(--ink)}
+    .illus{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .illus img{display:block;width:100%;height:auto}
+    .illus figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:rgba(15,23,42,.6)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:26px}
+    footer p{margin:4px 0}
+    footer a{color:var(--accent);text-decoration:none}
+    .zone-flash{box-shadow:0 0 0 2px var(--accent),var(--shadow);transition:box-shadow .3s}
+    @media (max-width:700px){
+      .kpis{grid-template-columns:1fr 1fr}
+    }
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#f3f4f6);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#40dcff;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,#veille-audio-banner .vab-ico{animation:none;}}
+
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style></head>
+<body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">7</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france-2">🇫🇷 France</a><a class="vt" href="#zone-europe-monde">🌍 Europe & Monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">💼 Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">💰 Tarifs du moment</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 7 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france-2">France</a><a class="vt" href="#zone-europe-monde">Europe & Monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">Tarifs du moment</a></div></div></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-19.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;}
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille Mistral AI — 19 décembre 2026</h1>
+      <p>France · Europe &amp; Monde · Usages entreprises</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
+      <p>Fenêtre : 12 – 19 décembre 2026 · 12 articles · sources France / Europe / Monde</p>
+    </div>
+    <time datetime="2026-12-19">19 décembre 2026</time>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi kpi-click" onclick="jumpTo('zone-france')"><div class="label">🇫🇷 France</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-europe')"><div class="label">🌍 Europe &amp; Monde</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-usages')"><div class="label">💼 Usages entreprises</div><div class="value">4</div></div>
+    <div class="kpi kpi-click" onclick="jumpTo('zone-signaux-faibles')"><div class="label">📡 Signaux faibles</div><div class="value">5</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">📰 12 articles</span>
+    <span class="pill green">📅 19/12/2026</span>
+    <span class="pill amber">🪟 Fenêtre 12/12–19/12/2026</span>
+    <span class="pill">💰 Encadré tarifs</span>
+  </div>
+
+  <div class="synthese" id="zone-synthese">
+    <p><strong>Synthèse.</strong> La semaine fait basculer Mistral de la promesse au déploiement industriel. Le 15 décembre, l'État garantit <strong>114,5 M€</strong> d'un emprunt de <strong>229 M€</strong> contracté pour le cluster d'inférence des <strong>Ulis</strong> — première mobilisation de la <strong>Garantie des projets stratégiques</strong> pour un projet d'intelligence artificielle (<a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">Next.ink</a>, <a href="https://presse.bpifrance.fr/souverainete-numerique-letat-mobilise-pour-la-premiere-fois-la-garantie-des-projets-strategiques-pour-accompagner-une-infrastructure-dintelligence-artificielle-portee-par-mistral/?lang=fra" target="_blank">Bpifrance</a>). Le 17 décembre, Mistral publie <strong>Mistral 5</strong> — Nano et Flash, la famille « NemoChonk » — en poids ouverts, d'abord par torrents puis sur Hugging Face, co-préentraînés avec <strong>Nvidia</strong> : 95,2 et 422,1 milliards de paramètres (<a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Numerama</a>, <a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>). Le même jour, la nouvelle licence introduit un seuil inédit : un contrat commercial séparé au-delà d'<strong>un milliard de dollars</strong> de chiffre d'affaires (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>, <a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). Deux contrepoints comptent autant : le poids réel de <strong>Nvidia</strong> dans l'entraînement complique le récit de souveraineté (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>), et les laboratoires chinois dominent toujours l'usage des modèles ouverts (<a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank">WIRED</a>). Mistral avance donc sur ses prix et ses déploiements, pas encore sur sa part d'usage.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="zone-france">
+      <div class="card-head" id="zone-france-2"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">L&#x27;État garantit la moitié d&#x27;un emprunt de 229 M€ pour le cluster d&#x27;inférence des Ulis</a></h3>
+          <div class="meta">Next.ink • 15/12/2026</div>
+          <p>Mistral AI a annoncé le 15 décembre avoir souscrit un <strong>emprunt de 229 millions d'euros</strong> auprès de six établissements — La Banque Postale, Crédit Agricole, Natixis, BNP Paribas, HSBC et Bpifrance — pour équiper son cluster d'inférence des <strong>Ulis</strong>, en Essonne (<a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">Next.ink</a>). La singularité du montage tient à la <strong>Garantie des projets stratégiques</strong> de Bpifrance Assurance Export, qui couvre <strong>114,5 M€</strong>, soit la moitié de la dette : c'est la première fois que ce dispositif sert un projet d'IA (<a href="https://presse.bpifrance.fr/souverainete-numerique-letat-mobilise-pour-la-premiere-fois-la-garantie-des-projets-strategiques-pour-accompagner-une-infrastructure-dintelligence-artificielle-portee-par-mistral/?lang=fra" target="_blank">Bpifrance</a>). Le site est consacré à l'<strong>inférence</strong>, c'est-à-dire au fonctionnement des modèles auprès des utilisateurs, en partenariat avec <strong>Digital Realty</strong> (<a href="https://actu.fr/ile-de-france/les-ulis_91692/intelligence-artificielle-en-essonne-mistral-voit-grand-avec-229-millions-d-euros-pour-son-centre-de-donnees_65185640.html" target="_blank">actu.fr</a>). L'opération s'ajoute à un soutien public déjà dense : <strong>3 Md€</strong> levés en septembre et un emprunt consenti en mars pour les puces du site de Bruyères-le-Châtel (<a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">Next.ink</a>). Le montage complet est détaillé par la banque publique (<a href="https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat" target="_blank">Big Média Bpifrance</a>), et la presse économique rappelle que l'enveloppe garantie reste inférieure au plafond théorique du dispositif (<a href="https://www.lefigaro.fr/flash-eco/mistral-annonce-un-financement-de-229-millions-d-euros-pour-une-de-ses-infrastructures-de-calcul-20261215" target="_blank">Le Figaro</a>, <a href="https://www.techtimes.com/articles/332656/20261216/mistral-ai-loan-france-backs-half-not-80-maximum-days-after-macron-urges-guaranteed-funding.htm" target="_blank">Tech Times</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Nouvelle licence Mistral 5 : un contrat commercial obligatoire au-delà d&#x27;un milliard de dollars de chiffre d&#x27;affaires</a></h3>
+          <div class="meta">Le Latent • 17/12/2026</div>
+          <p>La licence <strong>Mistral 5 Ecosystem Open-Weight</strong>, une MIT modifiée, reste gratuite pour une PME, une ETI ou un éditeur sous le seuil, mais impose une licence commerciale séparée dans deux cas (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>). D'abord pour tout acteur qui revend l'accès au modèle en « Model as a Service » ; ensuite pour les organisations dont le chiffre d'affaires cumulé, affiliées comprises, dépasse <strong>1 milliard de dollars sur douze mois consécutifs</strong> — un seuil absent de la licence de Mistral Large 4 (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>). Les tests, benchmarks et évaluations restent libres, mais il n'existe pas d'exemption pour un hébergement interne permanent (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). Les fiches Hugging Face donnent la mesure des deux modèles : <strong>Flash</strong> 422,1 milliards de paramètres dont 24,1 actifs, <strong>Nano</strong> 95,2 milliards dont 6,7 actifs (<a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview" target="_blank">Hugging Face</a>). La proportionnalité se déplace : ouverte pour les petits, contractuelle pour les grands.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Mistral 5 : 95 et 422 milliards de paramètres publiés en torrents, dix semaines après Large 4</a></h3>
+          <div class="meta">Numerama • 17/12/2026</div>
+          <p>Vingt-quatre heures après un teasing d'<strong>Arthur Mensch</strong>, Mistral a publié le 17 décembre sur X deux liens magnet, puis les fiches Hugging Face : <strong>NemoChonk.2026.Nano.95BA7B.MXFP4</strong> (63,33 Go) et <strong>NemoChonk.2026.Flash.422BA24B.MXFP4</strong> (258,31 Go) (<a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Numerama</a>). <strong>Nano</strong> compte 95,2 milliards de paramètres dont 6,7 actifs et, contrairement à ce que son nom suggère, ne dérive pas de Le Chonk : Mistral dit l'avoir entraîné de zéro sur <strong>21 000 milliards de tokens</strong>, avec l'aide de <strong>Nvidia</strong> (<a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Numerama</a>). <strong>Flash</strong> affiche 422,1 milliards de paramètres dont 24,1 actifs pour un contexte d'un million de tokens (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>). Le billet officiel revendique <strong>40,4</strong> sur l'indice d'intelligence d'Artificial Analysis pour Flash, présenté comme le meilleur score d'un modèle ouvert produit hors Chine (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>, <a href="https://artificialanalysis.ai/models?model-filters=open-source" target="_blank">Artificial Analysis</a>). La disponibilité reste une <strong>préversion</strong>, sans date de version finale annoncée (<a href="https://www.zdnet.fr/actualites/mistral-ai-devoile-mistral-5-flash-et-nano-ses-premiers-modeles-batis-sur-nvidia-nemotron-4-510544.htm" target="_blank">ZDNet</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://armees.com/ia-defense-souverainete-armees-mistral-anthropic/" target="_blank">Poids ouverts et dépendance : ce qu&#x27;il reste aux armées si un fournisseur coupe l&#x27;accès</a></h3>
+          <div class="meta">armees.com • 17/12/2026</div>
+          <p>Le sujet n'est plus la performance mais la réversibilité. Interrogé le 15 décembre sur Sky News, le cofondateur d'<strong>Anthropic</strong> <strong>Jack Clark</strong> reconnaît l'intérêt stratégique des modèles « à poids ouverts » pour la souveraineté économique (<a href="https://armees.com/ia-defense-souverainete-armees-mistral-anthropic/" target="_blank">armees.com</a>). Le média rappelle le cadre français : un <strong>accord-cadre notifié au ministère des Armées en décembre 2025 et rendu public le 8 janvier 2026</strong>, qui ouvre l'accès aux modèles, logiciels et prestations de Mistral sur les infrastructures du ministère, y compris au <strong>Commissariat à l'énergie atomique</strong> et au <strong>Service hydrographique et océanographique de la Marine</strong> (<a href="https://armees.com/ia-defense-souverainete-armees-mistral-anthropic/" target="_blank">armees.com</a>). La contrepartie est opérationnelle : il faut entretenir les machines, tester les mises à jour et accepter un décalage croissant entre la version qualifiée et celle du fournisseur (<a href="https://armees.com/ia-defense-souverainete-armees-mistral-anthropic/" target="_blank">armees.com</a>). Le même jour, la presse spécialisée souligne le poids de Nvidia dans les modèles publiés (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>).</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-19-1.png" alt="Hall de serveurs nocturne se prolongeant vers une silhouette de Paris tracée en cyan" loading="lazy"><figcaption>Souveraineté et calcul : 229 M€ financés pour un cluster d'inférence de 10 MW aux Ulis (illustration générée, sans référent réel).</figcaption></figure>
+      </div>
+    </div>
+    <div class="card" id="zone-europe">
+      <div class="card-head" id="zone-europe-monde"><div class="card-title">🌍 Europe &amp; Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank">Pour WIRED, Mistral 5 rend l&#x27;argument chinois « sans bonne raison »</a></h3>
+          <div class="meta">WIRED • 17/12/2026</div>
+          <p>WIRED examine le pari prix de Mistral : ses deux modèles restent moins puissants que <strong>Kimi K3.1 Pro</strong> de Moonshot, mais « bien moins chers à exécuter », selon le laboratoire. « Il n'y a plus de bonne raison d'utiliser les modèles chinois », affirme <strong>Pierre Stock</strong>, vice-président des opérations scientifiques (<a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank">WIRED</a>). Le contexte chiffré donne la mesure de l'enjeu : selon <strong>OpenRouter</strong>, les modèles ouverts représentent <strong>78 % de la consommation d'IA</strong> fin 2026, contre 31 % un an plus tôt, et les laboratoires chinois en captent <strong>83 %</strong> ([WIRED]({U_WIRED})). L'article relie l'adoption à deux craintes des entreprises occidentales : le coût des modèles propriétaires et l'exigence de l'<strong>AI Act</strong> européen sur la protection des données des systèmes à haut risque ([WIRED]({U_WIRED})). La montée en gamme technique est confirmée par la presse spécialisée (<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/mistral-5-flash-vies-for-the-crown-as-top-open-ai-model-outside-china-with-nvidias-help-smaller-95b-nano-fits-on-a-single-h100-and-beats-mistrals-own-1t-flagship" target="_blank">Tom's Hardware</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">Mensch chiffre l&#x27;écart : 2 à 3 % du calcul des rivaux américains</a></h3>
+          <div class="meta">Norges Bank Investment Management • 16/12/2026</div>
+          <p>Dans le podcast *In Good Company* de <strong>Nicolai Tangen</strong>, <strong>Arthur Mensch</strong> résume sa thèse : les modèles ouverts accusent quatre à six mois de retard sur la frontière fermée, un écart imputable au calcul — Mistral a utilisé « deux ou trois pour cent » du calcul de ses concurrents américains (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>, <a href="https://ceointerviews.ai/interview/3557427/" target="_blank">relevé d'entretien</a>). Il chiffre aussi la dépendance : sur un euro ou un dollar de tokens, environ <strong>5 centimes</strong> vont à l'énergie et à la construction, les <strong>95 centimes</strong> restants à la R&amp;D (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>). Côté infrastructure, le laboratoire indique exploiter environ <strong>50 MW</strong> et viser plus de <strong>200 MW</strong> l'an prochain, avec d'autres sites, dont en Asie, à partir de 2027 (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>). La fiche publique de Mistral confirme la trajectoire du gigawatt à l'horizon 2030 (<a href="https://mistral.ai/pricing" target="_blank">Mistral</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.itforbusiness.fr/mistral-5-nano-flash-modeles-ouverts-111323" target="_blank">« L&#x27;Europe remonte sur le podium » des modèles ouverts : le basculement vu de France</a></h3>
+          <div class="meta">IT for Business • 18/12/2026</div>
+          <p>Le média spécialisé résume la portée de la publication : Nano et Flash « ramènent enfin l'acteur européen parmi les meilleurs *open weight*, un terrain que les laboratoires chinois s'étaient approprié » (<a href="https://www.itforbusiness.fr/mistral-5-nano-flash-modeles-ouverts-111323" target="_blank">IT for Business</a>). L'argument repose sur le rapport intelligence/taille : <strong>Flash</strong> (422 milliards de paramètres) rivalise avec des modèles <strong>DeepSeek, Qwen et GLM</strong> nettement plus gros, tandis que <strong>Nano</strong> tient sur un seul GPU <strong>H100</strong> ou <strong>H200</strong> (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>). La lecture française insiste sur un point rare : la parité ne vient pas d'une puissance de calcul supérieure mais de l'optimisation, ce que des tiers mesurent à <strong>40,4</strong> points sur l'indice d'intelligence (<a href="https://artificialanalysis.ai/models?model-filters=open-source" target="_blank">Artificial Analysis</a>). Les poids, les tailles et les prix sont documentés par l'éditeur lui-même (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Qui fabrique vraiment Mistral 5 : le poids de Nvidia dans le récit souverain</a></h3>
+          <div class="meta">Frandroid • 18/12/2026</div>
+          <p>Les deux modèles « ne sont pas des modèles 100 % Mistral » : <strong>Nvidia</strong> les présente comme entraînés sur les bases de sa future famille <strong>Nemotron 4</strong>, conçues et pré-entraînées avec la start-up française (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>). La divergence de récits est documentée : Mistral écrit sur X que les NemoChonk ont été « pré-entraînés conjointement » dans le cadre de la <strong>coalition Nemotron</strong>, lancée en mars avec Perplexity, Cursor, Black Forest Labs et Thinking Machines Lab, tandis que le communiqué de Nvidia range l'entreprise parmi les partenaires apportant données et expertises (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>). L'article y voit un partenariat qui arrange les deux camps mais complique le discours de souveraineté — d'autant que Mistral indique que ces modèles ne sont que les premiers de la famille (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>). Les premiers essais communautaires sur station de travail locale ont circulé dès le 18 décembre (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3369491_ia-locale-sans-abonnement-mistral-et-nvidia-lachent-nemochonk-sur-bittorrent" target="_blank">Frandroid</a>).</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="zone-usages">
+      <div class="card-head" id="zone-usages-cas-d-usage-entreprises"><div class="card-title">💼 Usages &amp; cas d'usage entreprises<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+      <div class="card-body">
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable ouvre son IA de sécurité au choix de modèle, Mistral en premier</a></h3>
+          <div class="meta">Tenable (communiqué) • 17/12/2026</div>
+          <p>L'éditeur américain de gestion de l'exposition annonce que ses clients peuvent désormais choisir le modèle qui alimente son assistant <strong>Hexa AI</strong>, « en commençant par Mistral AI, une famille de modèles souveraine à poids ouverts » (<a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable</a>). L'objectif est explicite : lever un frein pour les organisations européennes, les gouvernements et les secteurs régulés qui doivent démontrer la maîtrise des fournisseurs traitant leurs données, sans reconstruire leurs agents ni leur gouvernance (<a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable</a>). Le choix se fait dans les réglages et s'applique à l'ensemble du conteneur, modifiable une fois tous les trente jours (<a href="https://www.tenable.com/blog/tenable-commitment-to-ai-sovereignty" target="_blank">Tenable</a>). C'est un cas d'usage typique de l'argument souverain : non pas remplacer un outil, mais offrir une sortie de secours contractuelle dans un produit déjà déployé (<a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.frandroid.com/culture-tech/3363863_bnp-paribas-utilise-t-elle-claude-pour-coder-ses-applications" target="_blank">Chez BNP Paribas, Mistral reste le fournisseur principal d&#x27;une IA à trois étages</a></h3>
+          <div class="meta">Frandroid • 15/12/2026</div>
+          <p>La banque décrit trois niveaux d'usage : la reconnaissance de documents dans les parcours clients, l'équipement des collaborateurs — avec des licences Copilot et <strong>My Companion</strong>, une IA interne s'appuyant sur des LLM de <strong>Mistral</strong> — et le développement logiciel, où les équipes utilisent « beaucoup Mistral, mais pas que » (<a href="https://www.frandroid.com/culture-tech/3363863_bnp-paribas-utilise-t-elle-claude-pour-coder-ses-applications" target="_blank">Frandroid</a>). Le rythme de livraison devient la mesure du passage à l'échelle : <strong>plus de 125 fonctionnalités livrées en 2026</strong> et une mise à jour des applications mobiles tous les quinze jours (<a href="https://www.frandroid.com/culture-tech/3363863_bnp-paribas-utilise-t-elle-claude-pour-coder-ses-applications" target="_blank">Frandroid</a>). La fiche client de l'éditeur complète le tableau : accès démocratisé à <strong>65 000 utilisateurs</strong> sur l'infrastructure de la banque, et un parcours d'entrée en relation (<strong>KYC</strong>) ramené de plusieurs semaines à quelques jours (<a href="https://mistral.ai/customers/bnp-paribas/" target="_blank">Mistral</a>). Le socle reste chez le client, ce qui explique la durée du partenariat.</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.lemagit.fr/actualites/366656112/Avec-Mistral-5-Flash-et-Nano-Mistral-AI-saffiche-en-expert-de-loptimisation-des-LLM" target="_blank">« Un pas de plus vers une réelle souveraineté » : la lecture des DSI bancaires</a></h3>
+          <div class="meta">LeMagIT • 18/12/2026</div>
+          <p>LeMagIT interroge les praticiens sur la portée des nouveaux modèles. Pour <strong>Patrice Darmon</strong>, directeur conseil IA et du centre d'innovation numérique de <strong>CGI</strong>, c'est « un pas de plus vers une réelle souveraineté en attendant Mistral 5 Large et Medium, pour les usages avancés et souverains au sein d'une chaîne de développement logiciel intégrant l'IA agentique dans le domaine bancaire » (<a href="https://www.lemagit.fr/actualites/366656112/Avec-Mistral-5-Flash-et-Nano-Mistral-AI-saffiche-en-expert-de-loptimisation-des-LLM" target="_blank">LeMagIT</a>). L'article souligne l'argument technique qui intéresse les infrastructures : l'inférence tient sur un à huit GPU <strong>Hopper</strong> ou <strong>Blackwell</strong> dans un datacenter, la communauté ayant même fait tourner les modèles sur des stations de travail (<a href="https://www.lemagit.fr/actualites/366656112/Avec-Mistral-5-Flash-et-Nano-Mistral-AI-saffiche-en-expert-de-loptimisation-des-LLM" target="_blank">LeMagIT</a>). Les conditions de licence — gratuites sauf pour les hébergeurs de modèles et les entreprises au-delà du milliard de dollars de chiffre d'affaires — y sont jugées généreuses (<a href="https://www.lemagit.fr/actualites/366656112/Avec-Mistral-5-Flash-et-Nano-Mistral-AI-saffiche-en-expert-de-loptimisation-des-LLM" target="_blank">LeMagIT</a>).</p>
+        </div>
+        <div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+          <h3><a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">La clause du milliard de dollars change la mise en production pour les grands comptes</a></h3>
+          <div class="meta">InfoWorld • 18/12/2026</div>
+          <p>InfoWorld détaille la portée opérationnelle de la licence : les organisations dépassant <strong>1 milliard de dollars</strong> de chiffre d'affaires annuel doivent signer un accord séparé avec Mistral, y compris pour un auto-hébergement en interne (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). Un analyste cité résume la situation d'une formule : « Mistral 5 permet à une grande entreprise d'inspecter librement les poids et de les exécuter sur rendez-vous » (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). L'article rappelle que les évaluations de sûreté sont décrites comme « préliminaires » et le red teaming externe « en cours », et recommande aux DSI d'obtenir les conditions commerciales par écrit avant de dépasser la phase d'évaluation, d'archiver le texte de licence à côté des poids et de bloquer les mises à jour jusqu'à revue juridique (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). Un point de vigilance concret : au lendemain de la sortie, un seul fournisseur servait Mistral 5 Flash, Mistral lui-même, contre dix-huit pour DeepSeek V4.1 Flash (<a href="https://www.askthisguy.com/fr/blog/mistral-5-flash-nano/" target="_blank">Ask This Guy</a>).</p>
+        </div>
+        <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-19-2.png" alt="Deux ingénieurs devant un grand écran incurvé montrant des flux de documents en cyan et ambre" loading="lazy"><figcaption>Usages en production : choix de modèle, contrats et mise en service chez les clients entreprises (illustration générée, sans référent réel).</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-lecture-transversale">🧭 Lecture transversale<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <ul class="jalons">
+<li><strong>Le financement précède la performance.</strong> L'État ne se contente plus de commander des licences : il garantit la moitié d'un emprunt bancaire (<a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">Next.ink</a>) et la banque publique décrit un montage à trois étages — capital, dette, garantie — pour des machines qu'il faut désormais acheter soi-même (<a href="https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat" target="_blank">Big Média Bpifrance</a>).</li>
+<li><strong>Mistral vend l'efficacité plutôt que la frontière.</strong> Deux modèles de 95 et 422 milliards de paramètres surpassent l'ancien fleuron à 1 000 milliards (<a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Numerama</a>), avec un score mesuré de 40,4 (<a href="https://artificialanalysis.ai/models?model-filters=open-source" target="_blank">Artificial Analysis</a>) et des prix d'entrée de 0,105 à 0,21 dollar par million de tokens (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>). L'argument n'est plus la taille, mais le coût par tâche résolue.</li>
+<li><strong>La souveraineté devient une clause de contrat, pas un slogan.</strong> Elle se matérialise dans une licence à seuil (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>), un choix de modèle dans un produit tiers (<a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable</a>) et la capacité de faire tourner sa propre copie (<a href="https://armees.com/ia-defense-souverainete-armees-mistral-anthropic/" target="_blank">armees.com</a>) — pendant que la dépendance à <strong>Nvidia</strong> reste entière (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>).</li>
+    </ul>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-prospective">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <p style="color:var(--muted);margin:6px 0 2px">Jalons cités dans les articles et signaux de cette édition (aucun élément ajouté) :</p>
+    <ul class="jalons">
+<li><strong>Court terme — décembre 2026 à début 2027 :</strong> la version finale de <strong>Mistral 5 Nano et Flash</strong> reste annoncée sans date, après une mise en disponibilité générale attendue début 2027 (<a href="https://www.zdnet.fr/actualites/mistral-ai-devoile-mistral-5-flash-et-nano-ses-premiers-modeles-batis-sur-nvidia-nemotron-4-510544.htm" target="_blank">ZDNet</a>) ; les poids sont déjà sur <strong>Hugging Face</strong> et les modèles accessibles par API, OpenRouter et Vibe pour les abonnés payants (<a href="https://mistral.ai/fr/news/mistral-5/" target="_blank">Mistral</a>) ; l'usage par les grandes entreprises reste gouverné par des seuils contractuels (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>).</li>
+<li><strong>Moyen terme — 2027 :</strong> Mistral indique viser plus de <strong>200 MW</strong> de calcul en service l'an prochain, avec des sites supplémentaires, dont en <strong>Asie</strong>, à partir de 2027 (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>) ; le site suédois de <strong>Borlänge</strong> doit entrer en service cette année-là, dans une enveloppe de <strong>4 Md€</strong> de projets (<a href="https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat" target="_blank">Big Média Bpifrance</a>).</li>
+<li><strong>Long terme — 2030 :</strong> l'objectif affiché reste le <strong>gigawatt</strong> de capacité de calcul, pour un coût annuel de l'ordre de 10 milliards de dollars par gigawatt et un chiffre d'affaires potentiel estimé entre 15 et 40 milliards (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>) ; la garantie publique, elle, ne couvrait que <strong>50 %</strong> d'une dette de 229 M€ cette semaine (<a href="https://next.ink/brief-article/mistral-emprunte-229-millions-deuros-avec-garantie-de-letat-pour-son-cluster-des-ulis/" target="_blank">Next.ink</a>).</li>
+    </ul>
+  </div>
+
+  <div class="synthese">
+    <h2 class="section-title" id="zone-signaux-faibles">📡 Signaux faibles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <div class="weak">
+        <div class="w-item">
+          <p><strong>1.</strong> <strong>La question du fournisseur unique devient une question de conformité.</strong> Au lendemain de la publication, un seul fournisseur servait <strong>Mistral 5 Flash</strong> — Mistral lui-même — contre dix-huit pour le modèle chinois équivalent, ce qui déplace l'arbitrage de la performance vers la disponibilité et le contrat (<a href="https://www.askthisguy.com/fr/blog/mistral-5-flash-nano/" target="_blank">Ask This Guy</a>). Un produit tiers a déjà répondu en ouvrant le choix de modèle à Mistral (<a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">Tenable</a>).</p>
+          <ul>
+<li><a href="https://www.askthisguy.com/fr/blog/mistral-5-flash-nano/" target="_blank">https://www.askthisguy.com/fr/blog/mistral-5-flash-nano/</a></li>
+<li><a href="https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management" target="_blank">https://www.tenable.com/press-releases/tenable-brings-ai-model-independence-to-exposure-management</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>2.</strong> <strong>Le seuil du milliard de dollars crée un marché de la licence.</strong> Une entreprise au-delà du seuil qui héberge les poids en interne doit négocier un accord séparé, la presse spécialisée recommandant d'archiver le texte de licence à côté des poids et de bloquer les mises à jour avant revue juridique (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>) — un métier nouveau pour des équipes qui pensaient adopter un modèle libre (<a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">Le Latent</a>).</p>
+          <ul>
+<li><a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html</a></li>
+<li><a href="https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/" target="_blank">https://lelatent.com/actu/mistral-5-flash-nano-preview-licence-ecosystem-materiel/</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>3.</strong> <strong>L'énergie entre dans la parenthèse souveraine.</strong> Seuls <strong>5 centimes</strong> de chaque euro de tokens vont à l'énergie et à la construction ; les <strong>95 centimes</strong> restants vont à la R&amp;D, ce qui fait du lieu de production du modèle — plus que du lieu d'hébergement des serveurs — l'enjeu réel (<a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">NBIM</a>). La filière française du calcul s'organise autour de ce raisonnement (<a href="https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat" target="_blank">Big Média Bpifrance</a>).</p>
+          <ul>
+<li><a href="https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/" target="_blank">https://www.nbim.no/no/nyheter-og-innsikt/podkast-in-good-company/2026/arthur-mensch-building-mistral-europes-ai-independence-and-cyber-threats/</a></li>
+<li><a href="https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat" target="_blank">https://bigmedia.bpifrance.fr/nos-actualites/mistral-ai-finance-son-centre-de-calcul-comment-la-start-combine-capital-dette-et-garantie-de-letat</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>4.</strong> <strong>Le partenaire américain est aussi le fournisseur du récit.</strong> Mistral décrit un pré-entraînement « conjoint » avec Nvidia, quand le communiqué du fabricant range le laboratoire parmi les apporteurs de données de sa famille Nemotron 4 (<a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">Frandroid</a>). La même semaine, la presse américaine mesure la dépendance des usages ouverts aux laboratoires chinois (<a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank">WIRED</a>).</p>
+          <ul>
+<li><a href="https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise" target="_blank">https://www.frandroid.com/culture-tech/intelligence-artificielle/3370781_qui-fabrique-vraiment-mistral-5-le-vrai-poids-de-nvidia-dans-lia-francaise</a></li>
+<li><a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank">https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/</a></li>
+          </ul>
+        </div>
+        <div class="w-item">
+          <p><strong>5.</strong> <strong>Le déploiement public devient un poste d'infrastructure.</strong> Le cluster financé cette semaine est dédié à l'<strong>inférence</strong>, c'est-à-dire au service rendu aux utilisateurs, et non à l'entraînement (<a href="https://actu.fr/ile-de-france/les-ulis_91692/intelligence-artificielle-en-essonne-mistral-voit-grand-avec-229-millions-d-euros-pour-son-centre-de-donnees_65185640.html" target="_blank">actu.fr</a>) ; la banque publique parle d'une capacité « souveraine » adossée à un opérateur américain (<a href="https://presse.bpifrance.fr/souverainete-numerique-letat-mobilise-pour-la-premiere-fois-la-garantie-des-projets-strategiques-pour-accompagner-une-infrastructure-dintelligence-artificielle-portee-par-mistral/?lang=fra" target="_blank">Bpifrance</a>). Le débat sur les fournisseurs d'IA publiques se joue donc désormais sur le foncier et l'électricité.</p>
+          <ul>
+<li><a href="https://actu.fr/ile-de-france/les-ulis_91692/intelligence-artificielle-en-essonne-mistral-voit-grand-avec-229-millions-d-euros-pour-son-centre-de-donnees_65185640.html" target="_blank">https://actu.fr/ile-de-france/les-ulis_91692/intelligence-artificielle-en-essonne-mistral-voit-grand-avec-229-millions-d-euros-pour-son-centre-de-donnees_65185640.html</a></li>
+<li><a href="https://presse.bpifrance.fr/souverainete-numerique-letat-mobilise-pour-la-premiere-fois-la-garantie-des-projets-strategiques-pour-accompagner-une-infrastructure-dintelligence-artificielle-portee-par-mistral/?lang=fra" target="_blank">https://presse.bpifrance.fr/souverainete-numerique-letat-mobilise-pour-la-premiere-fois-la-garantie-des-projets-strategiques-pour-accompagner-une-infrastructure-dintelligence-artificielle-portee-par-mistral/?lang=fra</a></li>
+          </ul>
+        </div>
+    </div>
+  </div>
+
+  <div class="tarifs" id="zone-tarifs">
+    <h2 id="zone-tarifs-du-moment">💰 Tarifs du moment<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+    <p><em>Sources : pages de tarification de Mistral (<a href="https://docs.mistral.ai/inference/pricing" target="_blank">API</a>, <a href="https://mistral.ai/pricing" target="_blank">offres</a>), consultées le 19/12/2026. <strong>Changement de la semaine : l'arrivée en préversion de Mistral 5 Flash et Nano</strong>, aux tarifs publiés le 17/12/2026 par l'éditeur. Prix API en dollars, hors taxes.</em></p>
+    <ul>
+    <li><strong>Mistral 5 (préversion, API)</strong> : <strong>Flash</strong> <strong>0,21 $ /M</strong> de tokens en entrée · <strong>0,025 $ /M</strong> en entrée mise en cache · <strong>0,60 $ /M</strong> en sortie ; <strong>Nano</strong> <strong>0,105 $ / 0,0125 $ / 0,30 $</strong>. Ces tarifs sont ceux annoncés le 17/12/2026 dans le billet officiel et repris sur la page de tarification du 19/12/2026.</li>
+    <li><strong>Mistral Large 4</strong> (0,70 $ / 0,07 $ / 2,10 $), <strong>Mistral Small 4</strong> (0,15 $ / 0,60 $), <strong>Ministral 3</strong> 14B / 8B / 3B (0,20 $ / 0,15 $ / 0,10 $), <strong>Magistral Medium</strong> (2 $ / 5 $), <strong>Magistral Small</strong> (0,50 $ / 1,50 $), <strong>Mistral 7B</strong> (0,25 $). Aucune évolution de ces lignes cette semaine.</li>
+    <li><strong>Modèles tiers hébergés sur Mistral Cloud</strong> : <strong>GLM-5.4</strong> 1,40 $ / 0,18 $ / 4,40 $, <strong>GLM 5.3</strong> 1,40 $ / 0,14 $ / 4,40 $, <strong>GLM 5.3 Flash</strong> 0,15 $ / 0,03 $ / 0,50 $, <strong>DeepSeek V4.1 Flash 1017</strong> 0,30 $ / 0,007 $ / 1,20 $.</li>
+    <li><strong>Documents, audio, vecteurs</strong> : <strong>OCR 4.1</strong> 4 $ / 1 000 pages, <strong>OCR 3</strong> 2 $ / 1 000 pages ; <strong>Voxtral Mini Transcribe 3</strong> 0,0035 $ la minute, <strong>Realtime 3</strong> 0,008 $, <strong>Small Transcribe 3</strong> 0,004 $, <strong>Mini TTS 3</strong> 13 $ / M de caractères ; <strong>Codestral Embed</strong> 0,15 $, <strong>Mistral Embed</strong> 0,10 $ ; <strong>Mistral Moderation 2</strong> gratuit ; <strong>Timestral</strong> auto-hébergés. Le programme <strong>Cyber</strong> (accès encadré par vérification du client) reste <strong>sur devis</strong>.</li>
+    <li><strong>Offres Vibe</strong> : <strong>Gratuit</strong> ; <strong>Pro 14,99 $/mois</strong> ; <strong>Team 24,99 $ / utilisateur/mois</strong>, soit <strong>50 $/mois à partir de deux sièges</strong> ; <strong>Enterprise sur devis</strong> (modèles, agents et workflows personnalisés, journaux d'audit, SSO SAML, marque blanche). <strong>Mistral 5 Nano et Flash</strong> sont inclus pour les utilisateurs payants.</li>
+    <li><strong>Infrastructure et licences</strong> : <strong>inférence régionale UE</strong> facturée <strong>+10 %</strong> (endpoint <code>api.eu.mistral.ai</code>) ; <strong>Batch API</strong> −50 % ; <strong>Mistral Forge</strong>, <strong>Mistral Compute</strong> (GPU réservés) et les déploiements privés restent <strong>sur devis</strong>. La licence <strong>Mistral 5 Ecosystem Open-Weight</strong> est gratuite sous le seuil d'un milliard de dollars de chiffre d'affaires ; au-delà, <strong>sur devis</strong>.</li>
+    </ul>
+  </div>
+
+  <footer>Archives HERMES · <a href="index.html">page passerelle</a></footer>
+</div>
+<script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+</script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme" onclick="hvToggleTheme(event)">
+  <span id="hv-ti">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  if(!t){t='dark'} document.documentElement.dataset.theme=t;})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=cur==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var d=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.textContent=d?'☀️':'&#127769;&#65039;'; t.textContent=d?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body>
+</html>
