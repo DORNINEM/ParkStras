@@ -76,7 +76,7 @@ _Dates de publication relues sur chaque page source ou document primaire (aucune
 - **Maturité** : R&D
 - **Tags** : Atom Computing, atomes neutres, États-Unis, industrialisation, Boulder, investissement
 - 🔗 [Lien source](https://atom-computing.com/atom-computing-expands-boulder-presence-to-accelerate-the-commercialization-of-utility-scale-quantum-computing/)
-- 🔗 [Lien complémentaire — BioMed Realty — détail du bail de 60 000 pieds carrés (03/12/2026)](https://www.biomedrealty.com/biomed-realty-reinforces-leadership-as-a-quantum-computing-real-estate-provider-with-atom-computing-lease)
+- 🔗 [Lien complémentaire — Mile High CRE — détail du bail de 60 000 pieds carrés avec BioMed Realty (03/12/2026)](https://milehighcre.com/atom-computing-expands-footprint-at-flatiron-park/)
 
 ### NEC réussit une distribution quantique de clés en espace libre, en plein jour, sur 340 mètres
 - **Source** : NEC (communiqué) — **Date** : 03/12/2026
