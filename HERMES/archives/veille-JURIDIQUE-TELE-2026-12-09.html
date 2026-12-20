@@ -183,6 +183,7 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
     <div>
       <h1>⚖️ Veille juridique Télésurveillance</h1>
       <p>Droit français &amp; européen applicable en France · Édition bimensuelle</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
     </div>
     <time datetime="2026-12-09">9 décembre 2026</time>
   </header>
@@ -401,99 +402,6 @@ function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='
 document.addEventListener('DOMContentLoaded',hvPaint);
 </script>
 
-<script id="veille-toc-js">
-(function(){
-  var HAUT = '#veille-toc-haut';
-  var depart = null, contact = 0;
-  var barre = document.getElementById('veille-toc');
-  var btn = document.getElementById('toc-btn');
-  var panneau = document.getElementById('toc-panel');
-  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
-
-  function ouvert(){ return panneau && panneau.classList.contains('open'); }
-  function ouvrir(){
-    if (!panneau) return;
-    panneau.classList.add('open');
-    if (btn) btn.setAttribute('aria-expanded', 'true');
-    if (barre) barre.classList.remove('toc-hidden');
-  }
-  function cacher(){
-    if (!panneau) return;
-    panneau.classList.remove('open');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
-  if (btn) btn.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation();
-    ouvert() ? cacher() : ouvrir();
-  });
-  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
-  document.addEventListener('click', function(e){
-    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
-  });
-
-  function marge(){
-    var b = document.getElementById('veille-toc');
-    var visible = b && !b.classList.contains('toc-hidden');
-    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
-  }
-  function pos(el){
-    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
-    return Math.max(0, Math.round(y) - marge());
-  }
-  function aller(c){
-    var y = c ? pos(c) : 0;
-    window.scrollTo(0, y);
-    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
-      setTimeout(function(){ window.scrollTo(0, y); }, 60);
-    }
-  }
-  function lien(e){
-    return e.target && e.target.closest
-      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
-  }
-  function suivre(e){
-    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
-    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
-  }
-  function relacher(e){
-    var a = lien(e) || (depart ? depart.lien : null), d = depart;
-    depart = null;
-    if (!a) return;
-    if (d) {
-      var t = e.changedTouches ? e.changedTouches[0] : null;
-      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
-      if (bouge || Date.now() - d.t > 700) return;
-    }
-    var h = a.getAttribute('href') || '';
-    if (h.charAt(0) !== '#') return;
-    e.preventDefault();
-    cacher();
-    var c = h === HAUT ? null : document.getElementById(h.slice(1));
-    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
-    aller(c);
-    setTimeout(function(){ aller(c); }, 120);
-  }
-  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
-  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
-  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
-  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
-
-  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
-  var dernier = window.pageYOffset || 0, verrou = 0;
-  function defile(){
-    if (!barre) return;
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var d = y - dernier, maintenant = Date.now();
-    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
-    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
-    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
-    dernier = y;
-  }
-  window.addEventListener('scroll', defile, {passive:true});
-  window.addEventListener('touchmove', defile, {passive:true});
-})();
-</script>
 <style id="copier-css">
 .cp-blk{position:relative;padding-bottom:26px}
 .cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
@@ -621,6 +529,99 @@ html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rg
 
   /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
   window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
 })();
 </script>
 </body>
