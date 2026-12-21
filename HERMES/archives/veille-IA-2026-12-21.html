@@ -1,0 +1,345 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA global — lundi 21 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:var(--ink); --ink:#f3f4f6; --muted:#d1d5db;
+      --border:var(--ink); --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,var(--panel));
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .arxiv-empty{border:1px dashed var(--border);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.92rem;background:var(--panel)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (min-width: 1080px){
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal{background:rgba(64,220,255,.05);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:10px 0}
+    .signal h4{margin:0 0 6px;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--accent)}
+    .signal p{margin:4px 0;font-size:14.5px;color:var(--ink)}
+    .signal .src{margin-top:8px;font-size:12px;word-break:break-all}
+    .signal .src a{color:var(--accent-2);text-decoration:none}
+    .signal .src a:hover{text-decoration:underline}
+    .pill.tricolor{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+    .flag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+          text-transform:uppercase;color:#ffd9a0;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.45);
+          border-radius:999px;padding:2px 9px;margin-bottom:6px}
+    .intro{background:rgba(179,255,71,.05);border:1px solid rgba(64,220,255,.3);border-left:3px solid var(--accent);
+           border-radius:10px;padding:13px 18px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+    .intro p{margin:0}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-IA-2026-12-21.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA global</h1>
+      <p>Sources FR/EU + Monde — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-21">lundi 21 décembre 2026</time>
+  </header>
+  <div class="intro"><p>Édition du lundi 21 décembre 2026. Fenêtre de recherche du 16 au 21 décembre 2026 (7 jours glissants), dans le prolongement de l'édition du 16/12 : aucun article déjà publié n'est repris sans développement nouveau. La semaine est dominée par la sortie de Mistral 5 (Nano et Flash, dits « NemoChonks »), par la pression juridique et réglementaire sur les laboratoires américains (poursuite de quatre États, garde-fous de l'Anthropic), et par la montée en puissance des agents et des modèles locaux. Deux rubriques structurantes accompagnent les actualités : « Focus Mistral », qui suit le laboratoire français, et « IA auto-hébergée : Java &amp; Jira », consacrée à l'outillage développeur exécuté sur infrastructure propre.</p></div>
+  <div class="kpis">
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-france');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-europe');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌍 Europe hors France"><div class="label">🌍 Europe hors France</div><div class="value">4</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-monde');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">6</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 23 articles</span>
+    <span class="pill green">📅 lundi 21 décembre 2026</span>
+    <span class="pill tricolor">🇫🇷 Focus Mistral : 4</span>
+    <span class="pill yellow">🧭 5 signaux faibles</span>
+    <span class="pill blue">🏢 Java &amp; Jira : 4</span>
+  </div>
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html" target="_blank">Près d'un Français sur deux utilise l'IA générative, selon l'Insee</a></h3>
+<div class="meta">Les Numériques / Insee • 17/12/2026</div>
+<p>L'enquête sur les usages du numérique de l'Insee, publiée en décembre, établit que <strong>49 % de la population de 15 ans et plus</strong> a utilisé un outil d'IA générative au cours des trois derniers mois, contre 34 % début 2025 : quinze points gagnés en un an. Le détail dessine deux France : 82,7 % des 15-29 ans s'en sont servis, alors que la proportion tombe à 7,1 % chez les plus de 75 ans, et l'écart suit aussi le diplôme. Pour un employeur, le chiffre utile n'est plus le taux d'essai mais la part des usages réguliers : une population qui a « touché » à un chatbot n'a pas les mêmes besoins de formation, de gouvernance et de contrôle qualité que des utilisateurs quotidiens. Enquête : <a href="https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html" target="_blank">Les Numériques, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.frenchweb.fr/figures/32-5-des-fonds-leves-par-la-french-tech-en-2026-vont-a-mistral-ai-et-ami-labs/0597c957-48d2-4a16-a56d-c78b053878c6" target="_blank">2026, année record pour la French Tech : 12,1 milliards d'euros levés, plus du tiers pour deux acteurs d'IA</a></h3>
+<div class="meta">FrenchWeb / Europe 1 • 20-21/12/2026</div>
+<p>Les entreprises tech françaises ont levé <strong>12,1 milliards d'euros en 2026</strong>, en hausse de 57 % sur un an, avec seize opérations supérieures à 100 millions d'euros, selon les chiffres arrêtés à la mi-décembre. La concentration est frappante : Mistral AI (3 milliards d'euros) et AMI Labs (936 millions) captent à eux seuls <strong>32,5 % des fonds levés</strong>. Le reste se répartit entre santé, défense et logiciels, avec des sociétés comme Qonto, BlaBlaCar ou Pigment. Le signal pour les acheteurs est double : l'écosystème dispose de capital pour tenir plusieurs années, mais la dépendance à un ou deux champions signifie aussi que la politique publique d'IA passe de plus en plus par eux. Données : <a href="https://www.frenchweb.fr/figures/32-5-des-fonds-leves-par-la-french-tech-en-2026-vont-a-mistral-ai-et-ami-labs/0597c957-48d2-4a16-a56d-c78b053878c6" target="_blank">FrenchWeb, 21/12/2026</a> ; reprise : <a href="https://www.beloud.com/news/153344052" target="_blank">Beloud / Europe 1, 20/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.leparisien.fr/economie/consommation/joueclub-alerte-sur-de-fausses-publicites-de-jouets-generees-par-lia-pour-arnaquer-les-familles-a-noel-17-12-2026-P5RY3T7IANFEXFUEEDQ4TDACMM.php" target="_blank">JouéClub alerte sur des publicités de jouets générées par IA, vues des millions de fois</a></h3>
+<div class="meta">Le Parisien / AFP • 17/12/2026</div>
+<p>À une semaine de Noël, l'enseigne JouéClub a publiquement alerté, le 17 décembre, contre des vidéos publicitaires de jouets fabriquées par IA et diffusées sur les réseaux sociaux, certaines cumulant plusieurs millions de vues. Les démonstrations vantent des chiens robotisés réalistes, des dessins transformés en sculptures ou des projecteurs interactifs aux performances « artificiellement amplifiées, voire totalement inventées » ; certaines utilisent sans autorisation les logos d'enseignes connues. Le porte-parole Franck Mathais rapporte des clients venus en magasin à la recherche de jouets qu'ils ont vus en ligne. Trois semaines après l'obligation de marquage des contenus générés (AI Act, 2 décembre), le cas montre que la règle est loin d'être appliquée par les plateformes. Article : <a href="https://www.leparisien.fr/economie/consommation/joueclub-alerte-sur-de-fausses-publicites-de-jouets-generees-par-lia-pour-arnaquer-les-familles-a-noel-17-12-2026-P5RY3T7IANFEXFUEEDQ4TDACMM.php" target="_blank">Le Parisien / AFP, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc" target="_blank">ANSSI : face à la cryptanalyse assistée par IA, passer aux courbes de 384 bits et à RSA 3072 bits</a></h3>
+<div class="meta">Le Monde Informatique / ANSSI • 18/12/2026</div>
+<p>Dans un avis publié le 18 décembre, l'ANSSI recommande désormais des <strong>courbes elliptiques d'au moins 384 bits</strong> et des <strong>clés RSA d'au moins 3 072 bits</strong>, à titre transitoire et chaque fois que cette mesure peut être déployée plus vite que la migration post-quantique. L'agence ne constate pas de menace opérationnelle immédiate mais complète son appel du 4 décembre à accélérer la transition, après les révélations du *New York Times* du 7 décembre sur des faiblesses des fondements mathématiques de la cryptographie sur courbes elliptiques identifiées avec des modèles d'Anthropic et d'OpenAI. Le BSI allemand a publié une mise à jour convergente le 18 décembre, et le Cigref a adressé une note aux organisations le 17 décembre. Conséquence pratique : inventorier dès maintenant certificats, VPN, signatures de code et de documents pour identifier les paramètres trop courts. Article : <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc" target="_blank">Le Monde Informatique, 18/12/2026</a> ; avis officiel : <a href="https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/" target="_blank">ANSSI, 18/12/2026</a> ; note : <a href="https://www.cigref.fr/intelligence-artificielle-et-chiffrement-se-poser-les-bonnes-questions" target="_blank">Cigref, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm" target="_blank">Synacktiv publie un exploit de Wallix Bastion développé avec l'aide de l'IA</a></h3>
+<div class="meta">ZDNet France • 18/12/2026</div>
+<p>Le cabinet français Synacktiv a rendu publique, le 18 décembre, son analyse et une preuve de concept sur GitHub visant la vulnérabilité <strong>WSA-2026-10-0702</strong> de Wallix Bastion, solution française de gestion des accès à privilèges. La faille permet de prendre le contrôle total (root) de l'équipement sans authentification ; les correctifs 12.0.27 et 12.5.0 sont disponibles depuis le 26 octobre 2026. Le détail qui compte : le script d'exploitation a été développé avec l'aide de l'IA, ce qui illustre la baisse du coût de production d'un PoC pour des équipes offensives. Pour les exploitants, la fenêtre entre la correction et l'exploitation publique se réduit : le suivi des avis éditeurs et la capacité à patcher vite deviennent des contrôles de premier niveau. Article : <a href="https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm" target="_blank">ZDNet France, 18/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🌍 Europe hors France</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3" target="_blank">Eurostat : 47,9 % des Européens de 16 à 74 ans ont utilisé une IA générative en 2026</a></h3>
+<div class="meta">Eurostat / Gauloise • 17-18/12/2026</div>
+<p>Eurostat a publié le 17 décembre les résultats de son enquête 2026 sur les usages numériques : <strong>47,9 % des habitants de l'Union âgés de 16 à 74 ans</strong> déclarent avoir utilisé une IA générative au cours des trois mois précédents, contre 32,7 % en 2025, soit 15,2 points de progression. L'usage personnel (41 %) progresse plus vite que l'usage professionnel (22,6 %). Le Danemark dépasse les deux tiers de la population, l'Italie et la Pologne restent en bas de classement. La lecture est la même qu'en France : l'adoption grand public a basculé, l'intégration en entreprise reste minoritaire et concentrée sur des usages individuels que la DSI ne voit pas. Données : <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3" target="_blank">Eurostat, 17/12/2026</a> ; analyse : <a href="https://www.gauloise.com/journal/articles/union-europeenne-usages-intelligence-artificielle-generative-2026" target="_blank">Gauloise, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.vub.be/en/news/ai-personal-learning-coach-in-brussels-schools" target="_blank">La Région bruxelloise met 1,5 million d'euros pour tester l'IA dans huit écoles, sans chatbot libre</a></h3>
+<div class="meta">VUB / ULB • 18/12/2026</div>
+<p>Le gouvernement bruxellois a annoncé le 18 décembre le financement de 1,5 million d'euros d'un projet de deux ans porté par la VUB et l'ULB dans huit écoles (quatre francophones, quatre néerlandophones). Le principe est explicite : <strong>l'enseignant reste aux commandes</strong>, l'IA prend en charge la préparation (analyse des erreurs, génération d'exercices) plutôt que l'interaction directe avec l'élève. Au primaire, un cahier d'exercices papier est personnalisé par l'IA ; au secondaire, un environnement numérique sécurisé fonctionne avec des exercices prédéfinis, sans chatbot libre pour les élèves. Les chercheurs mesureront ce qui fonctionne, pour qui et à quelles conditions. C'est une réponse au débat sur les usages scolaires : pas d'accès ouvert à un générateur, mais un outil borné et évalué. Projet : <a href="https://www.vub.be/en/news/ai-personal-learning-coach-in-brussels-schools" target="_blank">VUB, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.rtbf.be/article/ia-sommes-nous-a-quelques-semaines-d-un-incident-grave-l-europe-reclame-des-garde-fous-alors-que-trump-s-y-oppose-11830975" target="_blank">« Plus que quelques semaines avant un incident dangereux » : l'Europe insiste sur les garde-fous, Trump refuse</a></h3>
+<div class="meta">RTBF • 17/12/2026</div>
+<p>En marge du G20 de Miami, le Premier ministre britannique Andy Burnham a affirmé que le monde n'était « potentiellement plus qu'à quelques semaines d'un incident assez dangereux », le Royaume-Uni devant prendre la présidence du G20 en 2027 et faire de la sécurisation de l'IA une priorité. Emmanuel Macron estime que « l'urgence est là » et Giorgia Meloni met en garde contre une technologie qui « sape nos propres défenses ». Donald Trump rejette en revanche toute régulation mondiale et renvoie à une discussion bilatérale États-Unis–Chine. Le contraste éclaire la limite de l'AI Act : l'Union peut encadrer le marché intérieur, pas les modalités d'entraînement des modèles américains. La coordination internationale reste donc le maillon faible. Article : <a href="https://www.rtbf.be/article/ia-sommes-nous-a-quelques-semaines-d-un-incident-grave-l-europe-reclame-des-garde-fous-alors-que-trump-s-y-oppose-11830975" target="_blank">RTBF, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html" target="_blank">Le BSI allemand aligne ses recommandations cryptographiques sur 384 bits</a></h3>
+<div class="meta">BSI / Cigref • 18/12/2026</div>
+<p>Le BSI allemand a mis à jour le 18 décembre sa position sur l'impact des modèles d'IA avancés sur la cryptographie : il conseille de remplacer rapidement les courbes de 256 bits par des courbes d'au moins 384 bits lorsque la migration post-quantique n'est pas immédiate, sans affirmer qu'une courbe de 256 bits est déjà cassée. La recommandation converge avec l'avis de l'ANSSI publié le même jour et avec la note du Cigref du 17 décembre, qui signale une échéance opérationnelle au premier trimestre 2027. Pour une DSI européenne, deux agences nationales qui parlent d'une même voix cessent d'être un signal technique pour devenir une exigence d'audit : plan de migration, inventaire des algorithmes, date de fin des paramètres courts. Position : <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html" target="_blank">BSI, 18/12/2026</a> ; note française : <a href="https://www.cigref.fr/intelligence-artificielle-et-chiffrement-se-poser-les-bonnes-questions" target="_blank">Cigref, 17/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde</div></div>
+<div class="card-body">
+<div class="item">
+<h3><a href="https://www.anthropic.com/conjectures" target="_blank">Claude Conjectures : Anthropic ouvre un catalogue de 270 pistes en biologie et promet jusqu'à 100 millions de dollars</a></h3>
+<div class="meta">Anthropic / Reuters • 17/12/2026</div>
+<p>Après deux mois de travail d'équipes d'agents Claude sur des données génomiques publiques, Anthropic a publié le 17 décembre <strong>Claude Conjectures</strong>, un catalogue ouvert de plusieurs centaines de pistes biologiques (270 selon SiliconANGLE), chacune avec sa preuve, son intérêt et des idées d'expériences. Les exemples cités vont d'un code génétique lu par huit lettres au lieu de trois à un gène humain du cerveau passé inaperçu, des éditeurs de gènes naturels à un récepteur olfactif qui expliquerait la finesse de l'odorat des requins. Le programme de bourses atteint 100 millions de dollars : 120 000 dollars en numéraire et 100 000 dollars de crédits Claude par projet retenu, réservé aux académiques et à but non lucratif, une bourse par conjecture, avec obligation de publier les résultats y compris négatifs sous six mois. Quatre pistes ont déjà un début de soutien expérimental ; les revues commencent début janvier. Annonce : <a href="https://www.anthropic.com/conjectures" target="_blank">Anthropic, 17/12/2026</a> ; dépêche : <a href="https://www.reuters.com/science/anthropic-offers-scientists-up-100-million-grants-test-biology-conjectures-2026-12-17/" target="_blank">Reuters, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">Anthropic bloquera la recherche sur le préentraînement dans son prochain Opus, et freine déjà ses modèles publics</a></h3>
+<div class="meta">Anthropic / Reuters • 18/12/2026</div>
+<p>Le cofondateur et responsable des seuils de sécurité Sam McCandlish a annoncé le 18 décembre que, <strong>à partir du prochain modèle Opus, Claude refusera la recherche sur le préentraînement</strong> des grands modèles : données d'entraînement, tokeniseurs, architectures, optimiseurs et mise à l'échelle, toutes tailles confondues. Les refus seront visibles et renverront vers un modèle Claude antérieur ; le code et le machine learning hors LLM ne sont pas visés. Depuis Claude Fable 5.2, Anthropic modifie aussi l'entraînement de ses modèles publics pour qu'ils progressent moins vite en recherche sur les LLM et restent proches du niveau d'Opus 5.5. L'entreprise reconnaît un précédent fâcheux — un garde-fou invisible de juin qui affaiblissait les réponses sans le dire — et assume une décision impopulaire. Reuters ajoute qu'elle a repoussé d'au moins six semaines son prochain grand entraînement et teste un délai de 14 jours avant d'utiliser un modèle de pointe pour construire le suivant. Annonce : <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">Anthropic, 18/12/2026</a> ; dépêche : <a href="https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/" target="_blank">Reuters, 18-19/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Google remplace Gemini 4 Hydrogen par Gemini Helium, un mois après sa sortie</a></h3>
+<div class="meta">Google / Ars Technica • 18/12/2026</div>
+<p>Google a lancé le 18 décembre <strong>Gemini Helium</strong>, qui remplace Gemini 4 Hydrogen, pourtant mis en ligne un mois plus tôt, et abandonne au passage les numéros de génération au profit de noms d'éléments. Helium gagne cinq points d'indice d'intelligence Artificial Analysis (55 contre 50), utilise environ 40 % de jetons de sortie en moins à niveau de réflexion par défaut, divise par deux la durée de certaines tâches de code et améliore le passage d'outils en chaîne (52 % sur Zapier AutomationBench contre 44 %). Le prix ne change pas : 1,50 dollar le million de jetons en entrée, 7,50 en sortie, avec un contexte de 1 million de jetons et cinq niveaux de réflexion de « minimal » à « xhigh ». Déployé dans l'application Gemini, l'API, AI Studio et Antigravity. Pour les équipes qui construisent des agents, le message est la vitesse de renouvellement des modèles économiques : un modèle « léger » de décembre est déjà obsolète en janvier. Annonce : <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Google, 18/12/2026</a> ; analyse : <a href="https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/" target="_blank">Ars Technica, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/" target="_blank">Quatre États américains attaquent OpenAI, Anthropic, Google, Meta et SpaceX pour faire suspendre l'entraînement des modèles à risque</a></h3>
+<div class="meta">Reuters / Technology.org • 16-18/12/2026</div>
+<p>Les procureurs généraux du Kentucky, du Nouveau-Mexique, du New Hampshire et du Rhode Island ont déposé le 16 décembre une plainte fédérale au Rhode Island contre OpenAI, Anthropic, Google (Alphabet), Meta, SpaceX ainsi que les chinois Alibaba, DeepSeek, Moonshot AI et Z.ai. Ils ne demandent pas de dommages mais une injonction préliminaire : suspendre le développement et la publication de modèles de frontière « ultrahazardous » tant qu'une évaluation indépendante ne les a pas jugés raisonnablement sûrs. Le dispositif demandé comprend des observateurs nommés par le tribunal, la déclaration obligatoire des incidents, la limitation de l'auto-amélioration récursive et 10 % de la puissance de calcul consacrée à la recherche en sécurité. La plainte de 111 pages invoque la responsabilité pour activité anormalement dangereuse, le trouble public, la négligence et des manquements à la loi sur la protection des enfants en ligne. Dépêche : <a href="https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/" target="_blank">Reuters, 16/12/2026</a> ; analyse : <a href="https://www.technology.org/2026/12/18/four-states-sue-openai-anthropic-google-meta-pause-frontier-ai-training/" target="_blank">Technology.org, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/" target="_blank">OpenAI revendique une preuve de la conjecture de Birch et Swinnerton-Dyer, vérifiée en Lean pour la partie rang</a></h3>
+<div class="meta">Scientific American / OpenAI • 19-20/12/2026</div>
+<p>Le 19 décembre, OpenAI a mis en ligne quatre manuscrits, dont une pièce principale d'environ 896 pages, et quelque 23 600 fichiers Lean revendiquant l'égalité du rang algébrique et de l'ordre d'annulation en 1 de la fonction L pour <strong>toute courbe elliptique sur les rationnels</strong> — la formulation « rang » de la conjecture de Birch et Swinnerton-Dyer, l'un des problèmes du millénaire. Le mathématicien du MIT Andrew Sutherland a rapporté que les vérifications Lean indépendantes passaient, dans un délai de quelques heures. Deux réserves de taille : la vérification porte sur le code formel des énoncés, pas sur la relecture du manuscrit ni sur la formule raffinée (le coefficient directeur reste non déterminé dans le cas général), et la reconnaissance du prix Clay suppose publication et acceptation par la communauté. Le précédent est troublant pour l'évaluation des modèles : la preuve formelle avance plus vite que la compréhension humaine. Article : <a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/" target="_blank">Scientific American, 19-20/12/2026</a> ; dépôts : <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md" target="_blank">OpenAI/math, 19/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank">OpenAI mesure que ses chercheurs ne savent plus ce que Codex a décidé : 51 % de bonnes réponses sur les choix les plus importants</a></h3>
+<div class="meta">OpenAI / Reuters • 18/12/2026</div>
+<p>Dans une étude interne publiée le 18 décembre, OpenAI a interrogé 94 chercheurs sur 540 questions portant sur des décisions prises par Codex pendant leur travail. Le nombre de décisions de conception prises par l'agent a été multiplié par seize entre avril et novembre. Résultat : les chercheurs identifient correctement les décisions qu'ils jugent les plus importantes dans <strong>51 % des cas</strong>, contre 33 % pour une réponse au hasard ; ils s'avouent incertains 43 % du temps, et Codex ne mentionne en moyenne qu'un peu moins de la moitié de ses décisions dans sa réponse finale. Les chercheurs ont désapprouvé environ 6 % des choix conséquents. OpenAI précise que l'enquête n'établit pas une baisse de la compréhension des chercheurs et que les résultats importants font l'objet de vérifications supplémentaires. Pour toute équipe qui délègue du code ou de la recherche à un agent, la conséquence est un besoin de journal des décisions, pas seulement de relecture finale. Étude : <a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank">OpenAI, 18/12/2026</a> ; dépêche : <a href="https://www.reuters.com/technology/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-key-2026-12-18/" target="_blank">Reuters, 18/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  </div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller</div></div>
+<div class="card-body">
+<div class="signal"><h4>1. La cryptographie entre dans le champ des risques assistés par IA</h4><p>L'ANSSI et le BSI recommandent le même jour des courbes d'au moins 384 bits et RSA 3072 bits, et Synacktiv publie un exploit de Wallix Bastion développé avec l'aide de l'IA. Pour une DSI, l'action n'est plus prospective : inventorier les paramètres cryptographiques et raccourcir le délai de patch deviennent des contrôles de sécurité courants.</p><div class="src"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc" target="_blank">https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc</a> · <a href="https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm" target="_blank">https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm</a> · <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html" target="_blank">https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html</a></div></div>
+<div class="signal"><h4>2. Les modèles ouverts occidentaux sont là — mais sous conditions de revenus</h4><p>Mistral 5 Flash et Nano se placent parmi les meilleurs modèles ouverts hors Chine, mais leur licence MIT modifiée exige un accord séparé au-delà d'un milliard de dollars de chiffre d'affaires annuel, y compris en auto-hébergement interne. Toute stratégie d'IA locale doit désormais intégrer une revue de licence avant le choix technique.</p><div class="src"><a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html</a> · <a href="https://mistral.ai/news/mistral-5/" target="_blank">https://mistral.ai/news/mistral-5/</a> · <a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html</a></div></div>
+<div class="signal"><h4>3. Quand l'agent agit, le journal des décisions devient la pièce maîtresse</h4><p>OpenAI mesure que ses propres chercheurs ne retrouvent le choix de Codex que dans 51 % des cas sur les décisions les plus importantes, tandis qu'Anthropic bloque certaines recherches dans son prochain Opus et que quatre États américains demandent des observateurs indépendants. La traçabilité des décisions devient un critère d'achat et un argument juridique.</p><div class="src"><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank">https://openai.com/index/human-oversight-of-ai-research/</a> · <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank">https://www.anthropic.com/news/expanding-safeguards-ai-research</a> · <a href="https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/" target="_blank">https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/</a></div></div>
+<div class="signal"><h4>4. L'Europe a basculé dans l'usage, pas encore dans la gouvernance</h4><p>Eurostat compte 47,9 % d'utilisateurs d'IA générative dans l'UE (41 % en usage personnel, 22,6 % au travail) et l'Insee 49 % en France ; Bruxelles finance pourtant une expérimentation scolaire étroitement encadrée. L'écart entre adoption grand public et intégration encadrée en entreprise reste le vrai chantier de 2027.</p><div class="src"><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3" target="_blank">https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261217-3</a> · <a href="https://www.vub.be/en/news/ai-personal-learning-coach-in-brussels-schools" target="_blank">https://www.vub.be/en/news/ai-personal-learning-coach-in-brussels-schools</a> · <a href="https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html" target="_blank">https://www.lesnumeriques.com/intelligence-artificielle/la-france-a-bascule-dans-l-ia-a-une-vitesse-folle-pres-d-un-francais-sur-deux-utilise-desormais-l-intelligence-artificielle-n269741.html</a></div></div>
+<div class="signal"><h4>5. La preuve formelle progresse plus vite que la compréhension des résultats</h4><p>Anthropic finance jusqu'à 100 millions de dollars pour faire tester ses conjectures de biologie par des laboratoires, et OpenAI publie une preuve Lean de la partie rang de Birch et Swinnerton-Dyer vérifiée par un tiers en quelques heures. Dans les deux cas, la validation finale passe par une expérience ou une relecture humaine que l'IA accélère mais ne remplace pas.</p><div class="src"><a href="https://www.anthropic.com/conjectures" target="_blank">https://www.anthropic.com/conjectures</a> · <a href="https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/" target="_blank">https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/</a></div></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🔮 Prospective</div></div>
+<div class="card-body">
+<div class="item"><p>L'édition de fin d'année trace trois lignes pour janvier. Premièrement, la sécurité cryptographique va s'imposer comme un chantier de conformité : l'avis de l'ANSSI du 18 décembre et l'échéance opérationnelle signalée par le Cigref au premier trimestre 2027 (<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc" target="_blank">ANSSI / LMI</a>) obligent à un inventaire des certificats et algorithmes avant la prochaine vague post-quantique. Deuxièmement, la licence des poids ouverts devient un sujet de négociation : la clause au-delà d'un milliard de dollars de chiffre d'affaires de Mistral 5, face à l'Apache 2.0 de Muse Glimmer, dessine deux modèles économiques (<a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld</a>). Troisièmement, la vérification des résultats produits par les agents — décisions de Codex, conjectures de Claude, preuves Lean — deviendra le principal coût caché de l'IA en entreprise (<a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank">OpenAI</a>).</p></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head"><div class="card-title">🇫🇷 Focus Mistral</div></div>
+<div class="card-body">
+<div class="item"><p>Mistral AI a clôturé l'année par sa sortie la plus commentée depuis deux ans : la préversion de la famille Mistral 5, deux modèles à poids ouverts développés avec Nvidia et publiés d'abord par liens BitTorrent, sous une licence MIT modifiée qui réserve les grands comptes. La semaine mêle démonstration technique, choix de distribution inattendu et garde-fous de licence.</p></div>
+<div class="item">
+<h3><a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano et Flash : deux « NemoChonks » à poids ouverts, préentraînés avec Nvidia</a></h3>
+<div class="meta">Mistral AI • 17/12/2026</div>
+<p>Mistral AI a levé le 17 décembre le voile sur la famille <strong>Mistral 5</strong>, en préversion et sous le surnom de « NemoChonks » : <strong>Nano</strong> (95 milliards de paramètres, 7 milliards actifs), qui tient sur un seul GPU Nvidia Hopper, et <strong>Flash</strong> (422 milliards, 24 milliards actifs). Les deux modèles de mélange d'experts ont été préentraînés avec Nvidia et la Nemotron Coalition. Mistral revendique 40,4 à l'indice Artificial Analysis pour Flash, qui le place au niveau des derniers DeepSeek, GLM et Qwen pour une taille bien plus réduite, et plus de 90 % des charges d'IA couvertes. L'argument sécurité est mis en avant : bonnes performances en cyberdéfense et correction de vulnérabilités, taux de refus des tâches malveillantes présenté comme le plus élevé du marché. Contexte d'un million de jetons. Annonce : <a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral AI, 17/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank">« Il n'y a plus de bonne raison d'utiliser les modèles chinois » : Mistral cible DeepSeek et Kimi</a></h3>
+<div class="meta">TechCrunch / BFM Tech • 17-18/12/2026</div>
+<p>Pour Pierre Stock, vice-président Science de Mistral, Flash est <strong>au niveau de DeepSeek V4.1 Flash</strong> mais encore derrière Kimi K3.1 ; sa taille, sept fois inférieure à celle de Kimi, doit faire la différence sur le coût d'exécution. Nano, lui, est donné au niveau de Claude Haiku 5.5 et dépasserait Inkling 2 Small avec six fois moins de paramètres. La sortie intervient quatre mois seulement après Mistral Flash 4. Les usages cibles diffèrent : Nano pour les traitements à haut volume de jetons comme l'analyse documentaire, Flash pour la finance, l'ingénierie agentique et la cyberdéfense. La démonstration reste partiellement auto-déclarée : les chiffres proviennent pour l'essentiel de l'entreprise et d'Artificial Analysis. Article : <a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank">TechCrunch, 17/12/2026</a> ; reprise : <a href="https://www.bfmtv.com/tech/intelligence-artificielle/il-n-y-a-plus-de-bonne-raison-d-utiliser-les-modeles-chinois-avec-deux-nouveaux-modeles-d-intelligence-artificielle-mistral-veut-rebattre-les-cartes-de-l-ia_AV-202612180687.html" target="_blank">BFM Tech, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">Licence Mistral 5 : un accord séparé au-delà d'un milliard de dollars de chiffre d'affaires</a></h3>
+<div class="meta">InfoWorld • 18/12/2026</div>
+<p>Les cartes de modèles de Flash et Nano précisent que leur licence « Mistral Ecosystem Open-Weight 5 », une MIT modifiée, est gratuite sauf pour les utilisateurs qui « gagnent beaucoup d'argent » avec : l'exploitation d'un service Model-as-a-Service <strong>ou l'usage par une organisation dont le chiffre d'affaires annuel dépasse un milliard de dollars</strong> exige un accord séparé avec Mistral, y compris en auto-hébergement interne. La trajectoire est claire : Mistral 3 était sous Apache 2.0 en décembre 2025, Mistral Large 4 (29 octobre 2026) n'imposait une licence commerciale qu'aux revendeurs hébergés, et Mistral 5 étend la condition aux grands utilisateurs internes. Pour un groupe européen, la question « peut-on exécuter ce modèle chez nous ? » redevient juridique avant d'être technique. Article : <a href="https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html" target="_blank">InfoWorld, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Mistral 5 diffusé d'abord par BitTorrent : 63 Go pour Nano, 258 Go pour Flash</a></h3>
+<div class="meta">Numerama / BFMTV • 17-18/12/2026</div>
+<p>Pas de keynote ni de billet de blog au moment de l'annonce : Mistral a d'abord publié deux liens BitTorrent et une photo d'animal mi-chat mi-poisson, avant de mettre les fiches officielles en ligne sur Hugging Face. Les torrents pèsent environ <strong>63 Go pour Nano</strong> (95,2 milliards de paramètres) et <strong>258 Go pour Flash</strong> (422,1 milliards), selon Numerama. Le choix du pair-à-pair a un sens politique autant que technique : il rend la diffusion indépendante d'une plateforme américaine et met les poids à disposition sans friction. Forbes, le 19 décembre, classe les NemoChonks comme les modèles ouverts les plus forts construits hors de Chine, Flash au troisième rang derrière Kimi et DeepSeek à l'indice Artificial Analysis mais beaucoup plus petit et moins coûteux à exécuter. Article : <a href="https://www.numerama.com/tech/2403697-mistral-publie-deux-nouveaux-modeles-dia-en-torrent-258-go-et-63-go-a-telecharger.html" target="_blank">Numerama, 17/12/2026</a> ; analyse : <a href="https://www.bfmtv.com/tech/intelligence-artificielle/il-n-y-a-plus-de-bonne-raison-d-utiliser-les-modeles-chinois-avec-deux-nouveaux-modeles-d-intelligence-artificielle-mistral-veut-rebattre-les-cartes-de-l-ia_AV-202612180687.html" target="_blank">BFMTV, 18/12/2026</a> ; Forbes, 19/12/2026.</p>
+</div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-java"><div class="card-title">🏢 IA auto-hébergée : Java &amp; Jira</div></div>
+<div class="card-body">
+<div class="item"><p>Quatre entrées cette semaine, toutes directement utiles à un développeur Java qui exploite son propre Jira : Spring AI corrige trois failles dont deux dans les transports MCP, mcp-atlassian voit son CVE SSE publié et documenté, un serveur MCP communautaire dédié à Jira Data Center passe en version 0.46.0, et Ollama importe les NemoChonks de Mistral 5 aux côtés de Muse Glimmer 1.5 pour des agents de code locaux.</p></div>
+<div class="item">
+<h3><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank">Spring AI 2.1.1 et 2.0.4 : trois CVE corrigées, dont deux dans les transports MCP, et le support STDIO</a></h3>
+<div class="meta">Spring Blog • 18/12/2026</div>
+<p>Spring AI 2.1.1 (Spring Boot 4.2.1) et 2.0.4 (Boot 4.1.4) sont sortis le 18 décembre et corrigent <strong>trois CVE</strong> : CVE-2026-59490 (absence de délai d'inactivité et de limite de session dans les starters MCP Streamable HTTP), CVE-2026-59493 (épuisement mémoire à distance par corps de requête non borné sur le transport MCP WebMVC) et CVE-2026-59491 (déni de service de ParagraphPdfDocumentReader sur PDF non fiables). La 2.1.1 ajoute en outre les transports clients <strong>STDIO</strong> pour MCP révision 2026-07-28, monte le SDK MCP Java en 2.2.1, et emporte Bedrock Guardrails et un DecisionModel Gemini. Attention à l'upgrade : les modèles OpenAI par défaut passent à gpt-5.4-mini (gpt-5-mini retiré le 11 décembre) et le SDK Google GenAI 2.x change d'API par défaut. Notes : <a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now" target="_blank">Spring Blog, 18/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.rescana.com/post/mcp-atlassian-cve-2026-152979-sse-flaw-lets-unauthenticated-callers-use-jira-and-confluence-update-now" target="_blank">mcp-atlassian : le CVE-2026-152979 (contournement d'authentification SSE, CVSS 10) est publié</a></h3>
+<div class="meta">Rescana / VulnCheck • 16/12/2026</div>
+<p>Le numéro <strong>CVE-2026-152979</strong> a été attribué le 15 décembre à une faille de mcp-atlassian versions 0.22.0 à 0.23.1 sur le transport SSE : le contrôle d'authentification ne correspond jamais aux points de terminaison SSE, ce qui permet à un appelant non authentifié d'exécuter les outils du serveur. Si `ALLOW_GLOBAL_CRED_FALLBACK` est activé, ces outils lisent, créent et suppriment du contenu Jira et Confluence avec les identifiants de l'opérateur ; au réglage par défaut (désactivé), l'effet se limite à une erreur et à une divulgation d'information. Le correctif est dans la 0.23.1 depuis le 18 août 2026, la version courante est 0.24.10. Un CVE antérieur (CVE-2026-77244, transport HTTP avant 0.22.0) est listé comme exploité. Pour une instance Jira Data Center exposée, l'audit porte sur le transport SSE et le maintien du fallback global désactivé. Article : <a href="https://www.rescana.com/post/mcp-atlassian-cve-2026-152979-sse-flaw-lets-unauthenticated-callers-use-jira-and-confluence-update-now" target="_blank">Rescana, 16/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://www.npmjs.com/package/@atlassian-dc-mcp/jira" target="_blank">@atlassian-dc-mcp/jira 0.46.0 : un serveur MCP communautaire dédié à Jira Data Center</a></h3>
+<div class="meta">npm / Atlassian DC MCP • 19/12/2026</div>
+<p>Le paquet npm <strong>@atlassian-dc-mcp/jira</strong> passe en version 0.46.0 le 19 décembre (0.45.0 le même soir). Il s'agit d'un serveur MCP communautaire, non affilié à Atlassian, qui vise explicitement Jira <strong>Data Center</strong> — là où le serveur MCP distant officiel d'Atlassian reste réservé au Cloud. Le paquet propose une commande `setup` interactive qui stocke le jeton dans le trousseau macOS ou dans un fichier d'environnement en mode 0600, avec des variables surchargeables, et expose recherche JQL, mise à jour de tickets et outils de gestion de versions. Pour une équipe qui branche un agent sur son Jira auto-hébergé sans passer par Rovo, c'est une alternative à mcp-atlassian à évaluer, avec le même risque de privilèges du jeton d'accès. Paquet : <a href="https://www.npmjs.com/package/@atlassian-dc-mcp/jira" target="_blank">npm, 19/12/2026</a>.</p>
+</div>
+<div class="item">
+<h3><a href="https://freedom.tech/posts/2026-12-19-ollama-0-40-25/" target="_blank">Ollama 0.40.25 importe les NemoChonks de Mistral 5 ; Muse Glimmer 1.5 arrive en local</a></h3>
+<div class="meta">Ollama / GitHub • 19/12/2026</div>
+<p>La version <strong>Ollama 0.40.25</strong> du 19 décembre ajoute au moteur MLX l'import de Mistral 5 (« NemoChonk ») avec tronc quantifié, ainsi que le support de <strong>Muse Glimmer 1.5</strong>, et met à jour llama.cpp en b13494 ; la connexion sur Linux sans affichage n'ouvre plus de navigateur. Muse Glimmer 1.5, publié le 18 décembre par Meta sous licence Apache 2.0, est un modèle multimodal dense d'environ 30 milliards de paramètres (checkpoints INT4 et NVFP4) qui revendique une exécution sur un Mac M4/M5 de 32 Go de mémoire ou une GPU de 24 Go, avec un contexte jusqu'à un million de jetons en KV-cache 4 bits et 271 jetons par seconde mesurés sur RTX 5090. Pour un poste de développement Java, la combinaison Ollama + modèle 30B local devient une option crédible pour des agents de code hors ligne, sans envoyer le code chez un fournisseur. Notes : <a href="https://freedom.tech/posts/2026-12-19-ollama-0-40-25/" target="_blank">Ollama 0.40.25, 19/12/2026</a> ; fiche : <a href="https://www.digitaltrends.com/computing/metas-muse-glimmer-1-5-brings-agent-level-ai-to-your-own-hardware/" target="_blank">Digital Trends, 18/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <footer>
+    <p>Généré le lundi 21 décembre 2026 par Hermes (veille IA global). Template moderne inline (dark theme, KPIs, cartes responsive). Fichiers : veille-IA-2026-12-21.md + .html</p>
+    <p>Corpus : 15 articles d'actualité (France 5 / Europe 4 / Monde 6) + 4 articles Focus Mistral + 4 entrées Java &amp; Jira. Fenêtre 16/12 → 21/12/2026. Dates de publication vérifiées sur chaque page source.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+</body></html>
