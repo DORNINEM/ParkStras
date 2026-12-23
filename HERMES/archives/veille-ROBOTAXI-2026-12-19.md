@@ -105,7 +105,7 @@ Le **Département des véhicules à moteur de Californie** examine une demande d
 ### Court terme — jusqu'à janvier 2027
 - La **Commission européenne publie** l'autorisation de la conduite assistée de Tesla en **janvier 2027**, et l'autorité néerlandaise la propage à l'Union ([Le Monde](https://www.lemonde.fr/economie/article/2026/12/15/le-systeme-de-conduite-assistee-de-tesla-devrait-etre-fonctionnel-en-france-en-janvier-2027_6821890_3234.html)).
 - Les essais Tesla en tant que passager, encadrés par un membre de l'équipe au volant, restent proposés en Île-de-France jusqu'au **31 décembre 2026** ([actu.fr](https://actu.fr/ile-de-france/paris_75056/testees-autour-de-l-arc-de-triomphe-a-paris-les-tesla-vont-bientot-pouvoir-rouler-sans-toucher-au-volant_65182243.html)).
-- Des offres de supervision à distance continuent d'être publiées en France : **Technicien ROC** à Nantes (16/12) et **opérateur de supervision de systèmes robotisés** à Lyon (17/12) ([Stage.fr](https://www.stage.fr/job/30658306/technicien-roc-remote-operation-center-nantes-h-f/), [Jobijoba](https://www.jobijoba.com/fr/annonce/54/2851dd9f3af3c784eb2794f146aaa5be)).
+- Des offres de supervision à distance continuent d'être publiées en France : **Technicien ROC** à Nantes (16/12) ([Stage.fr](https://www.stage.fr/job/30658306/technicien-roc-remote-operation-center-nantes-h-f/)).
 
 ### Moyen terme — 2027
 - La France annonce une **doctrine nationale d'homologation des véhicules autonomes** au premier semestre 2027, sous l'égide du CNRV ([Ministère des Transports](https://www.ecologie.gouv.fr/presse/assises-du-vehicule-autonome-philippe-tabarot-presente-aux-acteurs-filiere-priorites-du)).
@@ -120,9 +120,8 @@ Le **Département des véhicules à moteur de Californie** examine une demande d
 ## 📡 Signaux faibles
 
 ### 1. Nouveaux métiers : la supervision à distance se recrute en France
-Deux offres publiées dans la fenêtre documentent le métier qui apparaît en bout de chaîne : un **Technicien ROC (Remote Operation Center)** à Nantes, chargé du suivi en temps réel d'installations et du support des équipes terrain « via des outils de téléopération », et un **opérateur de supervision de systèmes robotisés** pour un parking robotisé de l'aéroport Lyon-Saint-Exupéry, avec un centre de supervision à distance ouvert 7 jours sur 7.
+Une offre publiée dans la fenêtre documente le métier qui apparaît en bout de chaîne : un **Technicien ROC (Remote Operation Center)** à Nantes, chargé du suivi en temps réel d'installations et du support des équipes terrain « via des outils de téléopération ».
 - https://www.stage.fr/job/30658306/technicien-roc-remote-operation-center-nantes-h-f/
-- https://www.jobijoba.com/fr/annonce/54/2851dd9f3af3c784eb2794f146aaa5be
 
 ### 2. La première mesure académique de l'effet robotaxi sur les revenus : −10,9 % à Wuhan
 Une étude publiée dans *Humanities and Social Sciences Communications* (Nature) exploite **206 949 observations quotidiennes** de chauffeurs de taxi de Wuhan et estime une **baisse de 10,9 % du revenu journalier moyen par taxi** dans le district de Jiangxia après l'arrivée d'Apollo Go ; l'enquête associée relève plus d'heures travaillées, plus de stress et davantage d'intentions de changer de métier. L'étude date d'avril 2026 mais sa remise en circulation le 3 décembre en fait le point d'appui chiffré du débat européen en cours.

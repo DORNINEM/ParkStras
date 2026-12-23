@@ -82,6 +82,20 @@
       box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
     .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 </style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
 <style id="veille-toc-css">
 #veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
  padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
@@ -147,21 +161,7 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
   .retour-haut{padding:6px 11px}
 }
 @media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
-</style><style>
-#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
-#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
- text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
- background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
- border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
- animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
-#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
-#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
-#veille-audio-banner .vab-txt b{color:#0e7490;}
-@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
-@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
-@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
-</style>
-</head><body>
+</style></head><body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">5</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🇪🇺 Europe</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-prospective-recherche">🔬 Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 5 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">France</a><a class="vt" href="#zone-europe">Europe</a><a class="vt" href="#zone-monde">Monde</a><a class="vt" href="#zone-prospective-recherche">Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div></div></nav>
 <div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-diabete-2026-12-23.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
 <script id="veille-audio-banner-js">(function(){
   var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
@@ -170,7 +170,7 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
   fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
     if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
   });
-})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">5</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🇪🇺 Europe</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-prospective-recherche">🔬 Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 5 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">France</a><a class="vt" href="#zone-europe">Europe</a><a class="vt" href="#zone-monde">Monde</a><a class="vt" href="#zone-prospective-recherche">Prospective & Recherche</a><a class="vt" href="#zone-recherche-essais-precoces">Recherche & essais précoces</a></div></div></nav>
+})();</script>
 <div class="wrap">
   <header>
     <div>
