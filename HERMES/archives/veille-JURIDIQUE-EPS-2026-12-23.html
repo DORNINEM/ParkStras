@@ -110,10 +110,76 @@
       border:1px solid var(--border);background:var(--panel);color:var(--ink);
       box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
     .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
 </style>
 </head>
 <body>
-<nav class="vt-toc" id="veille-toc"><a class="vt" href="#zone-droit-de-la-s-curit-priv-e">1 · Droit de la sécurité privée</a><a class="vt" href="#zone-r-glementation-de-la-t-l-surveillance">2 · Réglementation de la télésurveillance</a><a class="vt" href="#zone-protection-des-donn-es-caract-re-personnel">3 · Protection des données à caractère personnel</a><a class="vt" href="#zone-intelligence-artificielle">4 · Intelligence artificielle</a><a class="vt" href="#zone-droit-de-la-consommation-et-pratiques-commerciales">5 · Droit de la consommation et pratiques commerciales</a><a class="vt" href="#zone-droit-des-contrats-et-droit-des-obligations">6 · Droit des contrats et droit des obligations</a><a class="vt" href="#zone-droit-des-soci-t-s">7 · Droit des sociétés</a><a class="vt" href="#zone-normes">8 · Normes</a><a class="vt" href="#zone-droit-des-baux-commerciaux">9 · Droit des baux commerciaux</a><a class="vt" href="#zone-droit-de-la-propri-t-intellectuelle">10 · Droit de la propriété intellectuelle</a><a class="vt" href="#zone-droit-europ-en">11 · Droit européen</a><a class="vt" href="#zone-droit-de-l-environnement-rse">12 · Droit de l&#x27;environnement – RSE</a></nav>
+<span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">12</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-droit-de-la-s-curit-priv-e">Droit de la sécurité privée</a><a class="vt" href="#zone-r-glementation-de-la-t-l-surveillance">Réglementation de la télésurveillance</a><a class="vt" href="#zone-protection-des-donn-es-caract-re-personnel">Protection des données à caractère personnel</a><a class="vt" href="#zone-intelligence-artificielle">Intelligence artificielle</a><a class="vt" href="#zone-droit-de-la-consommation-et-pratiques-commerciales">Droit de la consommation et pratiques commerciales</a><a class="vt" href="#zone-droit-des-contrats-et-droit-des-obligations">Droit des contrats et droit des obligations</a><a class="vt" href="#zone-droit-des-soci-t-s">Droit des sociétés</a><a class="vt" href="#zone-normes">Normes</a><a class="vt" href="#zone-droit-des-baux-commerciaux">Droit des baux commerciaux</a><a class="vt" href="#zone-droit-de-la-propri-t-intellectuelle">Droit de la propriété intellectuelle</a><a class="vt" href="#zone-droit-europ-en">Droit européen</a><a class="vt" href="#zone-droit-de-l-environnement-rse">Droit de l&#x27;environnement – RSE</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 12 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-droit-de-la-s-curit-priv-e">Droit de la sécurité privée</a><a class="vt" href="#zone-r-glementation-de-la-t-l-surveillance">Réglementation de la télésurveillance</a><a class="vt" href="#zone-protection-des-donn-es-caract-re-personnel">Protection des données à caractère personnel</a><a class="vt" href="#zone-intelligence-artificielle">Intelligence artificielle</a><a class="vt" href="#zone-droit-de-la-consommation-et-pratiques-commerciales">Droit de la consommation et pratiques commerciales</a><a class="vt" href="#zone-droit-des-contrats-et-droit-des-obligations">Droit des contrats et droit des obligations</a><a class="vt" href="#zone-droit-des-soci-t-s">Droit des sociétés</a><a class="vt" href="#zone-normes">Normes</a><a class="vt" href="#zone-droit-des-baux-commerciaux">Droit des baux commerciaux</a><a class="vt" href="#zone-droit-de-la-propri-t-intellectuelle">Droit de la propriété intellectuelle</a><a class="vt" href="#zone-droit-europ-en">Droit européen</a><a class="vt" href="#zone-droit-de-l-environnement-rse">Droit de l&#x27;environnement – RSE</a></div></div></nav>
 <div id="veille-audio-banner"><a class="vab-link" href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-EPS-2026-12-23.ogg" aria-label="Écouter le résumé vocal de cette veille"><span class="vab-ico" aria-hidden="true">🔊</span><span class="vab-txt"><b>Résumé vocal rapide</b> — écoute</span></a></div>
 <div class="wrap">
   <header>
@@ -141,202 +207,608 @@
   <div class="synthese"><b>Synthèse :</b> Première édition de la Veille Juridique EPS, commandée par le service juridique : 12 thématiques, 19 entrées sur la fenêtre du 23 novembre au 23 décembre 2026. Les temps forts : la concertation Beauvau de la sécurité privée (restitution en mars 2027), la mise en demeure publique de la DGFiP par la CNIL, la sanction de 5 M€ pour des mots de passe clients en clair, l'échéance de l'AI Act du 2 décembre 2026 et le report du haut risque par l'omnibus numérique, l'échéance CRA du 11 décembre 2026, la réforme du bail commercial (loi du 26 mai 2026) et l'édition mars 2026 du référentiel APSAD R31.</div>
   <div class="synthese" style="opacity:.85"><b>Fenêtre couverte</b> : 23 novembre – 23 décembre 2026. 0 à 3 entrées par thématique ; aucune thématique n'est gonflée pour remplir un quota.</div>
 
-    <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-EPS-2026-12-23-1.png" alt="Balance de la justice en filaire lumineux sur fond sombre" loading="lazy"><figcaption>⚖️ La veille juridique EPS : 12 thématiques (illustration)</figcaption></figure>
-<h2 class="section-title" id="zone-droit-de-la-s-curit-priv-e">1 · Droit de la sécurité privée</h2>
+  <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-EPS-2026-12-23-1.png" alt="Balance de la justice en filaire lumineux sur fond sombre" loading="lazy"><figcaption>⚖️ La veille juridique EPS : 12 thématiques (illustration)</figcaption></figure>
+  <h2 class="section-title" id="zone-droit-de-la-s-curit-priv-e">1 · Droit de la sécurité privée<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.interieur.gouv.fr/actualites/grands-dossiers/beauvau-de-securite-privee" target="_blank" rel="noopener">Beauvau de la sécurité privée : lancement à Rennes le 14 décembre 2026, restitution prévue en mars 2027</a></h3>
-        <div class="meta">Ministère de l&#x27;Intérieur — 14 décembre 2026 · <b>doctrine (concertation publique)</b></div>
-        <p><b>Résumé :</b> Le ministre délégué chargé de la sécurité privée a ouvert le 14 décembre 2026 à Rennes une concertation structurée autour du continuum de sécurité, de l&#x27;exemplarité, de l&#x27;attractivité et des missions du secteur. Les conclusions sont attendues en mars 2027. Plus de 300 000 personnes sont habilitées par le CNAPS.</p>
-        <p><b>Pourquoi c'est pertinent :</b> les conclusions de mars 2027 fixeront probablement de nouvelles obligations (formation, déontologie, sous-traitance) pour un acteur de la télésurveillance de plus de 1 000 salariés.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.83-629.fr/cnaps-remi-bastille-nouveau-directeur/" target="_blank" rel="noopener">CNAPS : Rémi Bastille nommé directeur par décret du 9 décembre 2026</a></h3>
-        <div class="meta">83-629.fr (lettre d&#x27;information sécurité privée) — 9 décembre 2026 · <b>décret</b></div>
-        <p><b>Résumé :</b> Un décret du 9 décembre 2026 nomme Rémi Bastille directeur du CNAPS à compter du 28 décembre 2026, pour un mandat de trois ans. Il prend la tête de l&#x27;autorité de contrôle après 224 jours d&#x27;intérim, en pleine concertation Beauvau.</p>
-        <p><b>Pourquoi c'est pertinent :</b> l&#x27;autorité qui délivre et contrôle les autorisations d&#x27;exercer et les cartes professionnelles change de direction à un moment charnière.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.interieur.gouv.fr/actualites/grands-dossiers/beauvau-de-securite-privee" target="_blank" rel="noopener">Beauvau de la sécurité privée : lancement à Rennes le 14 décembre 2026, restitution prévue en mars 2027</a></h3>
+      <div class="meta">Ministère de l&#x27;Intérieur — 14 décembre 2026 · <b>doctrine (concertation publique)</b></div>
+      <p><b>Résumé :</b> Le ministre délégué chargé de la sécurité privée a ouvert le 14 décembre 2026 à Rennes une concertation structurée autour du continuum de sécurité, de l&#x27;exemplarité, de l&#x27;attractivité et des missions du secteur. Les conclusions sont attendues en mars 2027. Plus de 300 000 personnes sont habilitées par le CNAPS.</p>
+      <p><b>Pourquoi c'est pertinent :</b> les conclusions de mars 2027 fixeront probablement de nouvelles obligations (formation, déontologie, sous-traitance) pour un acteur de la télésurveillance de plus de 1 000 salariés.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://www.83-629.fr/cnaps-remi-bastille-nouveau-directeur/" target="_blank" rel="noopener">CNAPS : Rémi Bastille nommé directeur par décret du 9 décembre 2026</a></h3>
+      <div class="meta">83-629.fr (lettre d&#x27;information sécurité privée) — 9 décembre 2026 · <b>décret</b></div>
+      <p><b>Résumé :</b> Un décret du 9 décembre 2026 nomme Rémi Bastille directeur du CNAPS à compter du 28 décembre 2026, pour un mandat de trois ans. Il prend la tête de l&#x27;autorité de contrôle après 224 jours d&#x27;intérim, en pleine concertation Beauvau.</p>
+      <p><b>Pourquoi c'est pertinent :</b> l&#x27;autorité qui délivre et contrôle les autorisations d&#x27;exercer et les cartes professionnelles change de direction à un moment charnière.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-r-glementation-de-la-t-l-surveillance">2 · Réglementation de la télésurveillance</h2>
+  <h2 class="section-title" id="zone-r-glementation-de-la-t-l-surveillance">2 · Réglementation de la télésurveillance<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://cnaps.interieur.gouv.fr/Actualites/Securite-privee-ce-qui-change-a-la-rentree-2026" target="_blank" rel="noopener">Sécurité privée : ce qui change à la rentrée 2026 (CNAPS)</a></h3>
-        <div class="meta">CNAPS — 16 septembre 2026 · <b>doctrine (panorama réglementaire)</b></div>
-        <p><b>Résumé :</b> Le CNAPS récapitule les évolutions récentes : pérennisation de la carte professionnelle « surveillance de grands événements », inspection visuelle des véhicules élargie par la loi RIPOST, expérimentation des caméras individuelles des agents, cumul de l&#x27;activité cynophile armée et neutralisation des drones.</p>
-        <p><b>Pourquoi c'est pertinent :</b> plusieurs de ces mesures touchent la carte professionnelle, les conditions d&#x27;intervention et donc l&#x27;organisation des prestations de surveillance et de télésurveillance.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053176690" target="_blank" rel="noopener">Téléservice CNAPS Dracar Ultimate : déclarer ses agents et contrôler leurs cartes est obligatoire depuis le 1er octobre 2026</a></h3>
-        <div class="meta">Légifrance — décret n° 2025-1344 du 26 décembre 2025 (rappel de cadre) · <b>décret</b></div>
-        <p><b>Résumé :</b> Depuis le 1er octobre 2026, les entreprises de sécurité privée doivent disposer d&#x27;un compte individualisé sur Dracar Ultimate, déclarer nominativement leurs salariés et vérifier régulièrement la validité des cartes professionnelles.</p>
-        <p><b>Pourquoi c'est pertinent :</b> une obligation de contrôle continu des habilitations qui engage la responsabilité de l&#x27;employeur et du donneur d&#x27;ordre.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://cnaps.interieur.gouv.fr/Actualites/Securite-privee-ce-qui-change-a-la-rentree-2026" target="_blank" rel="noopener">Sécurité privée : ce qui change à la rentrée 2026 (CNAPS)</a></h3>
+      <div class="meta">CNAPS — 16 septembre 2026 · <b>doctrine (panorama réglementaire)</b></div>
+      <p><b>Résumé :</b> Le CNAPS récapitule les évolutions récentes : pérennisation de la carte professionnelle « surveillance de grands événements », inspection visuelle des véhicules élargie par la loi RIPOST, expérimentation des caméras individuelles des agents, cumul de l&#x27;activité cynophile armée et neutralisation des drones.</p>
+      <p><b>Pourquoi c'est pertinent :</b> plusieurs de ces mesures touchent la carte professionnelle, les conditions d&#x27;intervention et donc l&#x27;organisation des prestations de surveillance et de télésurveillance.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053176690" target="_blank" rel="noopener">Téléservice CNAPS Dracar Ultimate : déclarer ses agents et contrôler leurs cartes est obligatoire depuis le 1er octobre 2026</a></h3>
+      <div class="meta">Légifrance — décret n° 2025-1344 du 26 décembre 2025 (rappel de cadre) · <b>décret</b></div>
+      <p><b>Résumé :</b> Depuis le 1er octobre 2026, les entreprises de sécurité privée doivent disposer d&#x27;un compte individualisé sur Dracar Ultimate, déclarer nominativement leurs salariés et vérifier régulièrement la validité des cartes professionnelles.</p>
+      <p><b>Pourquoi c'est pertinent :</b> une obligation de contrôle continu des habilitations qui engage la responsabilité de l&#x27;employeur et du donneur d&#x27;ordre.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-protection-des-donn-es-caract-re-personnel">3 · Protection des données à caractère personnel</h2>
+  <h2 class="section-title" id="zone-protection-des-donn-es-caract-re-personnel">3 · Protection des données à caractère personnel<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://cnil.fr/fr/mise-en-demeure-dgfip" target="_blank" rel="noopener">Cybersécurité : la CNIL met en demeure la DGFiP après le vol de données fiscales et cadastrales</a></h3>
-        <div class="meta">CNIL — décision MED-2026-199 du 26 novembre 2026, rendue publique le 10 décembre 2026 · <b>doctrine (décision administrative)</b></div>
-        <p><b>Résumé :</b> Après les violations de données du service des impôts et du cadastre, la CNIL met publiquement en demeure le ministère de l&#x27;Action et des comptes publics d&#x27;assurer la sécurité de ses fichiers. La loi Informatique et Libertés exclut l&#x27;amende pour ces traitements de l&#x27;État, mais la mise en demeure reste publiable et contestable.</p>
-        <p><b>Pourquoi c'est pertinent :</b> rappelle que la publication d&#x27;une mise en demeure est un risque de réputation, y compris sans amende — raisonnement transposable aux traitements clients d&#x27;une entreprise de télésurveillance.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros" target="_blank" rel="noopener">Conservation des mots de passe clients en clair : la CNIL prononce une sanction de 5 millions d&#x27;euros</a></h3>
-        <div class="meta">CNIL — délibération SAN-2026-016 du 12 novembre 2026, publiée le 18 novembre 2026 · <b>doctrine (sanction administrative)</b></div>
-        <p><b>Résumé :</b> La CNIL sanctionne une société à hauteur de 5 millions d&#x27;euros pour l&#x27;insuffisance des mesures de sécurité (mots de passe clients stockés en clair, accès partagés) et une durée excessive de conservation des données clients.</p>
-        <p><b>Pourquoi c'est pertinent :</b> c&#x27;est le coefficient de gravité appliqué aux manquements d&#x27;hygiène numérique — exactement les points audités chez un opérateur de télésurveillance qui héberge des données clients.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://cnil.fr/fr/mise-en-demeure-dgfip" target="_blank" rel="noopener">Cybersécurité : la CNIL met en demeure la DGFiP après le vol de données fiscales et cadastrales</a></h3>
+      <div class="meta">CNIL — décision MED-2026-199 du 26 novembre 2026, rendue publique le 10 décembre 2026 · <b>doctrine (décision administrative)</b></div>
+      <p><b>Résumé :</b> Après les violations de données du service des impôts et du cadastre, la CNIL met publiquement en demeure le ministère de l&#x27;Action et des comptes publics d&#x27;assurer la sécurité de ses fichiers. La loi Informatique et Libertés exclut l&#x27;amende pour ces traitements de l&#x27;État, mais la mise en demeure reste publiable et contestable.</p>
+      <p><b>Pourquoi c'est pertinent :</b> rappelle que la publication d&#x27;une mise en demeure est un risque de réputation, y compris sans amende — raisonnement transposable aux traitements clients d&#x27;une entreprise de télésurveillance.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://cnil.fr/fr/conservation-des-mots-de-passe-sanction-5-millions-deuros" target="_blank" rel="noopener">Conservation des mots de passe clients en clair : la CNIL prononce une sanction de 5 millions d&#x27;euros</a></h3>
+      <div class="meta">CNIL — délibération SAN-2026-016 du 12 novembre 2026, publiée le 18 novembre 2026 · <b>doctrine (sanction administrative)</b></div>
+      <p><b>Résumé :</b> La CNIL sanctionne une société à hauteur de 5 millions d&#x27;euros pour l&#x27;insuffisance des mesures de sécurité (mots de passe clients stockés en clair, accès partagés) et une durée excessive de conservation des données clients.</p>
+      <p><b>Pourquoi c'est pertinent :</b> c&#x27;est le coefficient de gravité appliqué aux manquements d&#x27;hygiène numérique — exactement les points audités chez un opérateur de télésurveillance qui héberge des données clients.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-intelligence-artificielle">4 · Intelligence artificielle</h2>
+  <h2 class="section-title" id="zone-intelligence-artificielle">4 · Intelligence artificielle<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.actu.ai/ai-act-calendrier-application-reglement-europeen-ia-dates-80270.html" target="_blank" rel="noopener">AI Act : ce qui s&#x27;applique depuis le 2 décembre 2026 et le report du haut risque par l&#x27;omnibus numérique</a></h3>
-        <div class="meta">actu.ai — calendrier du règlement (UE) 2024/1689, état de décembre 2026 · <b>règlement</b></div>
-        <p><b>Résumé :</b> Depuis le 2 décembre 2026 s&#x27;appliquent deux nouvelles interdictions de l&#x27;article 5 (contenus intimes réalistes sans consentement, contenus pédocriminels) et prend fin le délai de grâce de l&#x27;obligation de marquage des contenus générés par IA (article 50 §2). Le règlement (UE) 2026/1744 (omnibus numérique) décale les obligations « haut risque » au 2 décembre 2027 (annexe III) et au 2 août 2028 (annexe I).</p>
-        <p><b>Pourquoi c'est pertinent :</b> tout système d&#x27;analyse vidéo ou de levée de doute assisté par IA doit être reclassé au regard du nouveau calendrier.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.actu.ai/ai-act-calendrier-application-reglement-europeen-ia-dates-80270.html" target="_blank" rel="noopener">AI Act : ce qui s&#x27;applique depuis le 2 décembre 2026 et le report du haut risque par l&#x27;omnibus numérique</a></h3>
+      <div class="meta">actu.ai — calendrier du règlement (UE) 2024/1689, état de décembre 2026 · <b>règlement</b></div>
+      <p><b>Résumé :</b> Depuis le 2 décembre 2026 s&#x27;appliquent deux nouvelles interdictions de l&#x27;article 5 (contenus intimes réalistes sans consentement, contenus pédocriminels) et prend fin le délai de grâce de l&#x27;obligation de marquage des contenus générés par IA (article 50 §2). Le règlement (UE) 2026/1744 (omnibus numérique) décale les obligations « haut risque » au 2 décembre 2027 (annexe III) et au 2 août 2028 (annexe I).</p>
+      <p><b>Pourquoi c'est pertinent :</b> tout système d&#x27;analyse vidéo ou de levée de doute assisté par IA doit être reclassé au regard du nouveau calendrier.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-de-la-consommation-et-pratiques-commerciales">5 · Droit de la consommation et pratiques commerciales</h2>
+  <h2 class="section-title" id="zone-droit-de-la-consommation-et-pratiques-commerciales">5 · Droit de la consommation et pratiques commerciales<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-regles-du-demarchage-telephonique-simposant-aux-e" target="_blank" rel="noopener">Démarchage téléphonique : consentement préalable obligatoire depuis le 11 août 2026</a></h3>
-        <div class="meta">DGCCRF — fiche pratique à jour · <b>loi (loi du 30 juin 2025) + doctrine DGCCRF</b></div>
-        <p><b>Résumé :</b> Depuis le 11 août 2026, un professionnel ne peut plus appeler un consommateur sans son accord préalable. Les sanctions peuvent atteindre 75 000 € pour une personne physique et 375 000 € pour une personne morale, avec suspension d&#x27;activité possible.</p>
-        <p><b>Pourquoi c'est pertinent :</b> la prospection téléphonique d&#x27;abonnements de télésurveillance est directement concernée, y compris pour les contrats signés à distance.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions" target="_blank" rel="noopener">Délais de paiement : 13 amendes DGCCRF publiées le 23 décembre 2026 pour 1,3 million d&#x27;euros</a></h3>
-        <div class="meta">DGCCRF — publications du 23 décembre 2026 · <b>doctrine (sanctions administratives)</b></div>
-        <p><b>Résumé :</b> La DGCCRF a publié treize avis de sanction pour retards de paiement, pour un total de 1 316 000 €, dont Colas Mayotte (314 000 €) et SEMSAMAR (236 000 €). Ces amendes relèvent de l&#x27;article L. 441-10 du code de commerce.</p>
-        <p><b>Pourquoi c'est pertinent :</b> le respect des délais de paiement de ses propres fournisseurs et sous-traitants est un risque sanctionné indépendamment du droit de la consommation.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/les-regles-du-demarchage-telephonique-simposant-aux-e" target="_blank" rel="noopener">Démarchage téléphonique : consentement préalable obligatoire depuis le 11 août 2026</a></h3>
+      <div class="meta">DGCCRF — fiche pratique à jour · <b>loi (loi du 30 juin 2025) + doctrine DGCCRF</b></div>
+      <p><b>Résumé :</b> Depuis le 11 août 2026, un professionnel ne peut plus appeler un consommateur sans son accord préalable. Les sanctions peuvent atteindre 75 000 € pour une personne physique et 375 000 € pour une personne morale, avec suspension d&#x27;activité possible.</p>
+      <p><b>Pourquoi c'est pertinent :</b> la prospection téléphonique d&#x27;abonnements de télésurveillance est directement concernée, y compris pour les contrats signés à distance.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/injonctions-et-sanctions" target="_blank" rel="noopener">Délais de paiement : 13 amendes DGCCRF publiées le 23 décembre 2026 pour 1,3 million d&#x27;euros</a></h3>
+      <div class="meta">DGCCRF — publications du 23 décembre 2026 · <b>doctrine (sanctions administratives)</b></div>
+      <p><b>Résumé :</b> La DGCCRF a publié treize avis de sanction pour retards de paiement, pour un total de 1 316 000 €, dont Colas Mayotte (314 000 €) et SEMSAMAR (236 000 €). Ces amendes relèvent de l&#x27;article L. 441-10 du code de commerce.</p>
+      <p><b>Pourquoi c'est pertinent :</b> le respect des délais de paiement de ses propres fournisseurs et sous-traitants est un risque sanctionné indépendamment du droit de la consommation.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-des-contrats-et-droit-des-obligations">6 · Droit des contrats et droit des obligations</h2>
+  <h2 class="section-title" id="zone-droit-des-contrats-et-droit-des-obligations">6 · Droit des contrats et droit des obligations<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.lemag-juridique.com/articles/obligation-responsabilites-resiliation-unilaterale-contrat-duree-determinee-clause-est-pas-potestative-12342.htmrminee-clause-est-pas-potestative-12342.htm" target="_blank" rel="noopener">Résiliation unilatérale d&#x27;un contrat à durée déterminée : la clause n&#x27;est pas potestative (Cass. com., 9 décembre 2026, n° 24-18.179)</a></h3>
-        <div class="meta">Le Mag Juridique — arrêt du 9 décembre 2026, publié au Bulletin · <b>arrêt</b></div>
-        <p><b>Résumé :</b> La Cour de cassation rejette le pourvoi contre une clause permettant à l&#x27;une des parties de résilier à tout moment un contrat à durée déterminée. La faculté de résiliation unilatérale n&#x27;est pas, en elle-même, potestative.</p>
-        <p><b>Pourquoi c'est pertinent :</b> les contrats d&#x27;abonnement et de mise à disposition de matériel à durée déterminée doivent être relus sur ce point — la clause est valable, mais son libellé conditionne la sécurité juridique.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://kohenavocats.fr/en/2026/12/08/contract-foreign-governing-law-french-court-prove-foreign-law-4-december" target="_blank" rel="noopener">Droit étranger applicable au contrat : l&#x27;Assemblée plénière précise la charge de la preuve (4 décembre 2026, n° 21-21.615)</a></h3>
-        <div class="meta">Kohen Avocats — arrêt de l&#x27;Assemblée plénière du 4 décembre 2026 · <b>arrêt</b></div>
-        <p><b>Résumé :</b> L&#x27;Assemblée plénière de la Cour de cassation précise qui supporte la charge de la preuve du contenu du droit étranger désigné par une clause de choix de loi dans un contrat.</p>
-        <p><b>Pourquoi c'est pertinent :</b> utile pour les contrats internationaux (équipements, prestataires, hébergement de données) comportant une clause de droit applicable.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.lemag-juridique.com/articles/obligation-responsabilites-resiliation-unilaterale-contrat-duree-determinee-clause-est-pas-potestative-12342.htm" target="_blank" rel="noopener">Résiliation unilatérale d&#x27;un contrat à durée déterminée : la clause n&#x27;est pas potestative (Cass. com., 9 décembre 2026, n° 24-18.179)</a></h3>
+      <div class="meta">Le Mag Juridique — arrêt du 9 décembre 2026, publié au Bulletin · <b>arrêt</b></div>
+      <p><b>Résumé :</b> La Cour de cassation rejette le pourvoi contre une clause permettant à l&#x27;une des parties de résilier à tout moment un contrat à durée déterminée. La faculté de résiliation unilatérale n&#x27;est pas, en elle-même, potestative.</p>
+      <p><b>Pourquoi c'est pertinent :</b> les contrats d&#x27;abonnement et de mise à disposition de matériel à durée déterminée doivent être relus sur ce point — la clause est valable, mais son libellé conditionne la sécurité juridique.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://kohenavocats.fr/en/2026/12/08/contract-foreign-governing-law-french-court-prove-foreign-law-4-december" target="_blank" rel="noopener">Droit étranger applicable au contrat : l&#x27;Assemblée plénière précise la charge de la preuve (4 décembre 2026, n° 21-21.615)</a></h3>
+      <div class="meta">Kohen Avocats — arrêt de l&#x27;Assemblée plénière du 4 décembre 2026 · <b>arrêt</b></div>
+      <p><b>Résumé :</b> L&#x27;Assemblée plénière de la Cour de cassation précise qui supporte la charge de la preuve du contenu du droit étranger désigné par une clause de choix de loi dans un contrat.</p>
+      <p><b>Pourquoi c'est pertinent :</b> utile pour les contrats internationaux (équipements, prestataires, hébergement de données) comportant une clause de droit applicable.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-des-soci-t-s">7 · Droit des sociétés</h2>
+  <h2 class="section-title" id="zone-droit-des-soci-t-s">7 · Droit des sociétés<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://horizon-63.cerfrance.fr/actualites/l-article-1865-1-du-code-civil-s-applique-aux-dons-de-droits-sociaux-selon-le-garde-des-sceaux-garde-des-sceaux" target="_blank" rel="noopener">L&#x27;article 1865-1 du Code civil s&#x27;applique aux dons de droits sociaux (position du garde des Sceaux du 22 décembre 2026)</a></h3>
-        <div class="meta">Cerfrance — 22 décembre 2026 · <b>doctrine (réponse ministérielle)</b></div>
-        <p><b>Résumé :</b> Selon la position du garde des Sceaux publiée le 22 décembre 2026, le formalisme de la loi n° 2026-534 du 25 juin 2026 s&#x27;applique aussi aux donations de parts ou d&#x27;actions de sociétés.</p>
-        <p><b>Pourquoi c'est pertinent :</b> tout projet de transmission ou de donation de titres (gouvernance SA/SAS) devra respecter ce formalisme renforcé.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.eubelius.com/fr/nouvelles/la-transposition-belge-de-la-directive-women-on-boards-a-ete-adoptee" target="_blank" rel="noopener">Belgique : loi de transposition de la directive « Women on Boards » adoptée le 19 novembre 2026</a></h3>
-        <div class="meta">Eubelius — 24 novembre 2026 · <b>loi</b></div>
-        <p><b>Résumé :</b> La Chambre des représentants belge a adopté le 19 novembre 2026 la loi transposant la directive (UE) 2022/2381 : obligation d&#x27;un quota d&#x27;un tiers de chaque sexe dans les organes d&#x27;administration des sociétés cotées. L&#x27;entrée en vigueur est précisée par le texte.</p>
-        <p><b>Pourquoi c'est pertinent :</b> pour les filiales ou partenaires belges, la composition des conseils d&#x27;administration devient une exigence légale à documenter.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://horizon-63.cerfrance.fr/actualites/l-article-1865-1-du-code-civil-s-applique-aux-dons-de-droits-sociaux-selon-le-garde-des-sceaux" target="_blank" rel="noopener">L&#x27;article 1865-1 du Code civil s&#x27;applique aux dons de droits sociaux (position du garde des Sceaux du 22 décembre 2026)</a></h3>
+      <div class="meta">Cerfrance — 22 décembre 2026 · <b>doctrine (réponse ministérielle)</b></div>
+      <p><b>Résumé :</b> Selon la position du garde des Sceaux publiée le 22 décembre 2026, le formalisme de la loi n° 2026-534 du 25 juin 2026 s&#x27;applique aussi aux donations de parts ou d&#x27;actions de sociétés.</p>
+      <p><b>Pourquoi c'est pertinent :</b> tout projet de transmission ou de donation de titres (gouvernance SA/SAS) devra respecter ce formalisme renforcé.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://www.eubelius.com/fr/nouvelles/la-transposition-belge-de-la-directive-women-on-boards-a-ete-adoptee" target="_blank" rel="noopener">Belgique : loi de transposition de la directive « Women on Boards » adoptée le 19 novembre 2026</a></h3>
+      <div class="meta">Eubelius — 24 novembre 2026 · <b>loi</b></div>
+      <p><b>Résumé :</b> La Chambre des représentants belge a adopté le 19 novembre 2026 la loi transposant la directive (UE) 2022/2381 : obligation d&#x27;un quota d&#x27;un tiers de chaque sexe dans les organes d&#x27;administration des sociétés cotées. L&#x27;entrée en vigueur est précisée par le texte.</p>
+      <p><b>Pourquoi c'est pertinent :</b> pour les filiales ou partenaires belges, la composition des conseils d&#x27;administration devient une exigence légale à documenter.</p>
+    </div>
   </div>
-    <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-EPS-2026-12-23-2.png" alt="Réseau de noeuds formant un bouclier sur une carte de France filaire" loading="lazy"><figcaption>🛡️ Conformité, normes et droit européen (illustration)</figcaption></figure>
-<h2 class="section-title" id="zone-normes">8 · Normes</h2>
+  <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-EPS-2026-12-23-2.png" alt="Réseau de noeuds formant un bouclier sur une carte de France filaire" loading="lazy"><figcaption>🛡️ Conformité, normes et droit européen (illustration)</figcaption></figure>
+  <h2 class="section-title" id="zone-normes">8 · Normes<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://cybel.cnpp.com/livre-referentiel-apsad-r31-telesurveillance-2026" target="_blank" rel="noopener">APSAD R31 Télésurveillance — édition mars 2026 (nouveaux niveaux P3 maillé, cybersécurité)</a></h3>
-        <div class="meta">CNPP Éditions — édition mars 2026 (92 p.), présentée aussi par le GPMSE · <b>doctrine (référentiel de certification)</b></div>
-        <p><b>Résumé :</b> L&#x27;édition mars 2026 du référentiel APSAD R31 Télésurveillance supprime le type P2, introduit le niveau P3 maillé et renforce les exigences en cybersécurité, cloud et continuité d&#x27;activité. Elle remplace l&#x27;édition de 2017.</p>
-        <p><b>Pourquoi c'est pertinent :</b> c&#x27;est le référentiel qui conditionne la certification des centres de télésurveillance et les exigences des donneurs d&#x27;ordre et des assureurs.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://cybel.cnpp.com/livre-referentiel-apsad-r31-telesurveillance-2026" target="_blank" rel="noopener">APSAD R31 Télésurveillance — édition mars 2026 (nouveaux niveaux P3 maillé, cybersécurité)</a></h3>
+      <div class="meta">CNPP Éditions — édition mars 2026 (92 p.), présentée aussi par le GPMSE · <b>doctrine (référentiel de certification)</b></div>
+      <p><b>Résumé :</b> L&#x27;édition mars 2026 du référentiel APSAD R31 Télésurveillance supprime le type P2, introduit le niveau P3 maillé et renforce les exigences en cybersécurité, cloud et continuité d&#x27;activité. Elle remplace l&#x27;édition de 2017.</p>
+      <p><b>Pourquoi c'est pertinent :</b> c&#x27;est le référentiel qui conditionne la certification des centres de télésurveillance et les exigences des donneurs d&#x27;ordre et des assureurs.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-des-baux-commerciaux">9 · Droit des baux commerciaux</h2>
+  <h2 class="section-title" id="zone-droit-des-baux-commerciaux">9 · Droit des baux commerciaux<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054131669" target="_blank" rel="noopener">Loyer commercial : mensualisation à la demande du preneur et plafond du dépôt de garantie (loi du 26 mai 2026, art. 62)</a></h3>
-        <div class="meta">Légifrance — loi n° 2026-403 du 26 mai 2026, article 62 (entrée en vigueur le 28 mai 2026) · <b>loi</b></div>
-        <p><b>Résumé :</b> L&#x27;article 62 crée l&#x27;article L. 145-32-1 du code de commerce : le preneur à jour de ses loyers peut imposer le paiement mensuel, sans avenant. La loi plafonne aussi le dépôt de garantie et encadre le délai de restitution et les clauses d&#x27;indexation.</p>
-        <p><b>Pourquoi c'est pertinent :</b> pour les agences et locaux techniques loués, la mensualisation s&#x27;impose au bailleur ; les baux en cours doivent être revus.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054131669" target="_blank" rel="noopener">Loyer commercial : mensualisation à la demande du preneur et plafond du dépôt de garantie (loi du 26 mai 2026, art. 62)</a></h3>
+      <div class="meta">Légifrance — loi n° 2026-403 du 26 mai 2026, article 62 (entrée en vigueur le 28 mai 2026) · <b>loi</b></div>
+      <p><b>Résumé :</b> L&#x27;article 62 crée l&#x27;article L. 145-32-1 du code de commerce : le preneur à jour de ses loyers peut imposer le paiement mensuel, sans avenant. La loi plafonne aussi le dépôt de garantie et encadre le délai de restitution et les clauses d&#x27;indexation.</p>
+      <p><b>Pourquoi c'est pertinent :</b> pour les agences et locaux techniques loués, la mensualisation s&#x27;impose au bailleur ; les baux en cours doivent être revus.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-de-la-propri-t-intellectuelle">10 · Droit de la propriété intellectuelle</h2>
+  <h2 class="section-title" id="zone-droit-de-la-propri-t-intellectuelle">10 · Droit de la propriété intellectuelle<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://refrance.fr/inpi-stephanie-schaer-direction-generale/" target="_blank" rel="noopener">INPI : Stéphanie Schaer nommée directrice générale (Conseil des ministres du 9 décembre 2026)</a></h3>
-        <div class="meta">Refrance — 9 décembre 2026 · <b>décret (nomination)</b></div>
-        <p><b>Résumé :</b> Le Conseil des ministres du 9 décembre 2026 a nommé Stéphanie Schaer à la direction générale de l&#x27;INPI, l&#x27;Institut qui instruit brevets, marques, dessins et modèles.</p>
-        <p><b>Pourquoi c'est pertinent :</b> le pilotage de l&#x27;INPI change alors que les procédures de marques et de dessins et modèles conditionnent la protection des offres et des marques.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://refrance.fr/inpi-stephanie-schaer-direction-generale/" target="_blank" rel="noopener">INPI : Stéphanie Schaer nommée directrice générale (Conseil des ministres du 9 décembre 2026)</a></h3>
+      <div class="meta">Refrance — 9 décembre 2026 · <b>décret (nomination)</b></div>
+      <p><b>Résumé :</b> Le Conseil des ministres du 9 décembre 2026 a nommé Stéphanie Schaer à la direction générale de l&#x27;INPI, l&#x27;Institut qui instruit brevets, marques, dessins et modèles.</p>
+      <p><b>Pourquoi c'est pertinent :</b> le pilotage de l&#x27;INPI change alors que les procédures de marques et de dessins et modèles conditionnent la protection des offres et des marques.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-europ-en">11 · Droit européen</h2>
+  <h2 class="section-title" id="zone-droit-europ-en">11 · Droit européen<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.cyberresilienceact.eu/state-of-play.html" target="_blank" rel="noopener">Cyber Resilience Act : échéance des organismes notifiés au 11 décembre 2026, application complète le 11 décembre 2027</a></h3>
-        <div class="meta">cyberresilienceact.eu — état d&#x27;avancement, décembre 2026 · <b>règlement</b></div>
-        <p><b>Résumé :</b> Le 11 décembre 2026 marquait la date butoir de l&#x27;article 35 §2 pour que les États membres disposent d&#x27;organismes notifiés en nombre suffisant. Les obligations de signalement s&#x27;appliquent depuis le 11 septembre 2026 ; les exigences essentielles et le marquage CE s&#x27;appliqueront au 11 décembre 2027.</p>
-        <p><b>Pourquoi c'est pertinent :</b> les centrales, détecteurs et logiciels de télésurveillance sont des produits avec éléments numériques : la mise sur le marché européenne bascule dans le champ du CRA.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.cyberresilienceact.eu/state-of-play.html" target="_blank" rel="noopener">Cyber Resilience Act : échéance des organismes notifiés au 11 décembre 2026, application complète le 11 décembre 2027</a></h3>
+      <div class="meta">cyberresilienceact.eu — état d&#x27;avancement, décembre 2026 · <b>règlement</b></div>
+      <p><b>Résumé :</b> Le 11 décembre 2026 marquait la date butoir de l&#x27;article 35 §2 pour que les États membres disposent d&#x27;organismes notifiés en nombre suffisant. Les obligations de signalement s&#x27;appliquent depuis le 11 septembre 2026 ; les exigences essentielles et le marquage CE s&#x27;appliqueront au 11 décembre 2027.</p>
+      <p><b>Pourquoi c'est pertinent :</b> les centrales, détecteurs et logiciels de télésurveillance sont des produits avec éléments numériques : la mise sur le marché européenne bascule dans le champ du CRA.</p>
+    </div>
   </div>
-  <h2 class="section-title" id="zone-droit-de-l-environnement-rse">12 · Droit de l&#x27;environnement – RSE</h2>
+  <h2 class="section-title" id="zone-droit-de-l-environnement-rse">12 · Droit de l&#x27;environnement – RSE<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
   <div class="grid">
-    <div class="card"><div class="card-body">
-      <div class="item">
-        <h3><a href="https://www.autoritedelaconcurrence.fr/fr/avis/relatif-au-cadre-de-regulation-concurrentiel-des-filieres-responsabilite-elargie-desnsabilite-elargie-des" target="_blank" rel="noopener">Filières REP : l&#x27;Autorité de la concurrence rend son avis au Gouvernement (avis n° 26-A-10 du 16 décembre 2026)</a></h3>
-        <div class="meta">Autorité de la concurrence — 16 décembre 2026 · <b>doctrine (avis)</b></div>
-        <p><b>Résumé :</b> Saisie par le Gouvernement, l&#x27;Autorité de la concurrence rend un avis sur le cadre de régulation concurrentiel des filières à responsabilité élargie des producteurs et formule 23 recommandations, en préparation d&#x27;une révision législative et réglementaire.</p>
-        <p><b>Pourquoi c'est pertinent :</b> les contributions REP (éco-organismes, éco-modulation) pèsent sur les coûts des équipements mis sur le marché — un cadre en cours de révision.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://www.gossement-avocats.com/blog/rep-emballages-lobligation-de-designer-un-mandataire-est-suspendue-pour" target="_blank" rel="noopener">Emballages professionnels : le règlement (UE) 2026/2859 du 18 décembre 2026 suspend l&#x27;obligation de mandataire pour les petits volumes</a></h3>
-        <div class="meta">Gossement Avocats — règlement (UE) 2026/2859 du 18 décembre 2026, publié le 23 décembre 2026 · <b>règlement</b></div>
-        <p><b>Résumé :</b> Le règlement (UE) 2026/2859 suspend jusqu&#x27;au 1er janvier 2032 l&#x27;obligation, pour les producteurs de petits volumes, de désigner un mandataire en vue de la REP emballages.</p>
-        <p><b>Pourquoi c'est pertinent :</b> allège temporairement les obligations de représentation REP pour les petits volumes d&#x27;emballages mis sur le marché français.</p>
-      </div>
-    </div></div>
+    <div class="item">
+      <h3><a href="https://www.autoritedelaconcurrence.fr/fr/avis/relatif-au-cadre-de-regulation-concurrentiel-des-filieres-responsabilite-elargie-des" target="_blank" rel="noopener">Filières REP : l&#x27;Autorité de la concurrence rend son avis au Gouvernement (avis n° 26-A-10 du 16 décembre 2026)</a></h3>
+      <div class="meta">Autorité de la concurrence — 16 décembre 2026 · <b>doctrine (avis)</b></div>
+      <p><b>Résumé :</b> Saisie par le Gouvernement, l&#x27;Autorité de la concurrence rend un avis sur le cadre de régulation concurrentiel des filières à responsabilité élargie des producteurs et formule 23 recommandations, en préparation d&#x27;une révision législative et réglementaire.</p>
+      <p><b>Pourquoi c'est pertinent :</b> les contributions REP (éco-organismes, éco-modulation) pèsent sur les coûts des équipements mis sur le marché — un cadre en cours de révision.</p>
+    </div>
+    <div class="item">
+      <h3><a href="https://www.gossement-avocats.com/blog/rep-emballages-lobligation-de-designer-un-mandataire-est-suspendue-pour" target="_blank" rel="noopener">Emballages professionnels : le règlement (UE) 2026/2859 du 18 décembre 2026 suspend l&#x27;obligation de mandataire pour les petits volumes</a></h3>
+      <div class="meta">Gossement Avocats — règlement (UE) 2026/2859 du 18 décembre 2026, publié le 23 décembre 2026 · <b>règlement</b></div>
+      <p><b>Résumé :</b> Le règlement (UE) 2026/2859 suspend jusqu&#x27;au 1er janvier 2032 l&#x27;obligation, pour les producteurs de petits volumes, de désigner un mandataire en vue de la REP emballages.</p>
+      <p><b>Pourquoi c'est pertinent :</b> allège temporairement les obligations de représentation REP pour les petits volumes d&#x27;emballages mis sur le marché français.</p>
+    </div>
   </div>
 
   <footer>Archives HERMES · <a href="index.html">page passerelle</a> · <a href="index-juridique-eps.html">toutes les éditions</a></footer>
 </div>
+<script>(function(){var b=document.getElementById("veille-audio-banner");if(!b)return;var l=b.querySelector(".vab-link");if(!l)return;fetch(l.href,{method:"HEAD"}).then(function(r){if(!r.ok)throw 0;}).catch(function(){b.style.opacity=".45";l.style.pointerEvents="none";l.style.animation="none";l.setAttribute("title","Audio momentanément indisponible");});})();</script>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>⚖️ Veille juridique Télésurveillance</h1>
+      <p>Droit français &amp; européen applicable en France · Édition bimensuelle</p>
+    </div>
+    <time datetime="2026-12-20">20 décembre 2026</time>
+  </header>
+
+  <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-TELE-2026-12-20-1.png" alt="Le droit face aux technologies de surveillance : façade institutionnelle en filaire lumineux" loading="lazy"><figcaption>⚖️ Le cadre juridique, du texte au déploiement (illustration)</figcaption></figure>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Sections</div><div class="value">10</div></div>
+    <div class="kpi"><div class="label">Entrées</div><div class="value">26</div></div>
+    <div class="kpi"><div class="label">Période</div><div class="value">9 → 20 déc.</div></div>
+  </div>
+
+  <div class="badges">
+    <span class="pill blue">🇫🇷 Droit français</span>
+    <span class="pill green">🇪🇺 Applicable en France</span>
+    <span class="pill amber">📅 20 décembre 2026</span>
+  </div>
+
+  <div class="synthese"><b>Synthèse :</b> Synthèse : la quinzaine est dominée par une bascule attendue depuis deux ans. <b>NIS2 est définitivement transposée</b> : après l&#x27;accord de commission mixte paritaire du 10 décembre, l&#x27;Assemblée nationale a voté le texte le 14 décembre et le Sénat l&#x27;a adopté le 15 décembre par 342 voix contre une, ouvrant la voie à la promulgation et à une trentaine de décrets. Le basculement est d&#x27;échelle : environ 15 000 entités essentielles ou importantes entrent dans le giron de l&#x27;ANSSI, dont toutes les communes de plus de 30 000 habitants — donc une immense partie des donneurs d&#x27;ordre de la vidéoprotection de voie publique. <b>Le calendrier européen de l&#x27;IA a franchi son échéance du 2 décembre 2026</b> : les nouvelles interdictions et les obligations de marquage des contenus générés s&#x27;appliquent, tandis que le haut risque de l&#x27;annexe III reste fixé au 2 décembre 2027 — c&#x27;est la date de référence pour tout projet d&#x27;analyse vidéo. <b>Le législateur avance à deux vitesses sur la technologie vidéo</b> : le Sénat a engagé l&#x27;examen du texte qui autorise l&#x27;analyse vidéo automatique dans les commerces les plus exposés au vol, encadrée par une analyse d&#x27;impact et un décret pris après avis de la CNIL ; à l&#x27;inverse, la proposition de loi sur la lecture automatisée des plaques d&#x27;immatriculation, adoptée par le Sénat en décembre 2025, attend toujours l&#x27;Assemblée nationale — l&#x27;obligation d&#x27;équiper les systèmes de vidéoprotection au 1er janvier 2028 qu&#x27;elle contenait a été remplacée, en commission, par une simple faculté de convention avec les forces de l&#x27;ordre. Côté contentieux, le Conseil d&#x27;État a précisé le 15 décembre quelle juridiction juge le refus d&#x27;accès aux images de vidéoprotection, la cour d&#x27;appel de Douai a refusé le 3 décembre à un assureur le droit de se retrancher derrière l&#x27;absence de télésurveillance active, et la Cour de cassation a jugé le 9 décembre que le CSE peut désigner un expert « nouvelles technologies » sans avoir à prouver leurs effets sur les conditions de travail — un point qui concerne directement le déploiement d&#x27;outils d&#x27;analyse vidéo.</div>
+  <div class="synthese" style="opacity:.85"><b>Fenêtre couverte</b> : 9 – 20 décembre 2026. Les entrées de rappel de cadre sont signalées comme telles.</div>
+
+  <figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-JURIDIQUE-TELE-2026-12-20-2.png" alt="Caméra de surveillance dont le faisceau se dissout en particules de données" loading="lazy"><figcaption>📹 De la caméra à la donnée : ce que le droit encadre (illustration)</figcaption></figure>
+
+  <h2 class="section-title" id="zone-socle-legislatif-doctrine-nationale">🇫🇷 Socle législatif &amp; doctrine nationale<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054710006" target="_blank" rel="noopener">Loi RIPOST : les caméras individuelles des agents privés attendent toujours leur décret</a></h3>
+  <div class="meta">Légifrance • loi n° 2026-798 du 18 août 2026, article 53 (rappel de cadre, état au 8 décembre 2026)</div>
+  <p>L'article 53 de la loi du 18 août 2026 ouvre, à titre expérimental, l'enregistrement audiovisuel des interventions par des agents privés de surveillance ou de gardiennage ; la liste des activités concernées et les modalités d'application relèvent d'un décret en Conseil d'État pris après avis de la CNIL, et la durée de trois ans court à compter de l'entrée en vigueur de ce décret. <b>Applicable en France</b> : à venir — aucun décret n'est paru au Journal officiel. <b>Impact concret</b> : aucun opérateur ne peut équiper ses agents aujourd'hui ; une offre commerciale « caméra-piéton privée » présentée comme disponible est en avance sur le droit.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.aefinfo.fr/depeche/762119-jean-didier-berger-lance-a-rennes-le-beauvau-de-la-securite-privee-avec-une-restitution-prevue-en-mars" target="_blank" rel="noopener">Beauvau de la sécurité privée : lancement à Rennes, restitution prévue en mars 2027</a></h3>
+  <div class="meta">AEF info • 14 décembre 2026</div>
+  <p>Le ministre délégué chargé de la sécurité privée, Jean-Didier Berger, a ouvert lundi 14 décembre 2026 à Rennes une concertation dont les conclusions sont attendues en mars 2027. Le format rappelle celui qui avait préparé la loi du 25 mai 2021 : les sujets de la filière (délégation de missions, cartes professionnelles, sous-traitance, encadrement de la télésurveillance) y seront arbitrés. <b>Applicable en France</b> : sans effet juridique immédiat, mais amont de futurs textes. <b>Impact concret</b> : c'est la fenêtre de lobbying utile de l'hiver pour les fédérations — trente décrets NIS2 et les décrets RIPOST sont en préparation au même moment, et les positions prises ici pèseront sur les cahiers des charges de 2027.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-cadre-europeen-applicable-en-france">🇪🇺 Cadre européen applicable en France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html" target="_blank" rel="noopener">Loi « Résilience » : la transposition de NIS2 est définitivement adoptée par le Parlement</a></h3>
+  <div class="meta">Sénat • adoption définitive du 15 décembre 2026 (accord de CMP du 10 décembre, vote de l'Assemblée nationale le 14 décembre)</div>
+  <p>Le texte transpose trois directives — REC, NIS2 et DORA — et place environ 15 000 entités essentielles ou importantes, ainsi que près de 1 500 collectivités, sous la supervision de l'ANSSI. Sont notamment désignées entités essentielles les régions, les départements et les communes de plus de 30 000 habitants. Le Sénat a voté par 342 voix contre une ; la promulgation doit suivre dans les quinze jours, une trentaine de décrets étant attendus dans les sept à neuf mois. <b>Applicable en France</b> : via transposition, après promulgation puis publication des décrets. <b>Impact concret</b> : les fournisseurs d'équipements et de services de sécurité qui travaillent pour ces donneurs d'ordre deviennent des maillons de chaîne d'approvisionnement auditables — il faut anticiper dès maintenant un dossier de conformité, pas attendre les décrets.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://cnil.fr/fr/entree-en-vigueur-du-reglement-europeen-sur-lia-les-premieres-questions-reponses-de-la-cnil" target="_blank" rel="noopener">AI Act : l'échéance du 2 décembre 2026 est passée</a></h3>
+  <div class="meta">CNIL • calendrier du règlement (UE) 2024/1689</div>
+  <p>Depuis le 2 décembre 2026 s'appliquent l'obligation de marquage des contenus générés par IA (article 50 §2) et deux nouvelles interdictions de l'article 5 visant les systèmes générant des contenus d'abus sexuels. Les obligations substantielles pour les systèmes d'IA à haut risque de l'annexe III — dont les systèmes biométriques d'analyse vidéo — restent fixées au 2 décembre 2027 par le règlement (UE) 2026/1744, l'interdiction de l'identification biométrique à distance en temps réel à des fins répressives dans les espaces publics étant, elle, en vigueur depuis 2025. <b>Applicable en France</b> : directement. <b>Impact concret</b> : un projet d'analyse vidéo se conçoit désormais en rétroplanning depuis le 2 décembre 2027, et tout dispositif générant des contenus doit être marqué depuis le 2 décembre 2026.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/cepd-avis-donnees-infractions-penales" target="_blank" rel="noopener">CEPD : avis sur les données d'infractions pénales et label européen pour la certification « sous-traitant » de la CNIL</a></h3>
+  <div class="meta">CNIL / CEPD • avis 38/2026 adopté les 15 et 16 décembre 2026, rendu public le 18 décembre 2026</div>
+  <p>Réuni en plénière, le Comité européen de la protection des données a conclu que l'article 10 du RGPD ne vise que les données relatives à une <b>procédure pénale</b> (preuves recueillies ou utilisées, jugement), et non les simples soupçons ou signalements. Il a par ailleurs approuvé les critères de certification « sous-traitant » de la CNIL comme label européen. <b>Applicable en France</b> : directement, l'avis éclairant l'interprétation du RGPD. <b>Impact concret</b> : pour un centre de télésurveillance ou un exploitant de vidéoprotection, les images transmises à la police relèvent du régime pénal renforcé, tandis que les constats internes de fraude ou d'incivilité restent des données ordinaires soumises à toutes les obligations du RGPD — base légale, minimisation, durée.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-videoprotection-videosurveillance">📹 Vidéoprotection &amp; vidéosurveillance<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.senat.fr/dossier-legislatif/ppl25-066.html" target="_blank" rel="noopener">LAPI et vidéoprotection : le texte adopté par le Sénat attend toujours l'Assemblée nationale</a></h3>
+  <div class="meta">Sénat • texte n° 32 (2025-2026) adopté le 17 décembre 2025 ; dossier toujours en cours au 20 décembre 2026 (rappel de cadre)</div>
+  <p>La proposition de loi sur la lecture automatisée de plaques d'immatriculation prévoyait de créer un article L233-3 du code de la sécurité intérieure imposant aux systèmes de vidéoprotection de la voie publique d'intégrer un dispositif de lecture de plaques à compter du 1er janvier 2028 ; la commission des lois du Sénat a remplacé cette obligation par la faculté, pour les autorités compétentes, de conclure une convention avec la police, la gendarmerie et les douanes. Le texte, transmis à l'Assemblée nationale le 17 décembre 2025, n'a pas été adopté définitivement. <b>Applicable en France</b> : à venir — rien n'est obligatoire aujourd'hui. <b>Impact concret</b> : aucune obligation d'équipement ne pèse sur les collectivités et les intégrateurs au titre de cette proposition de loi ; un business plan bâti sur le renouvellement obligatoire des caméras en 2028 repose sur une disposition qui n'est pas en vigueur et dont la rédaction a déjà été écartée au Sénat.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055272911" target="_blank" rel="noopener">Caméras sur aéronefs : le décret du 16 décembre 2026 encadre leur usage par l'administration pénitentiaire</a></h3>
+  <div class="meta">Légifrance • décret n° 2026-1188 du 16 décembre 2026, JORF du 17 décembre 2026</div>
+  <p>Le décret crée au sein du code pénitentiaire une section entière consacrée aux caméras installées sur aéronefs (articles R223-28 et suivants) : finalités autorisées, information, droits des personnes, traçabilité. Il entre en vigueur le 18 décembre 2026. <b>Applicable en France</b> : directement, pour les services de l'administration pénitentiaire. <b>Impact concret</b> : c'est le gabarit réglementaire que les partenaires publics et privés recopient pour leurs propres drones — un intégrateur qui construit une offre « drone de surveillance » y trouve la trame des obligations à documenter (finalité, conservation, droits) avant de répondre à un marché.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://nice.tribunal-administratif.fr/decisions-de-justice/dernieres-decisions/videoprotection-a-breil-sur-roya-le-tribunal-rejette-la-requete-de-deux-administres" target="_blank" rel="noopener">Breil-sur-Roya : le tribunal administratif de Nice rejette le recours contre la vidéoprotection communale</a></h3>
+  <div class="meta">Tribunal administratif de Nice • jugement du 16 décembre 2026, communiqué du 18 décembre 2026</div>
+  <p>Le tribunal juge irrecevable le recours formé contre l'annonce politique d'installation de caméras : seule l'autorisation préfectorale, délivrée le 19 décembre 2024, est attaquable. Il relève en outre que des caméras installées avant cette autorisation n'ont pas eu d'effet notable dès lors qu'aucun traitement de données n'était en œuvre. <b>Applicable en France</b> : jurisprudence administrative, immédiatement opposable. <b>Impact concret</b> : installer le matériel avant l'autorisation préfectorale reste risqué mais le juge ne regarde pas la pose comme une décision attaquable — la mise en service et le traitement d'images, eux, exposent bien le maître d'ouvrage ; la date de départ des images conditionne la légalité du dispositif.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-telesurveillance-centres-operateurs">🏠 Télésurveillance &amp; centres opérateurs<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053176690" target="_blank" rel="noopener">Téléservice CNAPS : déclarer ses agents et contrôler leurs cartes devient une obligation contrôlée</a></h3>
+  <div class="meta">Légifrance • décret n° 2025-1344 du 26 décembre 2025 ; échéance du 31 décembre 2026 pour le Pacifique (rappel de cadre)</div>
+  <p>Depuis le 1er octobre 2026, les entreprises de sécurité privée déjà connues du CNAPS doivent disposer d'un compte individualisé sur Dracar Ultimate, déclarer nominativement leurs salariés et vérifier régulièrement la validité des cartes professionnelles ; l'échéance est fixée au 31 décembre 2026 pour la Polynésie française, la Nouvelle-Calédonie et Wallis-et-Futuna. <b>Applicable en France</b> : directement. <b>Impact concret</b> : la situation administrative de chaque opérateur de télésurveillance devient visible en contrôle — l'employeur qui laisse un poste tenu par un agent non déclaré s'expose à une sanction disciplinaire du CNAPS et à des poursuites pénales.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.aefinfo.fr/depeche/762474-securite-privee-la-croissance-ralentit-en-2025-le-chiffre-daffaires-des-entreprises-de-telesurveillance-progresse" target="_blank" rel="noopener">Sécurité privée : la croissance ralentit en 2025, le chiffre d'affaires de la télésurveillance progresse</a></h3>
+  <div class="meta">AEF info • 18 décembre 2026</div>
+  <p>L'enquête annuelle de la branche, portant sur 423 entreprises et 71 028 salariés — dont 30 spécialistes de la télésurveillance —, montre une croissance d'ensemble qui ralentit alors que le chiffre d'affaires des entreprises de télésurveillance augmente. <b>Applicable en France</b> : donnée économique, sans portée normative. <b>Impact concret</b> : la télésurveillance tire la branche quand le gardiennage stagne — ce basculement éclaire les arbitrages en cours sur les classifications (avenant « métiers de la télésurveillance » du 3 septembre 2025) et sur la future annexe conventionnelle dédiée.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.osborneclarke.com/fr/insights/nis-2-le-texte-francais-definitivement-adopte" target="_blank" rel="noopener">NIS2 : ce que la loi impose aux prestataires, y compris sous-traitants</a></h3>
+  <div class="meta">Osborne Clarke • analyse du 17 décembre 2026</div>
+  <p>L'analyse rappelle que la loi transpose NIS2 mais aussi REC et DORA, et que les entités essentielles et importantes doivent s'enregistrer auprès de l'ANSSI, désignée autorité de contrôle ; les critères d'assujettissement comme les informations à transmettre relèvent de décrets pris après avis de la CNIL. <b>Applicable en France</b> : après promulgation et décrets. <b>Impact concret</b> : un centre de télésurveillance ou un installateur travaillant pour un hôpital, une collectivité de plus de 30 000 habitants ou un exploitant d'infrastructure critique sera interrogé sur sa propre hygiène cyber et sur celle de ses sous-traitants — la question entre désormais dans les appels d'offres, avant même les décrets.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-donnees-personnelles-traitements">🔐 Données personnelles &amp; traitements<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/sanctions-cybersecurite-collectivites-territoriales" target="_blank" rel="noopener">Vidéoprotection de la voie publique : l'analyse d'impact manquante sanctionnée par la CNIL</a></h3>
+  <div class="meta">CNIL • dix sanctions du 9 novembre 2026, portées à la connaissance du secteur en décembre (rappel de cadre)</div>
+  <p>La CNIL a prononcé dix sanctions simplifiées, de 3 000 à 20 000 euros, contre des collectivités territoriales et un établissement public, notamment pour ne pas avoir réalisé d'analyse d'impact avant de déployer des dispositifs de vidéoprotection sur la voie publique — qualifiés de surveillance systématique à grande échelle d'une zone accessible au public. <b>Applicable en France</b> : directement, article 35 du RGPD et article 90 de la loi Informatique et Libertés. <b>Impact concret</b> : l'AIPD n'est pas un document d'installateur mais elle dépend de son paramétrage — durée de conservation, périmètre des vues, habilitations ; un déploiement livré sans ces éléments met la collectivité en manquement dès la mise en service.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/la-videoprotection" target="_blank" rel="noopener">La vidéoprotection : cadre, autorisation et droits des personnes filmées</a></h3>
+  <div class="meta">CNIL • fiche de référence, mise à jour du 9 mars 2026 (rappel de cadre)</div>
+  <p>La fiche rappelle que l'autorisation préfectorale est valable cinq ans et renouvelable, que la durée de conservation y figure, et que les personnes filmées disposent d'un droit d'accès, d'effacement et de rectification auprès du responsable du dispositif. <b>Applicable en France</b> : directement. <b>Impact concret</b> : un exploitant qui refuse une demande d'accès aux images par simple inertie commet un manquement autonome, indépendant de la légalité du dispositif — la procédure d'accès doit être écrite et testée, avec un délai de réponse d'un mois.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/mise-en-demeure-dgfip" target="_blank" rel="noopener">Cybersécurité : la CNIL met publiquement en demeure la direction générale des finances publiques</a></h3>
+  <div class="meta">CNIL • 10 décembre 2026</div>
+  <p>À la suite de violations de données touchant le service des impôts et le cadastre, la CNIL met en demeure le ministère de tutelle d'assurer la sécurité de ces traitements. <b>Applicable en France</b> : directement. <b>Impact concret</b> : la mise en demeure, publique, fixe la barre de ce qui est attendu d'un grand organisme public en sécurité des données — un prestataire qui héberge ou exploite des traitements pour le secteur public peut être interrogé sur les mêmes points contractuellement, en particulier sur les accès et la traçabilité.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-ia-securite">🤖 IA &amp; sécurité : le droit de l'automatisation<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/decisions-automatisees-quelles-regles" target="_blank" rel="noopener">Algorithmes et décisions : comment savoir si les règles du RGPD sur les décisions automatisées s'appliquent ?</a></h3>
+  <div class="meta">CNIL • 11 décembre 2026</div>
+  <p>La CNIL publie une méthode pour déterminer si un traitement relève de l'article 22 du RGPD, qui encadre les décisions prises sans intervention humaine significative produisant des effets juridiques ou affectant sensiblement une personne. <b>Applicable en France</b> : directement. <b>Impact concret</b> : un dispositif d'analyse vidéo qui déclenche une intervention, un refus d'accès ou un signalement nominatif doit être interrogé au regard de cette grille — la supervision humaine doit être réelle et documentée, pas un simple bouton de validation.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.senat.fr/dossier-legislatif/ppl25-402.html" target="_blank" rel="noopener">Analyse vidéo automatique dans les commerces : le Sénat engage l'examen du texte adopté par les députés</a></h3>
+  <div class="meta">Sénat • proposition de loi n° 402 (2025-2026), rapporteur désigné le 2 décembre 2026 ; texte envoyé à la commission des lois (<a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055281218" target="_blank" rel="noopener">JORF du 18 décembre 2026</a>)</div>
+  <p>Le texte, adopté par l'Assemblée nationale le 16 février 2026, autorise à titre expérimental, jusqu'au 31 décembre 2027, le traitement algorithmique des images de vidéoprotection dans les commerces de détail, grandes surfaces et centres commerciaux particulièrement exposés au vol. Il impose une analyse d'impact à l'appui de chaque demande, une attestation de conformité administrative, un décret pris après avis de la CNIL et un contrôle de la CNIL. <b>Applicable en France</b> : à venir, dans l'attente du vote définitif et du décret. <b>Impact concret</b> : c'est un marché identifié pour les intégrateurs — mais strictement borné dans le temps et conditionné à une AIPD par site ; vendre le dispositif comme un service courant serait juridiquement prématuré.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.cnil.fr/fr/paname" target="_blank" rel="noopener">PANAME : quatre autorités publient une librairie d'audit de la confidentialité des modèles d'IA</a></h3>
+  <div class="meta">CNIL, Inria, PEReN et ANSSI • publiée le 8 décembre 2026</div>
+  <p>La première version de PANAME (Privacy AuditiNg of Ai ModEls) est une bibliothèque en source ouverte permettant d'évaluer ce qu'un modèle d'IA peut restituer de ses données d'entraînement. <b>Applicable en France</b> : outil d'aide à la conformité, sans portée normative. <b>Impact concret</b> : un intégrateur qui s'appuie sur un modèle d'analyse vidéo pré-entraîné par un tiers dispose désormais d'un moyen de test indépendant — un argument utile en réponse à un acheteur qui exige une démonstration de minimisation et de sécurité des données.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-contentieux-jurisprudence">⚖️ Contentieux &amp; jurisprudence<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://juricaf.org/arret/FRANCE-CONSEILDETAT-20261215-503916" target="_blank" rel="noopener">Accès aux images de vidéoprotection : le Conseil d'État précise la voie de droit et la juridiction compétente</a></h3>
+  <div class="meta">Conseil d'État • décision n° 503916 du 15 décembre 2026</div>
+  <p>Saisi d'un litige né du refus opposé à une visiteuse d'une maison d'arrêt, le Conseil d'État juge que le refus de communiquer des images de vidéoprotection comme documents administratifs doit être précédé d'une saisine de la CADA sous peine d'irrecevabilité, mais que le contentieux du <b>droit d'accès aux données personnelles</b> (et de la conservation des images) relève du premier ressort des tribunaux administratifs et est susceptible d'appel. <b>Applicable en France</b> : jurisprudence administrative, opposable immédiatement. <b>Impact concret</b> : un exploitant de vidéoprotection publique ou un délégataire qui reçoit une demande d'accès doit identifier le fondement invoqué — documents administratifs ou données personnelles — car la procédure et le juge ne sont pas les mêmes.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.dalloz-actualite.fr/flash/opposabilite-aux-salaries-d-un-dispositif-de-videosurveillance-dans-lieux-ouverts-au-public" target="_blank" rel="noopener">Preuve par vidéosurveillance dans un lieu ouvert au public : la chambre sociale valide l'usage des images aéroportuaires</a></h3>
+  <div class="meta">Cour de cassation, chambre sociale, 21 mai 2025, n° 22-19.925 ; commentaire Dalloz du 3 décembre 2026 (rappel de cadre)</div>
+  <p>Un salarié d'une société de sécurité aéroportuaire licencié pour faute grave contestait l'usage, par son employeur, des images d'un système de vidéoprotection installé pour la sûreté de l'aéroport : la Cour approuve cette utilisation dès lors que la collecte est conforme au RGPD, la mise en balance des droits n'étant requise qu'en présence d'une preuve obtenue de façon déloyale. <b>Applicable en France</b> : jurisprudence constante. <b>Impact concret</b> : pour les entreprises de sécurité, un système déclaré, autorisé et documenté devient un outil disciplinaire utilisable — ce qui suppose que l'information des salariés et la finalité du dispositif soient formalisées avant les faits reprochés.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-marches-publics-conformite-acheteurs">📋 Marchés publics &amp; conformité acheteurs<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://ted.europa.eu/fr/notice/875482-2026/pdf" target="_blank" rel="noopener">Vidéoprotection : un accord-cadre de 15,8 M€ attribué pour l'agglomération Roissy Pays de France</a></h3>
+  <div class="meta">TED / JO S • avis d'attribution n° 875482-2026, marché conclu le 14 décembre 2026</div>
+  <p>L'accord-cadre, passé en groupement de commandes par Roissy Pays de France avec dix-sept communes membres, porte sur la fourniture, l'installation et la maintenance de dispositifs de vidéoprotection ; la valeur maximale publiée est de 15,8 millions d'euros hors taxes, pour quarante-huit mois à compter du 4 janvier 2027, avec une part sous-traitée. Les critères combinent prix (40 %), performances techniques (30 %), organisation et certifications (20 %) et garantie (10 %). <b>Applicable en France</b> : droit de la commande publique. <b>Impact concret</b> : c'est le type de marché structurant où se logent les groupements et la sous-traitance de la filière — la pondération de la qualité et des certifications y laisse plus de place à l'ingénierie qu'au seul prix.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.hellotender.eu/fr/appels-d-offres/fourniture-installation-mise-en-service-et-maint-861705-2026" target="_blank" rel="noopener">Granville : la cybersécurité devient un sous-critère d'attribution de la vidéoprotection urbaine</a></h3>
+  <div class="meta">TED / JO S • avis de marché n° 861705-2026 publié le 11 décembre 2026</div>
+  <p>La ville de Granville et Donville-les-Bains relancent leur dispositif de vidéoprotection en deux lots, génie civil et équipements, pour un montant estimé de 750 000 euros sur quatre ans ; le lot équipements, réseaux et maintenance pondère la valeur technique à 55 %, dont 10 % pour la cybersécurité, aux côtés du prix (35 %) et des performances environnementales (10 %). Une visite de site est obligatoire à compter du 21 décembre 2026, sous peine d'irrégularité de l'offre. <b>Applicable en France</b> : droit de la commande publique. <b>Impact concret</b> : la cybersécurité entre dans la notation avant même les décrets NIS2 — un candidat qui ne documente pas ses mesures techniques et organisationnelles perd des points mesurables.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-assurance-responsabilite-civile">🛡️ Assurance &amp; responsabilité civile<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.doctrine.fr/d/CA/Douai/2026/CAP38E1CCB3ACCC5E559165" target="_blank" rel="noopener">Télésurveillance non activée : l'assureur ne peut pas refuser la garantie sans prouver le lien avec le vol</a></h3>
+  <div class="meta">Cour d'appel de Douai, 3e chambre, 3 décembre 2026, n° 25/05356</div>
+  <p>Des assurés avaient résilié leur abonnement de télésurveillance sans le signaler et l'assureur, constatant l'absence d'activation du système, refusait sa garantie et invoquait une fausse déclaration. La cour écarte la nullité du contrat, faute de preuve de l'intention de tromper, qualifie la clause d'exclusion de garantie et constate que l'assureur ne démontre pas que le vol a été causé ou aggravé par la non-activation du système : il est condamné à payer 18 240 euros. <b>Applicable en France</b> : jurisprudence du fond, non définitive. <b>Impact concret</b> : pour un installateur ou un centre, la clause de moyens de protection cesse d'être une clause de style — c'est l'assureur qui porte la charge de la preuve du lien de causalité, ce qui suppose que le client puisse justifier de l'état réel du système au jour du sinistre.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.courdecassation.fr/en/decision/6afb53776c2e177812c357d2" target="_blank" rel="noopener">Télésurveillance : l'obligation de résultat confirmée pour la détection, l'alerte et leur gestion</a></h3>
+  <div class="meta">Cour de cassation (diffusion des décisions) • tribunal judiciaire d'Aix-en-Provence, 16 novembre 2026 (rappel de cadre, non définitif)</div>
+  <p>Le jugement rappelle qu'un abonné est en droit d'attendre du système qu'il fonctionne, que le prestataire est tenu d'une obligation de résultat pour la détection des intrusions, le déclenchement et la gestion de l'alerte, et qu'il ne peut s'exonérer qu'en rapportant la preuve d'un bon fonctionnement ou d'une cause étrangère ; la responsabilité de l'installateur est retenue. <b>Applicable en France</b> : jurisprudence du fond, cohérente avec les arrêts de cours d'appel (Douai, 9 juillet 2026). <b>Impact concret</b> : les journaux techniques et la traçabilité des levées de doute deviennent la pièce centrale du dossier — un centre qui ne peut pas produire l'historique horodaté d'un événement ne peut pas se défendre.</p>
+</div>
+  </div>
+
+  <h2 class="section-title" id="zone-droit-social-interne-aux-entreprises">👥 Droit social interne aux entreprises de télésurveillance<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></h2>
+  <div class="grid">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.aefinfo.fr/depeche/762242-prevention-securite-les-negociations-salariales-pour-2027-restent-bloquees-le-bras-de-fer-setend-aux-accords-collectifs" target="_blank" rel="noopener">Prévention-sécurité : les négociations salariales 2027 restent bloquées</a></h3>
+  <div class="meta">AEF info • 14 décembre 2026</div>
+  <p>Les organisations patronales de la branche ont maintenu leur proposition de revalorisation de 1 % des minimums conventionnels pour 2027, quand l'intersyndicale en revendique 10 % ; l'échec de la commission paritaire ouvre un conflit qui s'étend aux accords d'entreprise sur le temps de travail. <b>Applicable en France</b> : négociation de branche (IDCC 1351). <b>Impact concret</b> : à défaut d'accord au 1er janvier 2027, la grille de l'accord triennal du 25 septembre 2023 — dont 2026 était la dernière étape — reste en vigueur, avec un premier minimum rattrapé par le SMIC ; les centres qui recrutent des opérateurs de niveau 1 à 3 doivent anticiper une grille stable mais des tensions salariales durables.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000055221448" target="_blank" rel="noopener">CSE et nouvelles technologies : l'expertise n'exige pas la preuve d'un effet sur les conditions de travail</a></h3>
+  <div class="meta">Cour de cassation, chambre sociale, 9 décembre 2026, n° 24-22.856, publié au Bulletin</div>
+  <p>La chambre sociale juge que le recours du CSE à un expert habilité en cas d'introduction de nouvelles technologies n'est pas subordonné à la démonstration, par le comité, de conséquences sur la santé, la sécurité ou les conditions de travail — l'introduction de nouvelles technologies étant un fondement autonome. Le juge avait retenu qu'un SIRH recourant à l'intelligence artificielle et à des serveurs distants constituait bien une nouvelle technologie. <b>Applicable en France</b> : directement. <b>Impact concret</b> : déployer un logiciel d'analyse vidéo, un outil de supervision à IA ou un nouveau poste opérateur en station ouvre au CSE un droit à expertise sans qu'il ait à démontrer un effet — le calendrier de consultation doit être intégré au projet dès la phase de choix.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+  <h3><a href="https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053576553/" target="_blank" rel="noopener">Minimums conventionnels et SMIC : la grille applicable en cette fin 2026</a></h3>
+  <div class="meta">Légifrance • convention collective nationale de la prévention et de la sécurité, IDCC 1351 (rappel de cadre)</div>
+  <p>La troisième et dernière étape de l'accord triennal du 25 septembre 2023 s'applique depuis le 1er janvier 2026 ; depuis le 1er décembre 2026, le SMIC s'établit à 1 897,35 euros brut mensuels sur 151,67 heures, au-dessus du minimum de l'échelon 120 (1 883,85 euros) mais sous ceux des coefficients 140 (1 965,78 euros, opérateur de télésurveillance niveau 1) et 150 (2 039,33 euros, niveau 2). <b>Applicable en France</b> : directement. <b>Impact concret</b> : tout bulletin d'un agent au coefficient 120 doit être aligné sur le SMIC depuis le 1er décembre ; pour les stations, les niveaux 1 à 3 de la télésurveillance restent au-dessus du SMIC, mais l'écart se resserre et fragilise l'attractivité des postes de veille.</p>
+</div>
+  </div>
+
+  <div class="section-title" role="heading" aria-level="2">💶 La sanction / le chiffre du mois</div>
+  <div class="synthese">Le 4 décembre 2026, le tribunal administratif de Marseille a rejeté la demande de suspension formée par une société de surveillance et de gardiennage contre une sanction du CNAPS : <b>18 mois d'interdiction d'exercer toute activité de sécurité et 15 000 euros de pénalité financière</b>, prononcés le 5 novembre 2026. Le juge des référés n'a relevé aucun doute sérieux sur la légalité de la décision — la contestation d'une sanction disciplinaire du CNAPS exige d'abord le recours préalable obligatoire devant la commission de discipline, et non un référé.</div>
+
+  <footer><p>✅ 26 entrées · 10 sections · sources primaires (Légifrance, Sénat, Assemblée nationale, Conseil d'État, Cour de cassation, CNIL/CEPD, TED, ANSSI) · sources non francophones traduites · Édition du 20 décembre 2026.</p></footer>
+</div>
 <!-- theme-toggle -->
-<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme" onclick="hvToggleTheme(event)">
-  <span id="hv-ti">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
 </a>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
-  if(!t){t='dark'} document.documentElement.dataset.theme=t;})();
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
 function hvToggleTheme(e){if(e)e.preventDefault();
   var cur=document.documentElement.dataset.theme||'dark';
-  var nxt=cur==='dark'?'light':'dark';
+  var nxt=(cur==='dark')?'light':'dark';
   document.documentElement.dataset.theme=nxt;
   try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
   hvPaint();}
-function hvPaint(){var d=(document.documentElement.dataset.theme||'dark')==='dark';
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
   var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
-  if(!i||!t)return; i.textContent=d?'☀️':'🌙'; t.textContent=d?'Mode clair':'Mode sombre';}
+  if(!i||!t)return;
+  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
 document.addEventListener('DOMContentLoaded',hvPaint);
 </script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+
 </body>
 </html>
