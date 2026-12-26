@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Alsace — 26 décembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --radius:14px;
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
+h1{margin:0;font-size:1.55rem;letter-spacing:.4px}
+h1::after{content:'';display:block;width:120px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent),transparent)}
+header p{margin:6px 0 0;color:var(--muted)}
+time{color:var(--accent-2);font-weight:600;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.kpi{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);
+ padding:12px 16px;cursor:pointer;transition:border-color .18s,transform .18s}
+.kpi:hover{border-color:var(--accent);transform:translateY(-2px)}
+.kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kpi .value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+.kpi .kpi-hint{font-size:.72rem;color:var(--muted)}
+.zone-flash{animation:zflash 1.6s ease-out}
+@keyframes zflash{0%{box-shadow:0 0 0 0 rgba(64,220,255,.75);border-color:var(--accent)}100%{box-shadow:0 0 0 18px rgba(64,220,255,0)}}
+.synthese{background:linear-gradient(90deg,rgba(64,220,255,.10),rgba(64,220,255,.02));border:1px solid rgba(64,220,255,.35);
+ border-radius:var(--radius);padding:14px 18px;margin:16px 0 8px}
+.synthese a{color:var(--accent);text-decoration:none}.synthese a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+.card{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);
+ overflow:hidden;box-shadow:var(--shadow)}
+.card-head{padding:12px 18px;border-bottom:1px solid var(--border)}
+.card-title{font-weight:700;letter-spacing:.3px}
+.card-body{padding:8px 18px 14px}
+.item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.item:last-child{border-bottom:none}
+.item h3{margin:0 0 4px;font-size:1.02rem}
+.item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(64,220,255,.5)}
+.item h3 a:hover{color:var(--accent)}
+.meta{font-size:.8rem;color:var(--accent-2);margin-bottom:6px;letter-spacing:.03em}
+.item p{margin:0;color:var(--muted)}
+.item p a{color:var(--accent);text-decoration:none}
+.item p a:hover{text-decoration:underline}
+.illus{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.illus img{display:block;width:100%;height:auto}
+.illus figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:rgba(15,23,42,.6)}
+.weak .signal{padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.weak .signal:last-child{border-bottom:none}
+.weak .signal p{margin:0 0 6px;color:var(--muted)}
+.weak .signal strong{color:var(--ink)}
+.weak .signal ul{margin:0;padding-left:18px}
+.weak .signal li{font-size:.85rem;color:var(--muted);word-break:break-all}
+.weak .signal li a{color:var(--accent);text-decoration:none}
+.prose h3{margin:18px 0 6px;color:var(--accent);font-size:1.05rem}
+.prose h3:first-child{margin-top:6px}
+.prose ul{margin:6px 0 0;padding-left:20px}
+.prose li{margin:5px 0;color:var(--muted)}
+.prose a{color:var(--accent);text-decoration:none}
+.prose a:hover{text-decoration:underline}
+footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:26px}
+footer p{margin:4px 0}
+@media (max-width:700px){.kpis{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+</style>
+<style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style></head>
+<body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">6</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-economie-entreprises">🏭 Économie & entreprises</a><a class="vt" href="#zone-innovation-ia">💡 Innovation & IA</a><a class="vt" href="#zone-territoires-institutions">🏛️ Territoires & institutions</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 6 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-economie-entreprises">Économie & entreprises</a><a class="vt" href="#zone-innovation-ia">Innovation & IA</a><a class="vt" href="#zone-territoires-institutions">Territoires & institutions</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a></div></div></nav>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2026-12-26.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script>
+<div class="wrap">
+<header>
+<div>
+<h1>🧭 Veille Alsace — Économie · Innovation &amp; IA · Territoires</h1>
+<p>26 décembre 2026 — Actualité régionale Alsace / Grand Est · fenêtre du 19 au 26 décembre 2026 · 12 articles + 5 signaux faibles</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
+</div>
+<time datetime="2026-12-26">26 décembre 2026</time>
+</header>
+<div class="kpis">
+<div class="kpi" onclick="jumpTo('zone-economie')"><div class="label">🏭 Économie &amp; entreprises</div><div class="value">5</div><div class="kpi-hint">articles</div></div>
+<div class="kpi" onclick="jumpTo('zone-innovation')"><div class="label">💡 Innovation &amp; IA</div><div class="value">3</div><div class="kpi-hint">articles</div></div>
+<div class="kpi" onclick="jumpTo('zone-territoires')"><div class="label">🏛️ Territoires &amp; institutions</div><div class="value">4</div><div class="kpi-hint">articles</div></div>
+</div>
+<div class="synthese"><strong>Synthèse.</strong> Semaine de trêve, bilan et signaux avancés. Côté consommation, l'effet marché de Noël se lit dans les prix comme dans les comptes : les nuitées alsaciennes sont les plus chères de l'Union européenne, avec <a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">+116 % à Colmar et +94 % à Strasbourg sur le seul mois de décembre</a>, tandis que les commerçants strasbourgeois dressent <a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">un bilan de « bonne fréquentation » mais de chiffre d'affaires moyen</a>. L'industrie, elle, prépare l'après : le directeur de <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">l'usine Stellantis de Mulhouse</a> annonce l'arrivée de la plateforme STLA One et un savoir-faire interne en data et IA d'ici 2029 — le même site dont 1 500 salariés étaient en chômage partiel la semaine précédente. Dans la santé, les <a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">Hôpitaux universitaires de Strasbourg pérennisent leur logiciel d'IA d'analyse des AVC</a>, avec des délais d'intervention étendus. Sur le terrain public, la Région <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">supprime son aide à l'autoconsommation photovoltaïque collective</a> et la Collectivité européenne d'Alsace <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">prépare un marché d'IA pour ses agents</a>. Ambiance de fin d'année : aucune actualité robotique propre à l'Alsace n'est sortie cette semaine.</div>
+<div class="grid">
+<div class="card" id="zone-economie">
+<div class="card-head" id="zone-economie-entreprises"><div class="card-title">🏭 Économie &amp; entreprises<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">Marchés de Noël : +116 % à Colmar et +94 % à Strasbourg sur les prix des hébergements</a></h3>
+<div class="meta">DNA • 22/12/2026</div>
+<p>Strasbourg et Colmar affichent les nuitées les plus chères de l'Union européenne pendant la période des marchés de Noël, selon la dernière étude du comparateur <a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">Cozycozy</a>, qui a relevé 130 469 offres d'hébergement dans 28 destinations européennes, deux nuits pour deux personnes, début novembre 2026. À Strasbourg, une nuit coûte en moyenne 320 euros en décembre, soit 94 % de plus que les 165 euros moyens de janvier 2027 ; Colmar détient la plus forte hausse avec 310 euros la nuit, soit +116 %. La capitale du Bas-Rhin est aussi la seule ville française du palmarès des écarts les plus élevés. Pour les hôteliers, l'enjeu est direct : le directeur d'un hôtel colmarien indique au <a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">quotidien régional</a> réaliser 17 % de son chiffre d'affaires annuel pendant les quarante jours des marchés.</p>
+</div>
+<figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2026-12-26-1.png" alt="Usine industrielle en transformation : lignes robotisées et flux de données" loading="lazy"><figcaption>Transformation industrielle et pilotage par la donnée : l'enjeu affiché par les usines alsaciennes (illustration).</figcaption></figure>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">Marché de Noël de Strasbourg : « bonne fréquentation », chiffre d'affaires plus tiède</a></h3>
+<div class="meta">France 3 Grand Est • 24/12/2026</div>
+<p>Ouverts depuis le 27 novembre, les huit marchés de Noël strasbourgeois ont fermé le <a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">24 décembre</a>. Le bilan chiffré sera connu plus tard, mais les impressions à chaud des commerçants sont positives sur la fréquentation et plus réservées sur les recettes : une vendeuse de bredele raconte un stand dévalisé après 28 jours d'ouverture non-stop, avec une clientèle américaine sur les dix premiers jours, puis espagnole, puis française à partir des vacances. La déception porte sur le <a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">pouvoir d'achat des visiteurs</a> dans un contexte économique et social tendu. Absent du classement des recherches européennes parce qu'elle compte moins de 150 000 habitants, <a href="https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/" target="_blank" rel="noopener">Colmar reste ouverte jusqu'au 29 décembre</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2026/12/24/autour-de-5-000-commandes-enregistrees-a-la-halle-du-marche-gare-un-noel-fructueux" target="_blank" rel="noopener">Strasbourg : à la Halle du Marché Gare, « autour de 5 000 commandes » pour les fêtes</a></h3>
+<div class="meta">DNA • 24/12/2026</div>
+<p>La <a href="https://www.dna.fr/economie/2026/12/24/autour-de-5-000-commandes-enregistrees-a-la-halle-du-marche-gare-un-noel-fructueux" target="_blank" rel="noopener">Halle gourmande du Marché Gare</a> a enregistré près de 5 000 commandes pour les repas de fête, offrant une alternative au centre-ville strasbourgeois. Dès 7 h 10 le 24 décembre, des clients faisaient la queue avant l'ouverture annoncée à 8 h, et le poissonnier Cap d'Hag s'est retrouvé en rupture de langoustes. Le lieu fonctionne comme un pôle alimentaire de proximité pour les communes voisines : une cliente de <a href="https://www.dna.fr/economie/2026/12/24/autour-de-5-000-commandes-enregistrees-a-la-halle-du-marche-gare-un-noel-fructueux" target="_blank" rel="noopener">Schiltigheim</a> explique venir y chercher son pain pour les fêtes faute de qualité équivalente chez elle.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lalsace.fr/economie/2026/12/23/la-maison-d-alsace-a-stockholm-une-premiere-en-suede" target="_blank" rel="noopener">Sundgau : deux enfants de Roppentzwiller ouvrent la première Maison d'Alsace de Suède</a></h3>
+<div class="meta">L&#x27;Alsace • 24/12/2026</div>
+<p>Originaires de <a href="https://www.lalsace.fr/economie/2026/12/23/la-maison-d-alsace-a-stockholm-une-premiere-en-suede" target="_blank" rel="noopener">Roppentzwiller</a>, Cécilia et Alexandre Ochsenbein ont ouvert fin septembre leur restaurant de spécialités alsaciennes sur l'île de Kungsholmen, à Stockholm — une <a href="https://www.lalsace.fr/economie/2026/12/23/la-maison-d-alsace-a-stockholm-une-premiere-en-suede" target="_blank" rel="noopener">première en Suède</a> pour l'article, qui ouvre une série de huit reportages sur les « restaurants alsaciens du monde ». Tartes flambées, choucroute et fleischschnacka y côtoient une clientèle locale : « nous avons démarré plus fort que prévu », explique la gérante, avec déjà des réservations pour janvier. L'exportation du modèle alsacien hors des frontières illustre aussi la dépendance des restaurants identitaires aux importations de produits régionaux.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://radiomelodie.com/a/23753-lancienne-cokerie-de-carling-se-prepare-a-accueillir-de-nouveaux-industriels" target="_blank" rel="noopener">Moselle : l'ancienne cokerie de Carling prépare l'arrivée de l'usine textile Circ</a></h3>
+<div class="meta">Radio Mélodie (Saint-Avold) • 24/12/2026 — Grand Est, hors Alsace</div>
+<p>Élargissement Grand Est : la <a href="https://radiomelodie.com/a/23753-lancienne-cokerie-de-carling-se-prepare-a-accueillir-de-nouveaux-industriels" target="_blank" rel="noopener">Communauté d'agglomération de Saint-Avold</a> (CASAS) et la <a href="https://radiomelodie.com/a/23753-lancienne-cokerie-de-carling-se-prepare-a-accueillir-de-nouveaux-industriels" target="_blank" rel="noopener">SEBL Grand Est</a> ont signé mardi 22 décembre le traité de concession d'aménagement de l'ancienne cokerie de Carling. La friche de 43 hectares, acquise en 2023 et abandonnée depuis plus de dix ans, a déjà été dépolluée sur environ 20 hectares ; une promesse de vente doit être signée en janvier avec <a href="https://radiomelodie.com/a/21259-un-million-de-t-shirts-seront-traites-quotidiennement-par-la-future-entreprise-americaine-circ" target="_blank" rel="noopener">l'entreprise Circ</a>, qui prévoit d'y traiter du textile recyclé. La SEBL dispose du terrain pour 15 ans, pour un coût de 17 millions d'euros HT, et un second industriel est intéressé par 7 hectares. Le site, créé en 1911 et sans activité depuis 2009, mesure la longueur des reconversions de friches industrielles du Grand Est.</p>
+</div>
+</div>
+</div>
+<div class="card" id="zone-innovation">
+<div class="card-head" id="zone-innovation-ia"><div class="card-title">💡 Innovation &amp; IA<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">La Collectivité européenne d'Alsace prépare un marché d'IA pour ses agents</a></h3>
+<div class="meta">APProch / marchés-publics.gouv.fr • 22/12/2026</div>
+<p>Le projet, publié sur <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">APProch</a> le 22 décembre 2026, porte sur « l'acquisition ou <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">le développement d'une plateforme multi-usages d'intelligence artificielle</a> pour les besoins des agents de la CeA ». Le marché est estimé entre 100 000 et 500 000 euros, pour une durée de douze mois, sur un périmètre Bas-Rhin et Haut-Rhin ; la publication de l'appel d'offres est prévue le 1er mai 2027 et la remise des offres le 31 mai 2027, le projet étant encore au statut « en projet ». Ponctuation notable : le même portail recense pour la <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">Collectivité européenne d'Alsace</a> une seconde consultation dédiée à l'automatisation du traitement des dossiers (extraction et vérification) par l'IA. Pour une collectivité qui accompagne déjà des communes rurales dans l'IA, l'achat public devient le vecteur d'une industrialisation des usages internes.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">Stellantis Mulhouse : la plateforme STLA One et un savoir-faire interne en IA d'ici 2029</a></h3>
+<div class="meta">Point Éco Alsace • 24/12/2026</div>
+<p>Le site de Mulhouse emploie près de <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">4 500 collaborateurs</a> et assemblera environ 90 000 véhicules en 2026 (Peugeot 308, 308 SW et 408), dans une usine qui réunit forge, fonderie, outillage et assemblage terminal. Son directeur, <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">Manuel Gentile</a>, annonce une transformation majeure portée par l'arrivée de la plateforme <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">STLA One</a>, avec un doublement prévisionnel des volumes annuels et des effectifs de production supplémentaires. L'enjeu de compétences est explicite : batteries, automatisation, maintenance, data et intelligence artificielle, avec l'ambition de développer « d'ici 2029 un savoir-faire interne dans le domaine du digital et de l'IA ». L'entreprise s'appuie pour cela sur les écoles d'ingénieurs, les centres de formation et l'<a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">UIMM</a>, en visant aussi les collèges pour l'attractivité industrielle.</p>
+</div>
+<figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2026-12-26-2.png" alt="Réseau neuronal stylisé dans un cerveau : IA et imagerie médicale" loading="lazy"><figcaption>IA et imagerie cérébrale : l'aide à la décision qui déplace les seuils d'intervention après un AVC (illustration).</figcaption></figure>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">AVC : les HUS pérennisent leur logiciel d'IA et veulent l'étendre à toute l'Alsace</a></h3>
+<div class="meta">L&#x27;Alsace • 24/12/2026</div>
+<p>Après un an d'expérimentation, les <a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">Hôpitaux universitaires de Strasbourg</a> (HUS) ont décidé d'acquérir définitivement le logiciel d'intelligence artificielle qui analyse les IRM des accidents vasculaires cérébraux, identifiant quasi instantanément les zones détruites et celles qui peuvent encore être sauvées. En Alsace, 4 400 AVC sont recensés chaque année, dont 1 800 pris en charge aux HUS. Cette aide à la décision a permis d'étendre chez certains patients les délais d'intervention de <a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">4 h 30 à 9 heures pour une thrombolyse</a> et de 6 à 24 heures pour une thrombectomie ; en mars, une patiente de 74 ans a pu être traitée malgré le dépassement des délais habituels et remarchait huit jours plus tard. Les HUS visent désormais un déploiement à l'échelle régionale — un cas d'usage où l'IA ne remplace pas le radiologue mais déplace les seuils de décision.</p>
+</div>
+</div>
+</div>
+<div class="card" id="zone-territoires">
+<div class="card-head" id="zone-territoires-institutions"><div class="card-title">🏛️ Territoires &amp; institutions<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">Grand Est : la Région supprime son aide au photovoltaïque en autoconsommation collective</a></h3>
+<div class="meta">DNA • 24/12/2026</div>
+<p>Le 17 décembre, la <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">région Grand Est</a> a décidé de supprimer son dispositif d'aide à l'installation photovoltaïque en autoconsommation collective, le Grand Est ayant été la seule région française à en déployer un, selon <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">Lorraine énergie renouvelable</a>. Plusieurs associations membres du réseau <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">Gecler</a> – dont l'Agence de l'énergie et du climat des Ardennes et <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">Alter Alsace énergies</a> – ont fait part de leur inquiétude pour une filière déjà fragilisée par la chute du prix de rachat de l'électricité. La décision intervient la même semaine que le vote du budget régional 2027 et illustre la tension entre ambition énergétique affichée et contraintes budgétaires, sur un sujet où les collectivités portent l'essentiel des projets citoyens.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://france3-regions.franceinfo.fr/grand-est/moselle/metz/les-acteurs-du-cinema-inquiets-apres-la-baisse-des-subventions-de-la-region-grand-est-le-risque-d-un-effondrement-de-la-filiere-regionale-est-reel-3470684.html" target="_blank" rel="noopener">Culture : le cinéma et l'audiovisuel redoutent la coupe de 10 millions d'euros du Grand Est</a></h3>
+<div class="meta">France 3 Grand Est • 23/12/2026</div>
+<p>La région Grand Est a voté le 17 décembre un budget primitif de la culture compris entre <a href="https://france3-regions.franceinfo.fr/grand-est/moselle/metz/les-acteurs-du-cinema-inquiets-apres-la-baisse-des-subventions-de-la-region-grand-est-le-risque-d-un-effondrement-de-la-filiere-regionale-est-reel-3470684.html" target="_blank" rel="noopener">75 et 76 millions d'euros, contre 85 millions en 2025</a>. Le fonds de soutien au cinéma et à l'audiovisuel baisse de 42,5 %, après une première coupe de 25 % il y a deux ans, ce qui met en difficulté une filière régionale d'environ <a href="https://france3-regions.franceinfo.fr/grand-est/moselle/metz/les-acteurs-du-cinema-inquiets-apres-la-baisse-des-subventions-de-la-region-grand-est-le-risque-d-un-effondrement-de-la-filiere-regionale-est-reel-3470684.html" target="_blank" rel="noopener">500 techniciens</a> selon la Fédération des métiers du cinéma Grand Est. Pour le producteur strasbourgeois <a href="https://france3-regions.franceinfo.fr/grand-est/moselle/metz/les-acteurs-du-cinema-inquiets-apres-la-baisse-des-subventions-de-la-region-grand-est-le-risque-d-un-effondrement-de-la-filiere-regionale-est-reel-3470684.html" target="_blank" rel="noopener">Cédric Bonin (Seppia)</a>, la subvention régionale représente un quart du budget d'un film : « ces 25 % vont manquer pour payer le personnel ». Les professionnels évoquent un « risque d'effondrement » de la filière régionale.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">GoVolta : un train low-cost mettrait Strasbourg à 5 h 45 de Bruxelles fin 2027</a></h3>
+<div class="meta">Strasinfo • 23/12/2026</div>
+<p>La compagnie néerlandaise <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">GoVolta</a> a déposé auprès de l'Autorité néerlandaise des consommateurs et des marchés (ACM) un projet de deux trains par jour et par sens entre La Haye et Luxembourg, dont un seul poursuivrait jusqu'à Metz et <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">Strasbourg</a>. Le trajet envisagé relierait Strasbourg (départ 8 h), Metz, Luxembourg, Charleroi, <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">Bruxelles-Midi (13 h 45)</a>, Anvers, Rotterdam et La Haye (16 h 26), avec environ 5 h 45 pour Bruxelles contre moins de quatre heures en TGV direct. L'ACM a ouvert la voie en septembre 2026, mais GoVolta doit encore obtenir des sillons : le dossier évoque un démarrage au plus tôt le <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">12 décembre 2027</a> et plus probablement le 28 janvier 2028. Sur le même axe, <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">SNCF Voyageurs</a> a notifié un projet de TGV Bruxelles-Bâle via Strasbourg, visé pour le 3 juillet 2027.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.ici.fr/grand-est/alsace-cea/allemagne-du-changement-pour-les-controles-aux-frontieres-a-partir-du-1er-janvier-2415149" target="_blank" rel="noopener">Frontière : l'Allemagne déplace ses contrôles dans une zone de 30 kilomètres</a></h3>
+<div class="meta">ICI Alsace • 23/12/2026</div>
+<p>À partir du <a href="https://www.ici.fr/grand-est/alsace-cea/allemagne-du-changement-pour-les-controles-aux-frontieres-a-partir-du-1er-janvier-2415149" target="_blank" rel="noopener">1er janvier 2027</a>, l'Allemagne fait évoluer ses contrôles à la frontière : le nombre de fonctionnaires affectés reste identique et le volume de contrôles ne diminue pas, mais ceux-ci se déplaceront dans un rayon de 30 kilomètres autour de la frontière, sous forme de contrôles volants plutôt que stationnaires. Le dispositif devrait alléger les bouchons sur les axes les plus saturés, notamment entre <a href="https://www.ici.fr/grand-est/alsace-cea/allemagne-du-changement-pour-les-controles-aux-frontieres-a-partir-du-1er-janvier-2415149" target="_blank" rel="noopener">Kehl et Strasbourg</a>, dont les maires se sont prononcés contre des contrôles systématiques qui ralentissent les échanges. La mesure s'inscrit dans un régime dérogatoire à l'espace Schengen reconduit jusque-là et prolonge un sujet devenu structurant pour le bassin de vie transfrontalier alsacien.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-lecture-transversale"><div class="card-title">🧭 Lecture transversale<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body prose">
+<h3>Économie &amp; entreprises</h3>
+<ul>
+<li>L'effet marché de Noël a deux visages : il <a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">fait flamber les nuitées de 94 à 116 % en décembre</a> tout en laissant des commerçants strasbourgeois avec une <a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">fréquentation correcte mais un panier moyen en retrait</a>.</li>
+<li>La consommation alimentaire se déplace vers les pôles de proximité : les <a href="https://www.dna.fr/economie/2026/12/24/autour-de-5-000-commandes-enregistrees-a-la-halle-du-marche-gare-un-noel-fructueux" target="_blank" rel="noopener">5 000 commandes de la Halle du Marché Gare</a> montrent une alternative à la saturation du centre-ville.</li>
+<li>Les reconversions industrielles longues restent d'actualité hors Alsace : la <a href="https://radiomelodie.com/a/23753-lancienne-cokerie-de-carling-se-prepare-a-accueillir-de-nouveaux-industriels" target="_blank" rel="noopener">cokerie de Carling</a>, dépolluée à moitié vingt ans après l'arrêt, prépare l'accueil de <a href="https://radiomelodie.com/a/21259-un-million-de-t-shirts-seront-traites-quotidiennement-par-la-future-entreprise-americaine-circ" target="_blank" rel="noopener">Circ</a>.</li>
+</ul>
+<h3>Innovation &amp; IA</h3>
+<ul>
+<li>Aucune actualité robotique propre à l'Alsace cette semaine : la matière de la fenêtre est IA, santé et compétences industrielles.</li>
+<li>L'IA change d'échelle par les acheteurs publics : la <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">plateforme multi-usages de la CeA</a> transforme un usage interne en marché structuré de 100 000 à 500 000 euros.</li>
+<li>En santé, la <a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">pérennisation du logiciel d'AVC des HUS</a> montre une IA qui déplace des seuils cliniques (4 h 30 → 9 h, 6 h → 24 h) plutôt qu'elle ne remplace un métier.</li>
+<li>Dans l'industrie, l'IA reste un enjeu de <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">compétences internes</a> : la feuille de route de Stellantis Mulhouse fixe un savoir-faire data et IA d'ici 2029, adossé aux écoles et à l'UIMM.</li>
+</ul>
+<h3>Territoires &amp; institutions</h3>
+<ul>
+<li>Le budget régional 2027 produit ses premiers arbitrages visibles : <a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">fin de l'aide à l'autoconsommation collective</a> d'un côté, <a href="https://france3-regions.franceinfo.fr/grand-est/moselle/metz/les-acteurs-du-cinema-inquiets-apres-la-baisse-des-subventions-de-la-region-grand-est-le-risque-d-un-effondrement-de-la-filiere-regionale-est-reel-3470684.html" target="_blank" rel="noopener">coupe de 42,5 % du fonds cinéma</a> de l'autre.</li>
+<li>La mobilité transfrontalière reste portée par des opérateurs privés : <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">GoVolta</a> et <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">SNCF Voyageurs</a> visent Bruxelles par Strasbourg, pendant que l'Allemagne <a href="https://www.ici.fr/grand-est/alsace-cea/allemagne-du-changement-pour-les-controles-aux-frontieres-a-partir-du-1er-janvier-2415149" target="_blank" rel="noopener">desserre ses contrôles frontaliers</a>.</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body prose">
+<h3>Horizon court (0–6 mois)</h3>
+<ul>
+<li>Tourisme : le bilan chiffré des <a href="https://france3-regions.franceinfo.fr/grand-est/bas-rhin/strasbourg-0/sur-le-marche-de-noel-de-strasbourg-les-commercants-saluent-une-bonne-frequentation-meme-si-le-pouvoir-d-achat-des-visiteurs-semble-en-berne-3471239.html" target="_blank" rel="noopener">huit marchés strasbourgeois</a> et la <a href="https://www.lalsace.fr/environnement/2026/12/24/sciences-environnement-sante-que-retenir-de-l-annee-en-alsace" target="_blank" rel="noopener">pérennisation du logiciel d'IA des HUS</a> pèseront sur les arbitrages de début 2027.</li>
+<li>Énergie : la fin de l'<a href="https://www.dna.fr/economie/2026/12/24/photovoltaique-le-grand-est-supprime-son-aide-a-l-autoconsommation-collective" target="_blank" rel="noopener">aide régionale à l'autoconsommation collective</a> obligera les porteurs de projets citoyens à chercher d'autres montages dès le premier trimestre.</li>
+</ul>
+<h3>Horizon moyen (1–3 ans)</h3>
+<ul>
+<li>Industrie : la trajectoire de <a href="https://pointecoalsace.fr/paroles-dexpert/manuel-gentile-directeur-de-lusine-stellantis-mulhouse-170d6556-5f2c-477c-b489-70bca5412090" target="_blank" rel="noopener">STLA One à Mulhouse</a> et son objectif de compétences data et IA d'ici 2029 feront de la formation industrielle un facteur de maintien d'activité.</li>
+<li>Rail : le démarrage possible de <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">GoVolta</a> et du <a href="https://strasinfo.fr/2026/12/23/train-low-cost-strasbourg-bruxelles-la-haye/" target="_blank" rel="noopener">TGV Bruxelles-Bâle via Strasbourg</a> redessinera l'offre vers Bruxelles d'ici 2027-2028.</li>
+<li>Achats publics : les consultations IA de la <a href="https://projets-achats.marches-publics.gouv.fr/project/67679" target="_blank" rel="noopener">CeA</a> devraient entraîner un effet d'entraînement sur les PME du numérique alsacien.</li>
+</ul>
+<h3>Horizon long (3–10 ans)</h3>
+<ul>
+<li>Friches : la <a href="https://radiomelodie.com/a/23753-lancienne-cokerie-de-carling-se-prepare-a-accueillir-de-nouveaux-industriels" target="_blank" rel="noopener">reconversion de la cokerie de Carling</a> fixe l'horizon — quinze ans de concession et 17 millions d'euros HT pour rendre un site de 43 hectares à nouveau productif.</li>
+<li>Economie du tourisme : la <a href="https://www.dna.fr/economie/2026/12/22/116-a-colmar-94-a-strasbourg-les-marches-de-noel-font-flamber-les-prix-des-hebergements" target="_blank" rel="noopener">surcote des nuitées alsaciennes en décembre</a> pose la question d'un modèle de saisonnalité concentré sur quarante jours.</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-signaux-faibles"><div class="card-title">📡 Signaux faibles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body weak">
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<p><strong>1. Bracker à Wintzenheim : cessation d'activité publiée au BODACC</strong> Le <a href="https://alsace-industrie.com/actualites/2026/12/bracker-a-wintzenheim-cessation-d-activite-et-dissolution-publiees-au" target="_blank" rel="noopener">BODACC du 23 décembre</a> publie la cessation d'activité et la dissolution de <a href="https://alsace-industrie.com/actualites/2026/12/bracker-a-wintzenheim-cessation-d-activite-et-dissolution-publiees-au" target="_blank" rel="noopener">Bracker</a>, fabricant de machines pour l'industrie textile à Wintzenheim, qui comptait de 20 à 49 salariés en 2024 selon Sirene.</p>
+<ul>
+<li><a href="https://alsace-industrie.com/actualites/2026/12/bracker-a-wintzenheim-cessation-d-activite-et-dissolution-publiees-au" target="_blank" rel="noopener">https://alsace-industrie.com/actualites/2026/12/bracker-a-wintzenheim-cessation-d-activite-et-dissolution-publiees-au</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<p><strong>2. Shimming : les arnaques à la carte bancaire se multiplient en Alsace</strong> En cette fin d'année 2026, les cas de <a href="https://www.ici.fr/grand-est/alsace-cea/escroquerie-comment-se-proteger-du-shimming-cette-arnaque-a-la-carte-bancaire-5084920" target="_blank" rel="noopener">shimming</a> se multiplient en Alsace ; les gendarmes du Haut-Rhin appellent à la vigilance face à cette escroquerie difficilement détectable sur les distributeurs automatiques de billets.</p>
+<ul>
+<li><a href="https://www.ici.fr/grand-est/alsace-cea/escroquerie-comment-se-proteger-du-shimming-cette-arnaque-a-la-carte-bancaire-5084920" target="_blank" rel="noopener">https://www.ici.fr/grand-est/alsace-cea/escroquerie-comment-se-proteger-du-shimming-cette-arnaque-a-la-carte-bancaire-5084920</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<p><strong>3. Strasbourg, cinquième ville d'Europe la plus recherchée sur Google pour Noël</strong> L'étude de <a href="https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/" target="_blank" rel="noopener">TUI Musement</a> classe Strasbourg 5e ville européenne avec 140 560 recherches liées aux fêtes entre novembre 2025 et octobre 2026, devant Amsterdam (139 630) et derrière Londres (272 320) ; Colmar est exclue du panel des villes de plus de 150 000 habitants.</p>
+<ul>
+<li><a href="https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/" target="_blank" rel="noopener">https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<p><strong>4. Volgelsheim : la résidence pour seniors reprise par un EHPAD associatif</strong> En redressement judiciaire, la <a href="https://www.ici.fr/grand-est/alsace-cea/volgelsheim/c-est-un-beau-cadeau-la-residence-pour-seniors-de-volgelsheim-est-sauvee-les-proches-soulages-2959620" target="_blank" rel="noopener">résidence pour seniors de Volgelsheim</a> a été reprise par l'EHPAD associatif la Roselière de Kunheim, ce qui rassure une cinquantaine de résidents et leurs proches.</p>
+<ul>
+<li><a href="https://www.ici.fr/grand-est/alsace-cea/volgelsheim/c-est-un-beau-cadeau-la-residence-pour-seniors-de-volgelsheim-est-sauvee-les-proches-soulages-2959620" target="_blank" rel="noopener">https://www.ici.fr/grand-est/alsace-cea/volgelsheim/c-est-un-beau-cadeau-la-residence-pour-seniors-de-volgelsheim-est-sauvee-les-proches-soulages-2959620</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<p><strong>5. Marchés de Noël : plusieurs rendez-vous alsaciens prolongent au-delà du 25 décembre</strong> Après la fermeture du marché de Strasbourg, <a href="https://www.ici.fr/grand-est/alsace-cea/alsace-les-marches-de-noel-encore-ouverts-apres-le-25-decembre-4611724" target="_blank" rel="noopener">d'autres marchés restent ouverts en Alsace</a> ; <a href="https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/" target="_blank" rel="noopener">Colmar ferme le 29 décembre, Haguenau le 30 et Obernai le 31 décembre 2026</a>.</p>
+<ul>
+<li><a href="https://www.ici.fr/grand-est/alsace-cea/alsace-les-marches-de-noel-encore-ouverts-apres-le-25-decembre-4611724" target="_blank" rel="noopener">https://www.ici.fr/grand-est/alsace-cea/alsace-les-marches-de-noel-encore-ouverts-apres-le-25-decembre-4611724</a></li>
+<li><a href="https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/" target="_blank" rel="noopener">https://strasinfo.fr/2026/12/24/noel-strasbourg-classement-google-europe/</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<footer><p>Archives HERMES · <a href="index.html">page passerelle</a></p></footer>
+</div>
+<script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+</script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return;
+  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body>
+</html>

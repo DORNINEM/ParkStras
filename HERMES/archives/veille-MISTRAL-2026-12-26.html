@@ -237,7 +237,7 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
 }
 @media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
 </style></head>
-<body>
+<body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">8</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-synthese">Synthèse</a><a class="vt" href="#zone-mistral-en-france">🇫🇷 Mistral en France</a><a class="vt" href="#zone-mistral-en-europe-dans-le">🌍 Mistral en Europe & dans le monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">💼 Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective-2">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">💰 Tarifs du moment</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 8 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-synthese">Synthèse</a><a class="vt" href="#zone-mistral-en-france">Mistral en France</a><a class="vt" href="#zone-mistral-en-europe-dans-le">Mistral en Europe & dans le monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective-2">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">Tarifs du moment</a></div></div></nav>
 <div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-MISTRAL-2026-12-26.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
 <script id="veille-audio-banner-js">(function(){
   var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
@@ -247,7 +247,6 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
     if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
   });
 })();</script>
-<span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">8</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-synthese">Synthèse</a><a class="vt" href="#zone-mistral-en-france">🇫🇷 Mistral en France</a><a class="vt" href="#zone-mistral-en-europe-dans-le">🌍 Mistral en Europe & dans le monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">💼 Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective-2">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">💰 Tarifs du moment</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 8 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-synthese">Synthèse</a><a class="vt" href="#zone-mistral-en-france">Mistral en France</a><a class="vt" href="#zone-mistral-en-europe-dans-le">Mistral en Europe & dans le monde</a><a class="vt" href="#zone-usages-cas-d-usage-entreprises">Usages & cas d'usage entreprises</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective-2">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a><a class="vt" href="#zone-tarifs-du-moment">Tarifs du moment</a></div></div></nav>
 <div class="wrap">
   <header>
     <div>
@@ -431,6 +430,27 @@ html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144
 <script>
 function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
 </script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return;
+  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
 <script id="veille-toc-js">
 (function(){
   var HAUT = '#veille-toc-haut';
@@ -653,26 +673,5 @@ html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rg
   window.__cpContenu = function(el){ return contenu(el); };
 })();
 </script>
-<!-- theme-toggle -->
-<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
-  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
-</a>
-<script>
-(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
-  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
-function hvToggleTheme(e){if(e)e.preventDefault();
-  var cur=document.documentElement.dataset.theme||'dark';
-  var nxt=(cur==='dark')?'light':'dark';
-  document.documentElement.dataset.theme=nxt;
-  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
-  hvPaint();}
-function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
-  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
-  if(!i||!t)return;
-  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
-  t.textContent=dark?'Mode clair':'Mode sombre';}
-document.addEventListener('DOMContentLoaded',hvPaint);
-</script>
-
 </body>
 </html>
