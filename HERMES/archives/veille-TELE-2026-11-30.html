@@ -122,48 +122,71 @@
 @media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
 </style>
 <style id="veille-toc-css">
-#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
- padding:10px 160px 10px 18px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.92);
- backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);}
-html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(14,116,144,.22);}
-#veille-toc .vt-lab{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.14em;
- text-transform:uppercase;opacity:.55;margin-right:4px;}
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
 #veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
  text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
- white-space:nowrap;transition:transform .15s;animation:vtGlow 2.6s ease-in-out infinite;}
+ white-space:nowrap;transition:transform .15s;}
 #veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
-@keyframes vtGlow{0%,100%{box-shadow:0 0 4px rgba(64,220,255,.18);}50%{box-shadow:0 0 14px rgba(64,220,255,.45);}}
 .retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
  border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
  text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
 .retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
-/* Ancre du sommaire : une VRAIE boîte (1 px, invisible) et non un span vide — certains moteurs
-   ignorent le défilement vers un élément sans boîte. */
 #veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
-/* sous la barre collante : sans cela, le titre visé arrive caché derrière elle */
 [id^="zone-"]{scroll-margin-top:72px}
 [id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
-/* TÉLÉPHONE : la barre tient sur UNE ligne et se balaie du doigt. Sans cela les pastilles
-   passent à la ligne (mesuré le 27/11/2026, écran 390 × 844 : 5 lignes, 229 px de haut, soit
-   27 % de l'écran) et, comme la barre est collante, elle ne s'efface jamais pour rendre la
-   place. Une seule ligne, défilante horizontalement, garde le sommaire accessible et discret. */
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
 @media (max-width:700px){
-  /* Le bouton de thème est FIXE en haut à droite (124 px de large sur un écran de 390 px) et
-     se superposait à la barre : les appuis à droite tombaient dessus au lieu de la pastille —
-     d'où « sur mon Safari mobile le bloc du sommaire ne défile pas ». On lui réserve sa place
-     dans la barre (comme les 160 px du bureau) et on le réduit à son icône. */
   html .theme-toggle{top:11px;right:12px;padding:6px 9px}
   html .theme-toggle #hv-tt{display:none}
-  #veille-toc{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
-   scrollbar-width:none;padding:7px 64px 7px 10px;margin-bottom:10px;}
-  #veille-toc::-webkit-scrollbar{display:none}
-  #veille-toc a.vt{flex:0 0 auto;font-size:.76rem;padding:6px 11px;}
-  #veille-toc .vt-lab{font-size:.66rem;margin-right:2px;}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
   [id^="zone-"]{scroll-margin-top:54px}
   .retour-haut{padding:6px 11px}
 }
-@media (prefers-reduced-motion:reduce){#veille-toc a.vt{animation:none;}}
-</style></head><body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><span class="vt-lab">Sommaire</span><a class="vt" href="#zone-france-2">🇫🇷 France</a><a class="vt" href="#zone-europe-hors-france">🌍 Europe hors France</a><a class="vt" href="#zone-monde-2">🌐 Monde</a><a class="vt" href="#zone-juridique-reglementaire">⚖️ Juridique & Réglementaire</a><a class="vt" href="#zone-metiers-de-la-telesurveillance">💼 Métiers de la télésurveillance</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-synthese">🧭 Synthèse</a></nav>
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style></head><body><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">7</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france-2">🇫🇷 France</a><a class="vt" href="#zone-europe-hors-france">🌍 Europe hors France</a><a class="vt" href="#zone-monde-2">🌐 Monde</a><a class="vt" href="#zone-juridique-reglementaire">⚖️ Juridique & Réglementaire</a><a class="vt" href="#zone-metiers-de-la-telesurveillance">💼 Métiers de la télésurveillance</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-synthese">🧭 Synthèse</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 7 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france-2">France</a><a class="vt" href="#zone-europe-hors-france">Europe hors France</a><a class="vt" href="#zone-monde-2">Monde</a><a class="vt" href="#zone-juridique-reglementaire">Juridique & Réglementaire</a><a class="vt" href="#zone-metiers-de-la-telesurveillance">Métiers de la télésurveillance — focus impacts IA</a><a class="vt" href="#zone-prospective">Prospective — tendances de fond</a><a class="vt" href="#zone-synthese">Synthèse — 5 signaux faibles à surveiller</a></div></div></nav>
 <div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-TELE-2026-11-30.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
 <script id="veille-audio-banner-js">(function(){
   var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
@@ -331,56 +354,6 @@ function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='
 document.addEventListener('DOMContentLoaded',hvPaint);
 </script>
 
-<script id="veille-toc-js">
-(function(){
-  var HAUT = '#veille-toc-haut';
-  var depart = null, contact = 0;
-  function cible_de(h){ return h === HAUT ? null : document.getElementById(h.slice(1)); }
-  function marge(){                                   /* hauteur réelle de la barre, + air */
-    var b = document.getElementById('veille-toc');
-    return (b ? Math.round(b.getBoundingClientRect().height) : 52) + 10;
-  }
-  function pos(el){
-    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
-    return Math.max(0, Math.round(y) - marge());
-  }
-  function aller(c){
-    var y = c ? pos(c) : 0;
-    window.scrollTo(0, y);
-    if (Math.abs((window.pageYOffset || 0) - y) > 4) {   /* le moteur a ramené la page : on rejoue */
-      setTimeout(function(){ window.scrollTo(0, y); }, 60);
-    }
-  }
-  function lien(e){
-    return e.target && e.target.closest ? e.target.closest('a.retour-haut, #veille-toc a.vt') : null;
-  }
-  function suivre(e){
-    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
-    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
-  }
-  function relacher(e){
-    var a = lien(e) || (depart ? depart.lien : null), d = depart;
-    depart = null;
-    if (!a) return;
-    if (d) {                                          /* appui ou balayage ? */
-      var t = e.changedTouches ? e.changedTouches[0] : null;
-      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
-      if (bouge || Date.now() - d.t > 700) return;     /* balayage : on laisse la page défiler */
-    }
-    var h = a.getAttribute('href') || '';
-    if (h.charAt(0) !== '#') return;
-    e.preventDefault();
-    var c = cible_de(h);
-    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
-    aller(c);
-    setTimeout(function(){ aller(c); }, 120);          /* après un éventuel rappel de focus */
-  }
-  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
-  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
-  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
-  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
-})();
-</script>
 <style id="copier-css">
 .cp-blk{position:relative}
 .cp-btn{position:absolute;top:10px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
@@ -508,6 +481,99 @@ html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rg
 
   /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
   window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
 })();
 </script>
 </body></html>
