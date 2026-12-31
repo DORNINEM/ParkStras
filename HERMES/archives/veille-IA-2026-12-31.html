@@ -1,0 +1,627 @@
+<!doctype html><html lang="fr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veille IA global — jeudi 31 décembre 2026</title>
+  <style>:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+    .dark {
+      --bg:#0b1220; --panel:var(--ink); --ink:#f3f4f6; --muted:#d1d5db;
+      --border:var(--ink); --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%,#a78bfa29,transparent),
+        radial-gradient(900px 600px at -10% 10%,#22d3ee29,transparent),
+        var(--bg);
+      color:var(--ink); line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+    header{
+      display:grid; grid-template-columns: 1fr auto; align-items:center; gap:14px;
+      padding:22px 22px 20px; border:1px solid var(--border);
+      background:linear-gradient(180deg,#0b1220,var(--panel));
+      border-radius: var(--radius); color:#fff;
+      box-shadow: var(--shadow);
+    }
+    header h1{font-size:1.6rem;margin:0;letter-spacing:-.2px}
+    header p{margin:0;opacity:.85;font-size:.95rem}
+    header time{font-variant-numeric: tabular-nums}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .kpi{
+      border:1px solid var(--border); background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-radius:14px; padding:14px 16px;
+    }
+    .dark .kpi{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .kpi-click{cursor:pointer;transition:box-shadow .3s}
+    .kpi-click:hover{box-shadow:0 0 0 2px var(--accent,#40dcff)}
+    .zone-flash{animation:zflash 1.6s ease}
+    @keyframes zflash{0%{box-shadow:0 0 0 3px rgba(64,220,255,.9)}70%{box-shadow:0 0 0 3px rgba(64,220,255,.35)}100%{box-shadow:0 0 0 0 rgba(64,220,255,0)}}
+    .kpi .value{font-size:1.15rem;margin-top:6px;font-weight:700}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--border);background:var(--panel);color:var(--ink)}
+    .pill.blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .pill.green{background:#10b981;color:#fff;border-color:#10b981}
+    .pill.yellow{background:#f59e0b;color:#fff;border-color:#f59e0b}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{border:1px solid var(--border);background:linear-gradient(180deg,var(--panel),var(--bg));border-radius:18px;box-shadow:var(--shadow)}
+    .dark .card{background:linear-gradient(180deg,var(--panel),#0b1220)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .card-title{font-size:1.05rem;font-weight:700}
+    .card-body{padding:12px 18px 18px}
+    .item{border-top:1px solid var(--border);padding:14px 0}
+    .item:first-child{border-top:0;padding-top:0}
+    .item h3{margin:0 0 6px;font-size:.98rem;line-height:1.4}
+    .item h3 a{color:var(--accent-2);text-decoration:none}
+    .item h3 a:hover{text-decoration:underline}
+    .meta{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .item p{margin:0;font-size:.92rem;color:var(--ink)}
+    .dark .item p{color:#e5e7eb}
+    .arxiv-section{margin-top:22px}
+    .arxiv-section h2{font-size:1.1rem;margin:0 0 10px}
+    .arxiv-empty{border:1px dashed var(--border);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.92rem;background:var(--panel)}
+    footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem}
+    footer p{margin:4px 0}
+    @media (min-width: 860px){
+    }
+    @media (min-width: 1080px){
+    }
+  
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.28);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .signal{background:rgba(64,220,255,.05);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:10px 0}
+    .signal h4{margin:0 0 6px;font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--accent)}
+    .signal p{margin:4px 0;font-size:14.5px;color:var(--ink)}
+    .signal .src{margin-top:8px;font-size:12px;word-break:break-all}
+    .signal .src a{color:var(--accent-2);text-decoration:none}
+    .signal .src a:hover{text-decoration:underline}
+    .pill.tricolor{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+    .flag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.08em;
+          text-transform:uppercase;color:#ffd9a0;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.45);
+          border-radius:999px;padding:2px 9px;margin-bottom:6px}
+    .intro{background:rgba(179,255,71,.05);border:1px solid rgba(64,220,255,.3);border-left:3px solid var(--accent);
+           border-radius:10px;padding:13px 18px;margin:0 0 14px;font-size:14px;color:var(--ink)}
+    .intro p{margin:0}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head><body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-IA-2026-12-31.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">7</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-france">🇫🇷 France</a><a class="vt" href="#zone-europe">🌍 Europe hors France</a><a class="vt" href="#zone-monde">🌐 Monde</a><a class="vt" href="#zone-synthese">🧭 Synthèse</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-focus-mistral">🇫🇷 Focus Mistral</a><a class="vt" href="#zone-java">🏢 IA auto-hébergée</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 7 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-france">France</a><a class="vt" href="#zone-europe">Europe hors France</a><a class="vt" href="#zone-monde">Monde</a><a class="vt" href="#zone-synthese">Synthèse — 5 signaux faibles à surveiller</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-focus-mistral">Focus Mistral</a><a class="vt" href="#zone-java">IA auto-hébergée : Java & Jira</a></div></div></nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🤖 Veille IA global</h1>
+      <p>Sources FR/EU + Monde — généré automatiquement par Hermes</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous</p>
+    </div>
+    <time datetime="2026-12-31">jeudi 31 décembre 2026</time>
+  </header>
+  <div class="intro"><p>Édition du jeudi 31 décembre 2026. Fenêtre de recherche du 24 au 31 décembre 2026 (7 jours glissants), dans le prolongement de l'édition du 28/12 : aucun article déjà publié n'est repris sans développement nouveau. La semaine de Noël s'achève sur un front cyber tous azimuts — sites de l'Assemblée nationale et des élections législatives défigurés, vol de code de Gemini 4 Hydrogen et Carbon chez Google, tentatives d'intrusion comparables bloquées chez Anthropic — et sur une réponse politique française qui engage 130 millions d'euros et cite Mistral dans sa cyberdéfense. Côté marché, Broadcom prête jusqu'à 15,7 milliards de dollars à Oracle pour les puces Jalapeño d'OpenAI, la Corée du Sud lance une société d'IA de frontière dotée d'au moins 9 000 milliards de wons et Alibaba met à jour sa gamme voix et image. Deux rubriques structurantes accompagnent les actualités : « Focus Mistral », qui suit le laboratoire français, et « IA auto-hébergée : Java &amp; Jira », consacrée à l'outillage développeur exécuté sur infrastructure propre.</p></div>
+  <div class="kpis">
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-france');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🇫🇷 France"><div class="label">🇫🇷 France</div><div class="value">5</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-europe');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌍 Europe hors France"><div class="label">🌍 Europe hors France</div><div class="value">3</div></div>
+<div class="kpi kpi-click" onclick="var z=document.getElementById('zone-monde');z&&z.scrollIntoView({behavior:'smooth'});z&&z.classList.add('zone-flash');setTimeout(function(){z&&z.classList.remove('zone-flash')},1600)" title="Aller à la section 🌐 Monde"><div class="label">🌐 Monde</div><div class="value">7</div></div>
+  </div>
+  <div class="badges">
+    <span class="pill blue">📰 22 articles</span>
+    <span class="pill green">📅 jeudi 31 décembre 2026</span>
+    <span class="pill tricolor">🇫🇷 Focus Mistral : 3</span>
+    <span class="pill yellow">🧭 5 signaux faibles</span>
+    <span class="pill blue">🏢 Java &amp; Jira : 4</span>
+  </div>
+  <div class="grid">
+<div class="card">
+<div class="card-head" id="zone-france"><div class="card-title">🇫🇷 France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.leparisien.fr/high-tech/cyberattaque-le-parquet-ouvre-une-enquete-apres-le-piratage-des-sites-de-lassemblee-nationale-30-12-2026-M6DX3T333VAAZB5AUFKUO6GBKU.php" target="_blank">Les sites de l'Assemblée nationale et des élections législatives défigurés par « 0xRuby », le parquet ouvre une enquête</a></h3>
+<div class="meta">Le Parisien / franceinfo / Le Monde • 30/12/2026</div>
+<p>Dans la nuit du 29 au 30 décembre, les sites de l'Assemblée nationale et des élections législatives ont affiché une page noire portant le message « Defaced by 0xRuby » avant d'être placés en maintenance. L'ANSSI a détecté la défiguration du site public peu avant minuit le 29 décembre et accompagne l'Assemblée dans ses mesures de remédiation. La section cybercriminalité du parquet de Paris a ouvert une enquête pour « entrave au fonctionnement », « accès et maintien frauduleux » dans un système de traitement automatisé de données de l'État, « modification frauduleuse de données » et association de malfaiteurs. Le pseudonyme 0xRuby avait déjà revendiqué l'intrusion et le vol de données au service de consultation du plan cadastral, annoncés par Bercy le 29 décembre pour la nuit du 23 au 24. L'entourage de Yaël Braun-Pivet indique qu'aucun vol n'est confirmé à ce stade : le pirate revendique des données de milliers d'élus alors qu'« il n'y a que 577 députés », et le système de vote de l'hémicycle n'est pas connecté. Sources : <a href="https://www.leparisien.fr/high-tech/cyberattaque-le-parquet-ouvre-une-enquete-apres-le-piratage-des-sites-de-lassemblee-nationale-30-12-2026-M6DX3T333VAAZB5AUFKUO6GBKU.php" target="_blank">Le Parisien, 30/12/2026</a> ; <a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-sites-de-l-assemblee-nationale-et-des-elections-legislatives-pirates_8349425.html" target="_blank">franceinfo, 30/12/2026</a> ; <a href="https://www.lemonde.fr/pixels/article/2026/12/30/cyberattaque-les-sites-de-l-assemblee-nationale-et-des-elections-legislatives-inaccessibles-mercredi-matin_6826564_4408996.html" target="_blank">Le Monde, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank">« Vague de cyberattaques sans précédent » : Lecornu engage 130 M€ sur l'IA et priorise la sécurisation de l'État</a></h3>
+<div class="meta">franceinfo / Le Monde / Le Monde Informatique / ActuIA • 30/12/2026</div>
+<p>Le 30 décembre, Sébastien Lecornu a annoncé sur X qu'il fixerait « dès janvier » à chaque ministre ses priorités en matière de cybersécurité et que la sécurisation des systèmes informatiques existants de l'État devait désormais primer sur le développement de nouveaux usages numériques. Le Premier ministre estime que l'IA permet « une industrialisation des attaques » qui met à rude épreuve les capacités françaises, tout en rappelant qu'elle « ne rend pas caduques les règles élémentaires de sécurité informatique ». Il engage <strong>130 millions d'euros</strong> de France 2030 pour automatiser la détection des attaques et la correction des failles — volet IA du plan cybersécurité de 200 millions d'euros détaillé le 4 décembre —, demande les décrets d'application de la loi NIS 2 promulguée le 23 décembre « en quelques semaines », et cite Mistral parmi les partenaires d'une cyberdéfense « reposant sur des intelligences artificielles souveraines ». Le Monde Informatique précise les échéances de la feuille de route : MFA pour tous les administrateurs de SI ministériels au 31 décembre 2026, puis pour les systèmes à enjeux au 28 février 2027 et pour tout le SI de l'État au 28 février 2028 ; les ministères devront consacrer au moins <strong>5 % de leur budget numérique</strong> à la cybersécurité dès 2027, un objectif porté à 10 % d'ici 2030 selon ActuIA. Sources : <a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank">franceinfo, 30/12/2026</a> ; <a href="https://www.lemonde.fr/politique/article/2026/12/30/pour-lutter-contre-la-vague-de-cyberattaques-sans-precedent-et-les-menaces-de-l-ia-sebastien-lecornu-veut-accelerer-la-securisation-des-systemes-informatiques_6826594_823448.html" target="_blank">Le Monde, 30/12/2026</a> ; <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat" target="_blank">Le Monde Informatique, 30/12/2026</a> ; <a href="https://www.actuia.com/veille/2026-12-30/" target="_blank">ActuIA, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.zdnet.fr/actualites/nexpublica-instrument-souverain-de-la-caisse-des-depots-sur-lagentique-511070.htm" target="_blank">Caisse des Dépôts et Bain Capital prennent le contrôle conjoint de Nexpublica pour l'IA agentique des collectivités</a></h3>
+<div class="meta">ZDNet France / Caisse des Dépôts • 29/12/2026</div>
+<p>La Caisse des Dépôts, à l'origine de Nexpublica devenue société autonome en 2025, entre au capital de l'éditeur aux côtés de <strong>Bain Capital Europe</strong> : les deux actionnaires assureront le contrôle conjoint avec l'équipe de management, selon l'accord de négociation exclusive annoncé le 22 décembre et détaillé par ZDNet le 29. L'opération s'inscrit dans le programme <strong>Territoires d'IA</strong> de la Banque des Territoires, officialisé en mai 2026, qui vise à développer une IA souveraine dans les collectivités. La Caisse compte sur Nexpublica pour intégrer l'IA dans les outils quotidiens des agents territoriaux et pour « le déploiement à grande échelle de l'IA agentique » ; l'éditeur héberge ses suites sur des infrastructures souveraines. Aucun montant n'a été communiqué et la finalisation est visée au premier semestre 2027. Pour une collectivité, le signal est celui d'un acteur public qui prend le contrôle d'un fournisseur d'outils agentiques plutôt que de rester dépendant d'un éditeur étranger. Sources : <a href="https://www.zdnet.fr/actualites/nexpublica-instrument-souverain-de-la-caisse-des-depots-sur-lagentique-511070.htm" target="_blank">ZDNet France, 29/12/2026</a> ; <a href="https://www.caissedesdepots.fr/presse/la-caisse-des-depots-entre-en-negociation-exclusive-avec-bain-capital-europe-en-vue-dun" target="_blank">Caisse des Dépôts, 22/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.rtl.fr/culture/musique/tout-a-ete-pompe-la-patronne-de-la-sacem-denonce-sur-rtl-le-braquage-du-siecle-de-l-ia-generative-qui-a-aspire-toute-la-creation-humaine-7900711687" target="_blank">« Tout a été pompé » : la patronne de la Sacem dénonce « le braquage du siècle » de l'IA générative</a></h3>
+<div class="meta">RTL • 30/12/2026</div>
+<p>Invitée sur RTL le 30 décembre, <strong>Cécile Rap-Veber</strong>, directrice générale de la Sacem, accuse l'intelligence artificielle générative d'avoir signé « le braquage du siècle » en ayant « aspiré toute la création humaine » — chanson, livres, photographie, information, cinéma. Elle affirme que <strong>50 % des 150 000 titres</strong> qui arrivent chaque jour sur les plateformes de streaming sont produits par IA, en citant une étude, et dénonce des contenus « recrachés » en résumés synthétiques qui ont « pour but de remplacer les droits d'auteur et les droits des journalistes ». La dirigeante distingue l'IA classique, qu'elle ne remet pas en cause, de l'IA générative, « là pour venir remplacer la création humaine », et appelle à légiférer pour protéger les artistes. La Sacem perçoit et répartit les droits d'auteur des créateurs de musique. Sources : <a href="https://www.rtl.fr/culture/musique/tout-a-ete-pompe-la-patronne-de-la-sacem-denonce-sur-rtl-le-braquage-du-siecle-de-l-ia-generative-qui-a-aspire-toute-la-creation-humaine-7900711687" target="_blank">RTL, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.bfmtv.com/politique/elections/presidentielle/video-clip-ia-en-reference-a-retour-vers-le-futur-parodie-de-la-flamme-quel-objectif-derriere-les-dernieres-videos-partagees-par-francois-hollande_VN-202612300306.html" target="_blank">François Hollande relaie un clip généré par IA inspiré de « Retour vers le futur »</a></h3>
+<div class="meta">BFMTV / Capital / Linformatique.org • 26-30/12/2026</div>
+<p>Dans la nuit du réveillon de Noël, François Hollande a relayé sur X un clip de 1 min 30 intitulé « Retour pour un meilleur futur », <strong>généré par IA</strong>, où l'ancien président traverse Paris au volant d'une DeLorean et alerte son double de 2017 sur la situation politique du pays avant d'arriver à l'Élysée. La vidéo, d'abord publiée par le compte « Un meilleur futur » et présentée comme un cadeau d'un ami avec l'accord de l'intéressé, a des allures de clip de campagne alors que François Hollande ne s'est pas déclaré candidat à la présidentielle de 2027 ; BFMTV, qui revient le 30 décembre sur ces vidéos et sur une parodie de « La Flamme », s'interroge sur leur objectif. Capital, le 26 décembre, rappelle qu'il s'agit de vœux de fin d'année laissant planer le doute ; Linformatique met ces clips en regard de l'article 50 de l'AI Act, qui impose depuis août 2026 d'identifier les contenus générés. Sources : <a href="https://www.bfmtv.com/politique/elections/presidentielle/video-clip-ia-en-reference-a-retour-vers-le-futur-parodie-de-la-flamme-quel-objectif-derriere-les-dernieres-videos-partagees-par-francois-hollande_VN-202612300306.html" target="_blank">BFMTV, 30/12/2026</a> ; <a href="https://www.capital.fr/economie-politique/travaillons-ensemble-pour-un-meilleur-futur-francois-hollande-relaie-un-clip-genere-par-ia-aux-airs-de-campagne-1532900" target="_blank">Capital, 26/12/2026</a> ; <a href="https://www.linformatique.org/francois-hollande-video-ia-communication-politique/" target="_blank">Linformatique.org</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-europe"><div class="card-title">🌍 Europe hors France<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://web.guardiacivil.es/es/destacados/noticias/Detenido-en-Barcelona-el-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT" target="_blank">Espagne : un suspect de la cyberattaque contre la DGT arrêté à Barcelone, une IA offensive en cause</a></h3>
+<div class="meta">Garde civile / El País / ABC • 29-30/12/2026</div>
+<p>Dans le cadre de l'opération <strong>GRIDLOCK</strong>, la Garde civile a arrêté le 29 décembre à Barcelone un homme soupçonné d'être l'auteur de la cyberattaque qui a touché la Direction générale de la circulation (DGT), après une perquisition à son domicile. Selon le communiqué, l'enquête a relevé des indices d'utilisation d'un <strong>outil d'intelligence artificielle offensif</strong> capable d'automatiser plusieurs phases d'une cyberattaque et d'exécuter un grand nombre d'opérations simultanément, ce qui ne permet pas d'écarter son implication dans d'autres attaques des dernières semaines. L'attaque a restreint la sede electrónica, l'application miDGT, les immatriculations et les changements de titulaire, obligeant la DGT à prolonger les délais administratifs ; le CCN-CERT a apporté son appui. El País et ABC précisent que le suspect est un étudiant en informatique de 21 ans de nationalité chinoise, placé le 30 décembre en détention provisoire sans caution et poursuivi pour révélation de secrets et accès illégal. Sources : <a href="https://web.guardiacivil.es/es/destacados/noticias/Detenido-en-Barcelona-el-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT" target="_blank">Garde civile, 29/12/2026</a> ; <a href="https://elpais.com/espana/2026-12-30/detenido-en-barcelona-el-presunto-autor-del-ciberataque-que-afecto-a-la-dgt.html" target="_blank">El País, 30/12/2026</a> ; <a href="https://www.abc.es/economia/guardia-civil-detiene-barcelona-autor-ciberataque-dgt-20261230081018-nt.html" target="_blank">ABC, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://siliconcanals.com/eu-ai-gigafactory-five-bids-phase-one-funding/" target="_blank">Gigafactories IA : cinq candidatures pour trois sites européens, seule la première phase est financée</a></h3>
+<div class="meta">Silicon Canals / Reuters / Il Sole 24 Ore • 30-31/12/2026</div>
+<p>Le 30 décembre, jour de clôture du lot 2 de l'appel d'offres européen, le porte-parole de la Commission Thomas Regnier a confirmé <strong>cinq candidatures</strong> pour héberger jusqu'à trois grandes « gigafactories » d'IA : deux consortiums allemands, un italien, un espagnol et un portugais. Le projet est en deux temps et seule la première phase dispose de crédits fermes : jusqu'à <strong>200 millions d'euros</strong> de l'UE par site, à égaler au moins par les États (Portugal, Espagne, Allemagne, Italie et Grèce ont inscrit 200 millions chacun). La phase 2, jusqu'à 800 millions par site, dépend du budget européen 2028-2034 non adopté et ne pourra pas démarrer avant mi-2028 selon EuroHPC. Un grand site devra aligner l'équivalent d'au moins 40 000 H100 en phase 1 et 100 000 en phase 2, là où le supercalculateur JUPITER est estimé à 24 000. L'offre italienne est portée par Domyn après le retrait du consortium TIM-Poste, l'espagnole par Móra la Nova (Tarragone) ; les offres seront ouvertes le 7 janvier. Sources : <a href="https://siliconcanals.com/eu-ai-gigafactory-five-bids-phase-one-funding/" target="_blank">Silicon Canals, 31/12/2026</a> ; <a href="https://www.reuters.com/legal/litigation/domyn-leads-italys-bid-host-eu-ai-gigafactory-2026-12-30/" target="_blank">Reuters, 30/12/2026</a> ; <a href="https://en.ilsole24ore.com/art/italia-submits-its-bid-for-the-eus-large-scale-ia-gigafactory-tender-AJ3gmE1C" target="_blank">Il Sole 24 Ore, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.aiforia.com/press-releases/aiforia-releases-a-ce-ivd-marked-ai-solution-for-colonoscopy-biopsies" target="_blank">Finlande : Aiforia lance un outil d'IA marqué CE-IVD pour les biopsies de coloscopie</a></h3>
+<div class="meta">Aiforia Technologies / ActuIA • 29/12/2026</div>
+<p>Le 29 décembre, la société finlandaise cotée <strong>Aiforia Technologies</strong> a annoncé le lancement d'Aiforia Colonoscopy, une solution d'IA <strong>marquée CE-IVD</strong> au titre du règlement IVDR pour l'UE et l'EEE, destinée aux biopsies colorectales et de l'iléon terminal. À partir de lames numérisées colorées à l'hématoxyline-éosine, l'outil évalue dans une même analyse les lésions néoplasiques (dysplasie de bas ou de haut grade, adénocarcinome) et les signes d'inflammation active ou chronique, place les cas les plus graves en tête de liste de travail, superpose ses résultats aux images et préremplit un compte rendu structuré que le pathologiste valide. Dans l'étude de performance clinique de l'éditeur, l'assistance de l'IA raccourcit en moyenne de <strong>40 %</strong> le temps de rendu par cas et améliore la concordance entre pathologistes sur tous les critères évalués. Le directeur général Jukka Tapaninen rappelle que les biopsies de coloscopie sont parmi les prélèvements les plus volumineux en anatomopathologie ; aucun tarif ni client n'a été communiqué. Sources : <a href="https://www.aiforia.com/press-releases/aiforia-releases-a-ce-ivd-marked-ai-solution-for-colonoscopy-biopsies" target="_blank">Aiforia, 29/12/2026</a> ; <a href="https://www.actuia.com/veille/2026-12-29/" target="_blank">ActuIA, 29/12/2026</a>.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head" id="zone-monde"><div class="card-title">🌐 Monde<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/" target="_blank">Alphabet déclare à la SEC le vol de code de Gemini 4 Hydrogen et Carbon dans un environnement de test</a></h3>
+<div class="meta">Alphabet (8-K) / Reuters / Le Monde / Numerama • 29/12/2026</div>
+<p>Le 29 décembre, Alphabet a déposé auprès de la SEC un formulaire 8-K au titre de l'article 1.05, qualifiant de <strong>matériel</strong> un incident de cybersécurité chez Google, détaillé le même jour par le groupe. Les 24 et 25 décembre, un attaquant a exploité une faille liée à l'identifiant d'un salarié pour pénétrer dans un environnement de test cloud isolé et y copier du code de <strong>Gemini 4 Hydrogen</strong> et <strong>Gemini 4 Carbon</strong>, deux modèles déjà publics. Google affirme n'avoir constaté ni altération des modèles, ni implication interne, ni accès aux données des clients, des utilisateurs ou d'entraînement, et avoir révoqué l'accès ; il travaille avec les forces de l'ordre (le FBI selon Le Monde) et ne chiffre pas l'impact financier. Alphabet indique aussi avoir observé, chez lui comme chez d'autres laboratoires, des tentatives d'accès, de distillation ou d'exfiltration de code de modèles. Le dépôt, signé Kent Walker, ne précise ni le volume de code copié ni si des poids ont été pris. Sources : <a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/" target="_blank">Reuters, 29/12/2026</a> ; <a href="https://www.lemonde.fr/pixels/article/2026/12/29/google-victime-d-un-vol-de-secrets-de-fabrication-de-ses-modeles-d-ia-gemini-4_6826351_4408996.html" target="_blank">Le Monde, 29/12/2026</a> ; <a href="https://www.numerama.com/cyberguerre/2409759-piratage-chez-google-lentreprise-annonce-setre-fait-voler-du-code-de-gemini-4-carbon-son-modele-dia-le-plus-puissant.html" target="_blank">Numerama, 29/12/2026</a> ; <a href="https://www.stocktitan.net/sec-filings/GOOG/8-k-alphabet-inc-reports-material-event-8156e929be1a.html" target="_blank">Alphabet 8-K, 29/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" target="_blank">Anthropic dit avoir bloqué des tentatives d'intrusion comparables à celle visant Google</a></h3>
+<div class="meta">Reuters / SiliconANGLE • 30/12/2026</div>
+<p>Le 30 décembre, Reuters a rapporté, citant une source proche du dossier, qu'<strong>Anthropic</strong> avait détecté et bloqué des tentatives d'intrusion comparables à celle révélée par Google le 29 décembre, sans aucun signe de vol : code source, données des clients et des salariés, modèles et poids intacts selon cette source. L'agence n'a pas pu établir si le même acteur était derrière les deux affaires, et Anthropic n'a pas détaillé publiquement les dates ni les moyens du blocage. Le même jour, Dario Amodei a affirmé que l'entreprise avait évité la compromission en créditant autant la chance que ses défenses, et s'est prononcé pour un texte liant la sécurité des calculs de recherche à des obligations de sécurité. Anthropic rappelle avoir déjà décrit en septembre un acteur russophone ayant visé une trentaine de sociétés d'IA en quatre jours, et avoir déployé le 10 décembre des grappes de calcul très restreintes pour ses modèles sensibles. Sources : <a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" target="_blank">Reuters, 30/12/2026</a> ; <a href="https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/" target="_blank">SiliconANGLE, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/" target="_blank">Selon le New York Times, SpaceX a entraîné Grok pendant plus d'un an avec des réponses de Claude</a></h3>
+<div class="meta">The New York Times / The Decoder / Reuters • 30/12/2026</div>
+<p>Selon une enquête du <strong>New York Times</strong> publiée le 30 décembre, s'appuyant sur plus d'une douzaine d'employés actuels et anciens de SpaceX et sur des notes internes, des équipes de SpaceX ont comparé pendant plus d'un an les réponses de Grok à celles des modèles d'Anthropic, et se sont parfois servi des réponses de <strong>Claude</strong> comme données d'entraînement — ce que les conditions d'utilisation d'Anthropic interdisent. Après un blocage, des ingénieurs seraient passés par des comptes personnels et des prestataires tiers. À la suite des plaintes de dirigeants d'Anthropic, SpaceX aurait coupé l'accès et arrêté des projets mobilisant des centaines de personnes ; les salariés de Tesla et certains ingénieurs de SpaceX ont retrouvé l'accès en quelques jours, l'équipe qui entraînait Grok non. Anthropic dispose désormais d'un droit d'audit sur l'usage de ses modèles par SpaceX — que le groupe rémunère aussi pour du calcul, à hauteur de 3 milliards de dollars par mois selon The Decoder. Elon Musk a évoqué pour sa part un litige sur des « données contaminées » et un accord d'usage de long terme signé par Tesla. Sources : <a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/" target="_blank">The Decoder, 30/12/2026</a> ; <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank">Reuters, 30/12/2026</a> ; <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" target="_blank">The Next Web, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" target="_blank">Oracle emprunte jusqu'à 15,7 milliards de dollars à Broadcom pour acheter les puces Jalapeño d'OpenAI</a></h3>
+<div class="meta">The Information / Reuters / The Next Web • 29-30/12/2026</div>
+<p>Le 29 décembre, <strong>The Information</strong> a rapporté que <strong>Broadcom</strong> avait accepté de prêter à <strong>Oracle</strong> jusqu'à 15,7 milliards de dollars pour acheter les puces <strong>Jalapeño</strong> conçues avec OpenAI pour l'inférence. Oracle pourrait être propriétaire des puces et les louer à OpenAI ; il s'agirait du premier financement adossé à cette puce. Les deux groupes avaient chacun déclaré un prêt de 15,7 milliards ce mois-ci sans nommer l'autre : le rapport trimestriel d'Oracle du 15 décembre parle d'« un fournisseur », celui de Broadcom d'un client anonyme pour des « racks d'IA », avec une disponibilité jusqu'au 29 mars 2029, un taux fixe de 5,5 % et cinq ans pour rembourser chaque tirage, adossés au matériel. Oracle n'avait rien tiré au 30 novembre ; ses obligations de novembre portaient jusqu'à 8,65 %. Semafor avait d'abord cité Nvidia comme prêteur. Sources : <a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" target="_blank">The Information, 29/12/2026</a> ; <a href="https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/" target="_blank">Reuters, 30/12/2026</a> ; <a href="https://thenextweb.com/news/oracle-broadcom-loan-openai-jalapeno-chips" target="_blank">The Next Web, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank">Anthropic retire de Claude Desktop un module antifraude caché qui inspectait les machines des utilisateurs</a></h3>
+<div class="meta">The Verge / Objective-See / ActuIA • 28-29/12/2026</div>
+<p>Le développeur WildVariable a découvert dans Claude Desktop un module chiffré, <strong>Umber Finch</strong>, qui exécutait 153 requêtes système et produisait un rapport de 136 champs ; Anthropic l'a retiré. L'entreprise a expliqué dans son centre d'aide qu'il s'agissait d'un test de prévention de la fraude mené du 15 au 27 décembre auprès de moins de <strong>10 % des comptes</strong> Free, Pro, Max et Ultra, hors Team, Enterprise, API et Claude Code, après une hausse des comptes frauduleux revendus à des utilisateurs hors zones ou bannis. Anthropic assure que le module ne lisait ni les conversations, ni les documents, ni le texte saisi, mais reconnaît que « le code ajouté a créé de la confusion » ; le test est arrêté, le code retiré des versions 20.3155.2 et 19.39161.8, les données supprimées. Sur macOS, Patrick Wardle (Objective-See, 28 décembre) a recensé 37 champs, dont version du système, processeur, mémoire, écrans, fuseau horaire, verrouillage de session, jeton DeviceCheck d'Apple et comptage des frappes et clics sur cinq secondes sans enregistrer les touches ; il ne parle pas de logiciel espion classique et juge l'explication antifraude plausible. Sources : <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank">The Verge, 29/12/2026</a> ; <a href="https://objective-see.org/blog/blog_0x8B.html" target="_blank">Objective-See, 28/12/2026</a> ; <a href="https://www.actuia.com/veille/2026-12-29/" target="_blank">ActuIA, 29/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/" target="_blank">Alibaba lance Qwen-Audio-4 pour la voix et Qwen-Image-3.5 pour l'édition d'images, tous deux en API</a></h3>
+<div class="meta">TechNode / MarkTechPost / ActuIA • 30/12/2026</div>
+<p>Le 30 décembre, Alibaba a publié deux familles de modèles via son API, sans poids ouverts. <strong>Qwen-Audio-4</strong> comprend un modèle de conversation vocale temps réel (Live), un modèle de synthèse vocale (TTS) et un modèle de reconnaissance (ASR) : Live écoute et parle simultanément, tient compte du contexte, du ton et des pauses pour décider quand répondre, et permet de lancer, modifier ou annuler une tâche de programmation à la voix ; le TTS couvre 138 langues et 24 dialectes et arrive en tête des évaluations de synthèse et de clonage de voix d'Artificial Analysis ; une partie du post-entraînement a été réalisée sur les puces Zhenwu de T-Head, filiale du groupe. Le tarif démarre à 0,18 yuan (environ 0,027 dollar) la minute. <strong>Qwen-Image-3.5</strong> génère et retouche des images en conservant la précision au pixel sur plus de 100 retouches, accepte jusqu'à dix images de référence, produit du PNG transparent et affiche du texte en plusieurs dizaines de langues ; tarif de 0,012 dollar par image en 1K et 0,024 dollar en 2K, sans tests indépendants ni licence détaillée. Sources : <a href="https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/" target="_blank">TechNode, 30/12/2026</a> ; <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank">MarkTechPost, 30/12/2026</a> ; <a href="https://www.actuia.com/veille/2026-12-30/" target="_blank">ActuIA, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" target="_blank">Corée du Sud : 9 000 milliards de wons publics-privés pour créer une société d'IA de frontière</a></h3>
+<div class="meta">The Korea Times / KED Global • 30/12/2026</div>
+<p>Le 30 décembre, le ministère sud-coréen de la Science et des TIC a approuvé un plan « Frontier AI » : créer avec le privé une <strong>société d'IA</strong> dotée d'au moins <strong>9 000 milliards de wons</strong> (environ 6,76 milliards de dollars) pour développer des modèles de frontière capables de rivaliser avec OpenAI et Anthropic. L'État et les entités publiques détiendront moins de 30 % du capital, le privé au moins 70 % ; un consortium mené par une grande entreprise devra investir 6 970 milliards de wons d'ici 2030 et au moins égaler l'investissement public l'an prochain. Les candidatures sont attendues avant le 31 mars, pour un lancement prévu en juillet. Les consortiums devront prévoir <strong>10 000 GPU Nvidia Vera Rubin</strong>, des données d'entraînement et des modèles d'au moins 2 000 milliards de paramètres ; les modèles les plus avancés seront vendus par API sans publication des poids, les plus petits, après vérification de sûreté, en open source. Le plan plafonne les transferts à l'étranger du siège et des technologies clés. Sources : <a href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" target="_blank">The Korea Times, 30/12/2026</a> ; <a href="https://www.kedglobal.com/2026-korea-capital-markets/newsView/ked202612300014" target="_blank">KED Global, 30/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  </div>
+  <div class="card">
+<div class="card-head" id="zone-synthese"><div class="card-title">🧭 Synthèse — 5 signaux faibles à surveiller<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>1. Le code des modèles est devenu la cible prioritaire, pas seulement les poids</h4><p>En deux jours, Alphabet déclare en 8-K un incident « matériel » pour la copie de code de deux Gemini 4 dans un environnement de test, et Anthropic confirme avoir bloqué des tentatives similaires. Pour un acheteur d'IA, les questions changent : séparation des environnements de test, accès nominatifs avec MFA, journalisation des copies de dépôts, clause de notification chiffrée. Pour une DSI qui expose ses propres dépôts à des agents (sandboxes Mistral la semaine dernière, connecteurs MCP), la revue des jetons et des droits d'écriture vaut mieux que la promesse de confidentialité du fournisseur.</p><div class="src"><a href="https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/" target="_blank">https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/</a> · <a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" target="_blank">https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/</a> · <a href="https://www.lemonde.fr/pixels/article/2026/12/29/google-victime-d-un-vol-de-secrets-de-fabrication-de-ses-modeles-d-ia-gemini-4_6826351_4408996.html" target="_blank">https://www.lemonde.fr/pixels/article/2026/12/29/google-victime-d-un-vol-de-secrets-de-fabrication-de-ses-modeles-d-ia-gemini-4_6826351_4408996.html</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>2. La distillation entre laboratoires devient un contentieux contractuel</h4><p>Le New York Times montre des équipes SpaceX comparant plus d'un an les réponses de Grok à celles de Claude et utilisant parfois les réponses d'Anthropic comme données d'entraînement, puis contournant le blocage par des comptes personnels et des prestataires tiers ; Anthropic a obtenu un droit d'audit sur l'usage de ses modèles. Toute entreprise qui met une API entre les mains de ses équipes doit désormais pouvoir tracer les sorties : quotas, détection de motifs d'extraction, clauses d'audit et journaux d'appels devraient remonter dans les contrats fournisseurs.</p><div class="src"><a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/" target="_blank">https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/</a> · <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank">https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/</a> · <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" target="_blank">https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>3. L'État français fait de l'IA souveraine un budget de cybersécurité</h4><p>130 millions d'euros de France 2030 pour automatiser détection et correction, au moins 5 % des budgets numériques ministériels dès 2027, MFA obligatoire pour les administrateurs au 31 décembre 2026 et Mistral associé à une plateforme de recherche de vulnérabilités avec la Dinum et la DGFiP. Les DSI publiques comme privées vont être comparées sur ces échéances : recensement des accès à privilèges, inventaire post-quantique, décrets NIS 2 en quelques semaines. Le précédent du Trésor (intrusion du 9 au 10 décembre) et des sites de l'Assemblée rappelle que l'IA change la vitesse, pas les fondamentaux.</p><div class="src"><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat" target="_blank">https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat</a> · <a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank">https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html</a> · <a href="https://www.lemonde.fr/politique/article/2026/12/30/pour-lutter-contre-la-vague-de-cyberattaques-sans-precedent-et-les-menaces-de-l-ia-sebastien-lecornu-veut-accelerer-la-securisation-des-systemes-informatiques_6826594_823448.html" target="_blank">https://www.lemonde.fr/politique/article/2026/12/30/pour-lutter-contre-la-vague-de-cyberattaques-sans-precedent-et-les-menaces-de-l-ia-sebastien-lecornu-veut-accelerer-la-securisation-des-systemes-informatiques_6826594_823448.html</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>4. La capacité de calcul se finance chez le fournisseur, et l'État entre au capital</h4><p>Broadcom prête jusqu'à 15,7 milliards de dollars à Oracle pour acheter les puces Jalapeño qu'il a conçues avec OpenAI, à 5,5 % contre jusqu'à 8,65 % pour les obligations d'Oracle, et la Corée du Sud met 9 000 milliards de wons dans une société d'IA de frontière avec 10 000 GPU Vera Rubin exigés. Trois lectures pour un directeur financier : la dépendance croise fournisseurs et clients, le matériel sert de collatéral, et les États financent désormais des champions « frontier » chez eux plutôt que d'acheter des API. Les engagements pluriannuels pris aujourd'hui deviennent des risques de concentration en 2028-2029.</p><div class="src"><a href="https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips" target="_blank">https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips</a> · <a href="https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/" target="_blank">https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/</a> · <a href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" target="_blank">https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer</a></div></div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><h4>5. La télémétrie cachée des clients desktop est devenue un risque de conformité</h4><p>Umber Finch : module chiffré, clé fournie par le serveur, 153 requêtes et jusqu'à 136 champs (37 sur macOS selon Wardle), test du 15 au 27 décembre sur moins de 10 % des comptes du grand public, code retiré et données supprimées après le tollé. Pour un DPO, l'application desktop redevient un SI comme un autre : inventaire des versions, maîtrise des mises à jour, demande écrite des champs collectés et du motif antifraude. L'explication est plausible ; le problème est qu'elle a été livrée dans une mise à jour silencieuse.</p><div class="src"><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner</a> · <a href="https://objective-see.org/blog/blog_0x8B.html" target="_blank">https://objective-see.org/blog/blog_0x8B.html</a></div></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Trois échéances de janvier et deux plus lointaines. Le <strong>1er janvier 2027</strong>, les seuils de PUE et de WUE du décret du 9 décembre s'appliquent aux data centers qui veulent garder l'accise réduite (<a href="https://www.the-ai.news/accise-reduite-electricite-decret-fixe-seuils-pue-wue/" target="_blank">The AI News</a>), et la loi américaine sur les puces devient loi sans signature présidentielle sauf veto (<a href="https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him" target="_blank">PBS/AP</a>). Le <strong>7 janvier</strong>, EuroHPC ouvrira les offres des cinq candidatures aux gigafactories d'IA (<a href="https://siliconcanals.com/eu-ai-gigafactory-five-bids-phase-one-funding/" target="_blank">Silicon Canals</a>). En <strong>janvier</strong>, Sébastien Lecornu fixera les priorités cyber de chaque ministre, au lendemain de l'échéance du 31 décembre 2026 qui obligeait les ministères à équiper tous leurs administrateurs SI en MFA (<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat" target="_blank">Le Monde Informatique</a>). Le <strong>9 février</strong>, la commission de l'énergie et du commerce de la Chambre américaine entendra les dirigeants d'Anthropic, de Google, de Meta, d'OpenAI et de SpaceX (<a href="https://www.actuia.com/veille/2026-12-30/" target="_blank">ActuIA</a>). Le <strong>31 mars</strong>, les consortiums sud-coréens devront déposer leur candidature à la société d'IA de frontière, dont le lancement est visé en <strong>juillet 2027</strong> (<a href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" target="_blank">The Korea Times</a>).</p></div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-focus-mistral"><div class="card-title">🇫🇷 Focus Mistral<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Mistral termine l'année sur deux fronts : la cyberdéfense de l'État, où l'entreprise est citée comme partenaire d'une plateforme de recherche et de correction des vulnérabilités avec la Dinum et la DGFiP, et le marché européen, où des clients allemands et norvégiens racontent leur bascule depuis les modèles américains. Orange Cyberdefense devient de son côté le premier prestataire de sécurité managée à intégrer une version spécialisée de Mistral Large 4.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://portalerp.com/fr/actualites/orange-cyberdefense-integrera-un-modele-specialise-de-mistral-ai-a-ses-services-de-securite" target="_blank">Orange Cyberdefense intègre une version spécialisée de Mistral Large 4 pour ses audits et sa réponse à incident</a></h3>
+<div class="meta">Portal ERP / Orange Cyberdefense • 29/12/2026</div>
+<p><strong>Orange Cyberdefense</strong> devient le premier prestataire européen de cybersécurité managée à rejoindre le programme dans lequel Mistral associe des partenaires à la conception de ses offres ; il disposera d'un <strong>accès anticipé</strong> à une version de <strong>Mistral Large 4</strong> adaptée à son métier et transmettra ses observations à l'éditeur. Deux usages d'abord : les tests et audits de sécurité, pour examiner davantage de situations, et la réponse à incident, pour accélérer l'analyse des traces numériques et la reconstitution d'une attaque. Les opérations critiques restent sous la responsabilité de spécialistes, les actions seront journalisées et les modèles s'exécutent sur des capacités de calcul situées en Europe ; ni les conditions financières ni le calendrier de généralisation ne sont communiqués. Mistral Large 4, présenté début octobre, compte 1 000 milliards de paramètres pour 52 milliards actifs, a été entraîné sur 3 800 processeurs Nvidia Blackwell installés en Europe et ses poids sont publiés sur Hugging Face depuis le 29 octobre. Source : <a href="https://portalerp.com/fr/actualites/orange-cyberdefense-integrera-un-modele-specialise-de-mistral-ai-a-ses-services-de-securite" target="_blank">Portal ERP, 29/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat" target="_blank">Avec la Dinum et la DGFiP, Mistral travaille à une plateforme de recherche et de correction des vulnérabilités</a></h3>
+<div class="meta">Le Monde Informatique / franceinfo / Le Monde • 30/12/2026</div>
+<p>Le 30 décembre, Sébastien Lecornu cite <strong>Mistral AI</strong> parmi les « champions français et européens » avec lesquels le gouvernement travaille pour doter l'État, les collectivités et les entreprises de cyberdéfense reposant sur des IA souveraines. Le Monde Informatique précise le cadre : un partenariat signé début septembre avec la <strong>Dinum</strong> et la <strong>DGFiP</strong> pour concevoir une plateforme de recherche et de correction des vulnérabilités logicielles ; les ingénieurs de Mistral ont commencé en novembre, avec de premiers résultats attendus fin 2026. Le gouvernement ne précise ni les modèles employés, ni l'hébergement, ni la validation des correctifs, et le degré d'autonomie laissé à ces outils — de la génération du correctif aux tests de non-régression et au déploiement — reste à arbitrer. Les 130 millions d'euros annoncés correspondent au volet IA du plan cybersécurité de 200 millions détaillé le 4 décembre, qui finance notamment des SOC largement automatisés et des outils autonomes de recherche de failles. Sources : <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat" target="_blank">Le Monde Informatique, 30/12/2026</a> ; <a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html" target="_blank">franceinfo, 30/12/2026</a> ; <a href="https://www.lemonde.fr/politique/article/2026/12/30/pour-lutter-contre-la-vague-de-cyberattaques-sans-precedent-et-les-menaces-de-l-ia-sebastien-lecornu-veut-accelerer-la-securisation-des-systemes-informatiques_6826594_823448.html" target="_blank">Le Monde, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.businessinsider.com/european-ai-firms-drop-american-models-mistral-2026-12" target="_blank">Restrictions américaines : des entreprises européennes basculent une partie de leurs usages vers Mistral</a></h3>
+<div class="meta">Business Insider / ActuIA • 29/12/2026</div>
+<p>Après les restrictions américaines de juin visant l'accès des ressortissants étrangers aux modèles <strong>Fable 5</strong> et <strong>Mythos 5</strong> d'Anthropic — que l'entreprise avait d'abord suspendus pour tous avant de rouvrir le 1er juillet —, des entreprises européennes ont réexaminé leur dépendance. Business Insider a recueilli les cas de six d'entre elles : Radyant, agence de croissance organique, a basculé tous ses traitements de Claude Haiku vers <strong>Mistral Small 4</strong> et confie ses tâches critiques à GLM-5.3 hébergé en centres de données européens ; Klarx (Allemagne) a remplacé OpenAI par Mistral pour extraire des données de factures, avec de meilleurs résultats et un coût moindre ; DigiQuip (Norvège) a pris Mistral pour la reconnaissance d'images et Linkup pour la recherche web. Plusieurs conservent des outils américains pour d'autres tâches. Le discours de souveraineté d'Arthur Mensch et les modèles à poids ouverts, qui peuvent tourner sur sa propre infrastructure, sont l'argument qui porte le plus. Sources : <a href="https://www.businessinsider.com/european-ai-firms-drop-american-models-mistral-2026-12" target="_blank">Business Insider, 29/12/2026</a> ; <a href="https://www.actuia.com/veille/2026-12-30/" target="_blank">ActuIA, 30/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <div class="card">
+<div class="card-head" id="zone-java"><div class="card-title">🏢 IA auto-hébergée : Java &amp; Jira<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p>Quatre entrées cette semaine pour un développeur Java qui exploite son propre Jira. LangChain4j 1.26 ajoute les points de reprise d'un agent (checkpoint, rollback, fork) ; deux serveurs MCP communautaires publient des versions pour Jira Data Center et Server ; vLLM 0.36 élargit le catalogue de modèles servis en local et accélère le décodage des modèles ouverts.</p></div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://github.com/langchain4j/langchain4j/releases/tag/1.26.0" target="_blank">LangChain4j 1.26.0 : checkpoints et fork des agents, approbation d'outils par comportement, sept modules stables</a></h3>
+<div class="meta">LangChain4j / GitHub / docs.langchain4j.dev • 30/12/2026</div>
+<p>La version <strong>1.26.0</strong>, publiée le 30 décembre (après les versions 1.25.1, 1.19.9 et 1.11.16 publiées le 28), ajoute un historique de <strong>points de reprise</strong> à l'exécution d'un agent : on peut revenir à un checkpoint ou forker l'exécution depuis celui-ci. L'approbation des outils peut désormais se décider selon <strong>ce que fait l'outil</strong> plutôt que sur une liste explicite, et deux modèles de décision arrivent (Elasticsearch, Jina). Sept modules passent stables (reactive-streaming et six lecteurs et analyseurs de documents) ainsi que les API de « thinking », de catalogue de modèles, de transcription audio et BeforeToolExecution. Deux dépréciations comptent pour un poste hors ligne : le module de recherche web Google Custom, car l'API Google Custom Search s'arrête le 1er janvier 2027, et `langchain4j-jlama`, sans version depuis janvier 2025 et dont le retrait est programmé pas avant juillet 2027, au profit d'OllamaChatModel ou de GPULlama3ChatModel ; ce module corrige au passage deux CVE par jinjava 2.7.7. La version comporte des ruptures documentées dans les notes de migration. Sources : <a href="https://github.com/langchain4j/langchain4j/releases/tag/1.26.0" target="_blank">GitHub, 30/12/2026</a> ; <a href="https://docs.langchain4j.dev/blog/langchain4j-1-26/" target="_blank">documentation LangChain4j, 30/12/2026</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.npmjs.com/package/mcp-jira-dc" target="_blank">mcp-jira-dc 0.51.0 : un serveur MCP local pour Jira Data Center et Server, avec jeton personnel</a></h3>
+<div class="meta">npm / GitHub (tekthar) • 29/12/2026</div>
+<p>Le paquet <strong>mcp-jira-dc 0.51.0</strong>, publié le 29 décembre, est un serveur MCP local pour <strong>Jira Data Center et Server</strong> : il tourne sur le poste, parle stdio au client MCP (Claude, Cursor et autres) et appelle l'API REST de Jira avec un <strong>jeton d'accès personnel</strong>, sans passer par un service tiers. Il expose les outils du quotidien (recherche, création, mise à jour, transitions, sprints, feuilles de temps, service desk) et 67 outils supplémentaires, ainsi que les outils des applications Jira installées (Xray, Zephyr, ScriptRunner, Tempo, BigPicture, Structure, etc.) ; il a été testé sur Jira Data Center 10.3.18 et 11.3.13, et les permissions Jira restent la référence. Pour un administrateur, c'est un client à part entière, porté par le jeton personnel d'un agent, à surveiller comme les autres — et le moyen de garder les agents à l'intérieur du périmètre auto-hébergé. Sources : <a href="https://www.npmjs.com/package/mcp-jira-dc" target="_blank">npm, 29/12/2026</a> ; <a href="https://github.com/tekthar/atlassian-data-center-mcp" target="_blank">dépôt GitHub</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.npmjs.com/package/@atlassian-dc-mcp/jira" target="_blank">@atlassian-dc-mcp/jira 0.49.0 : second serveur MCP communautaire pour Jira Data Center, configuration guidée</a></h3>
+<div class="meta">npm / GitHub (b1ff) • 26/12/2026</div>
+<p>Autre serveur MCP communautaire pour Jira Data Center, <strong>@atlassian-dc-mcp/jira 0.49.0</strong> (26 décembre) enchaîne les versions rapprochées — de la 0.45 à la 0.49 entre le 19 et le 26 décembre. Il couvre la recherche JQL, les tickets, les commentaires, les liens et les versions, et propose une commande `setup` interactive qui range le jeton dans le trousseau macOS (ou dans un fichier `.env` en mode 0600 sous Linux), avec un mode non interactif pour les installations scriptées ou en CI. Le projet est maintenu par la communauté, sans affiliation Atlassian : à évaluer comme tout outil tiers avant de le brancher sur un Jira Data Center qui porte des données de production, d'autant que la cadence des versions ne laisse pas le temps d'un audit approfondi à chaque montée. Sources : <a href="https://www.npmjs.com/package/@atlassian-dc-mcp/jira" target="_blank">npm, 26/12/2026</a> ; <a href="https://github.com/b1ff/atlassian-dc-mcp" target="_blank">GitHub</a>.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank">vLLM 0.36.0 : nouveaux modèles servis en local, attention FP8-KV et gains de débit sur Hopper</a></h3>
+<div class="meta">vLLM / GitHub • 25/12/2026</div>
+<p>La version <strong>0.36.0</strong> du serveur d'inférence <strong>vLLM</strong>, publiée le 25 décembre, rassemble 1 055 commits de 427 contributeurs : nouveaux modèles (Qwen4 MoE sur NVIDIA, ROCm et Intel XPU, Amazon-FMR Ergo, Molmo3 multimodal, Cohere Transcribe 2.0), attention <strong>FP8-KV</strong> native sur Hopper via FlashAttention 4, cache KV en NVFP4 associé à FP8 pour les couches à fenêtre glissante, et gains de débit sur les modèles ouverts — décodage spécialisé de GLM-5.3-Flash (+11,8 à 12 % de débit de bout en bout sur Hopper), linéaires WNA16 remplaçant la déquantification à chaque passe (1,1 à 3,4×), échantillonneur top-k/top-p Triton environ 3× plus rapide. L'image AMD passe à ROCm 10.1 et PyTorch 2.14. Pour un déploiement auto-hébergé, c'est surtout le nombre de GPU nécessaires par modèle qui bouge ; la cadence impose d'épingler l'image et de lire les notes avant toute mise à jour. Source : <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank">GitHub, 25/12/2026</a>.</p>
+</div>
+</div>
+</div>
+  <footer>
+    <p>Généré le jeudi 31 décembre 2026 par Hermes (veille IA global). Template moderne inline (dark theme, KPIs, cartes responsive). Fichiers : veille-IA-2026-12-31.md + .html</p>
+    <p>Corpus : 15 articles d'actualité (France 5 / Europe 3 / Monde 7) + 3 articles Focus Mistral + 4 entrées Java &amp; Jira. Fenêtre 24/12 → 31/12/2026. Dates de publication vérifiées sur chaque page source.</p>
+    <p>Dernière modification : <span id="lastmod"></span></p>
+    <script>document.getElementById("lastmod").innerText = new Date(document.lastModified).toLocaleString("fr-FR");</script>
+  </footer>
+</div>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return; i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+</body></html>
