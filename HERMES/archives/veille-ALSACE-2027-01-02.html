@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille Alsace — 2 janvier 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#010409;
+    --panel:#0b1220;
+    --ink:#e6f1ff;
+    --muted:#8fb3cc;
+    --accent:#40dcff;
+    --accent-2:#ffb347;
+    --border:rgba(64,220,255,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --radius:14px;
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  html[data-theme="light"]{
+    --bg:#f8fafc;
+    --panel:#ffffff;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#0ea5e9;
+    --accent-2:#6366f1;
+    --border:#e5e7eb;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Rajdhani',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
+h1{margin:0;font-size:1.55rem;letter-spacing:.4px}
+h1::after{content:'';display:block;width:120px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--accent),transparent)}
+header p{margin:6px 0 0;color:var(--muted)}
+time{color:var(--accent-2);font-weight:600;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.kpi{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);
+ padding:12px 16px;cursor:pointer;transition:border-color .18s,transform .18s}
+.kpi:hover{border-color:var(--accent);transform:translateY(-2px)}
+.kpi .label{font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.kpi .value{font-size:1.6rem;font-weight:700;color:var(--accent)}
+.kpi .kpi-hint{font-size:.72rem;color:var(--muted)}
+.zone-flash{animation:zflash 1.6s ease-out}
+@keyframes zflash{0%{box-shadow:0 0 0 0 rgba(64,220,255,.75);border-color:var(--accent)}100%{box-shadow:0 0 0 18px rgba(64,220,255,0)}}
+.synthese{background:linear-gradient(90deg,rgba(64,220,255,.10),rgba(64,220,255,.02));border:1px solid rgba(64,220,255,.35);
+ border-radius:var(--radius);padding:14px 18px;margin:16px 0 8px}
+.synthese a{color:var(--accent);text-decoration:none}.synthese a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+.card{background:linear-gradient(180deg,var(--panel),#0b1220);border:1px solid var(--border);border-radius:var(--radius);
+ overflow:hidden;box-shadow:var(--shadow)}
+.card-head{padding:12px 18px;border-bottom:1px solid var(--border)}
+.card-title{font-weight:700;letter-spacing:.3px}
+.card-body{padding:8px 18px 14px}
+.item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.item:last-child{border-bottom:none}
+.item h3{margin:0 0 4px;font-size:1.02rem}
+.item h3 a{color:var(--ink);text-decoration:none;border-bottom:1px dotted rgba(64,220,255,.5)}
+.item h3 a:hover{color:var(--accent)}
+.meta{font-size:.8rem;color:var(--accent-2);margin-bottom:6px;letter-spacing:.03em}
+.item p{margin:0;color:var(--muted)}
+.item p a{color:var(--accent);text-decoration:none}
+.item p a:hover{text-decoration:underline}
+.illus{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+.illus img{display:block;width:100%;height:auto}
+.illus figcaption{padding:8px 14px;font-size:.8rem;color:var(--muted);background:rgba(15,23,42,.6)}
+.weak .signal{padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.weak .signal:last-child{border-bottom:none}
+.weak .signal p{margin:0 0 6px;color:var(--muted)}
+.weak .signal strong{color:var(--ink)}
+.weak .signal ul{margin:0;padding-left:18px}
+.weak .signal li{font-size:.85rem;color:var(--muted);word-break:break-all}
+.weak .signal li a{color:var(--accent);text-decoration:none}
+.prose h3{margin:18px 0 6px;color:var(--accent);font-size:1.05rem}
+.prose h3:first-child{margin-top:6px}
+.prose ul{margin:6px 0 0;padding-left:20px}
+.prose li{margin:5px 0;color:var(--muted)}
+.prose a{color:var(--accent);text-decoration:none}
+.prose a:hover{text-decoration:underline}
+footer{padding:18px 2px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:26px}
+footer p{margin:4px 0}
+@media (max-width:700px){.kpis{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+
+    .theme-toggle{position:fixed;top:14px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+      font-family:'Rajdhani','Segoe UI',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;
+      padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;
+      border:1px solid var(--border);background:var(--panel);color:var(--ink);
+      box-shadow:0 4px 16px rgba(0,0,0,.3);transition:all .18s}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+</style>
+<style id="veille-toc-css">
+#veille-toc{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;
+ padding:8px 172px 8px 16px;margin:0 auto 14px;max-width:1100px;background:rgba(1,4,9,.94);
+ backdrop-filter:blur(6px);border-bottom:1px solid rgba(64,220,255,.20);overflow:visible;
+ transition:transform .26s ease, opacity .26s ease;}
+#veille-toc.toc-hidden{transform:translateY(-115%);opacity:0;pointer-events:none;}
+html[data-theme="light"] #veille-toc{background:rgba(255,255,255,.95);border-bottom:1px solid rgba(14,116,144,.22);}
+#veille-toc .vt-lab{display:none;}
+.toc-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;
+ font-family:'Rajdhani','Segoe UI',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.04em;
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(64,220,255,.45);background:rgba(64,220,255,.10);
+ color:var(--ink,#e8f7ff);transition:background .16s,border-color .16s;}
+.toc-btn:hover{border-color:var(--accent,#40dcff);background:rgba(64,220,255,.18);}
+.toc-btn .toc-ico{font-size:.95rem;opacity:.9;}
+.toc-btn .toc-n{font-family:'Share Tech Mono',monospace;font-size:.72rem;padding:1px 6px;border-radius:999px;
+ background:rgba(64,220,255,.22);border:1px solid rgba(64,220,255,.35);}
+.toc-btn .toc-chev{font-size:.78rem;opacity:.8;}
+.toc-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding:2px;}
+.toc-scroll::-webkit-scrollbar{display:none;}
+.toc-scroll a.vt{flex:0 0 auto;}
+#veille-toc a.vt{padding:5px 12px;border-radius:999px;border:1px solid rgba(64,220,255,.35);
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;
+ white-space:nowrap;transition:transform .15s;}
+#veille-toc a.vt:hover{transform:translateY(-1px);border-color:var(--accent,#40dcff);}
+.retour-haut{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;
+ border-radius:999px;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:600;
+ text-decoration:none;border:1px solid rgba(64,220,255,.30);opacity:.7;vertical-align:middle;}
+.retour-haut:hover{opacity:1;border-color:var(--accent,#40dcff);}
+#veille-toc-haut.rth{display:block;height:1px;margin-top:-1px}
+[id^="zone-"]{scroll-margin-top:72px}
+[id^="zone-"]:target{outline:2px solid rgba(64,220,255,.55);outline-offset:6px;border-radius:10px;}
+
+/* Panneau déroulant : la liste COMPLÈTE des sections, un appui, sans faire glisser la barre.
+   Il vit DANS le <nav> (donc il suit la barre quand elle s'efface) et en position absolue :
+   `position:fixed` serait piégé par le transform de #veille-toc.toc-hidden. */
+.toc-panel{position:absolute;left:12px;right:12px;top:calc(100% + 6px);z-index:60;
+ max-width:640px;max-height:min(70vh,640px);overflow:auto;visibility:hidden;opacity:0;
+ background:#0b1220;border:1px solid rgba(64,220,255,.35);border-radius:14px;padding:12px;
+ box-shadow:0 18px 50px rgba(0,0,0,.55);
+ transition:opacity .18s ease, transform .18s ease;transform:translateY(-6px);pointer-events:none;}
+.toc-panel.open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;}
+html[data-theme="light"] .toc-panel{background:#fff;border-color:rgba(14,116,144,.3);
+ box-shadow:0 18px 44px rgba(15,23,42,.22);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+ opacity:.7;padding:2px 4px 9px;border-bottom:1px solid rgba(64,220,255,.18);margin-bottom:8px;}
+.tp-x{cursor:pointer;background:none;border:1px solid rgba(64,220,255,.3);color:inherit;
+ border-radius:8px;padding:2px 8px;font-size:.85rem;}
+.tp-list{display:grid;gap:5px;}
+.tp-list a.vt{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:9px;
+ text-decoration:none;border:1px solid transparent;font-family:'Rajdhani',sans-serif;
+ font-weight:600;font-size:.93rem;line-height:1.25;}
+.tp-list a.vt:hover{background:rgba(64,220,255,.10);border-color:rgba(64,220,255,.35);}
+
+/* TÉLÉPHONE : plus de pastilles, le bouton suffit — la barre tient alors sur une ligne courte.
+   Le bouton de thème est fixe en haut à droite : on lui réserve sa place (104 px). */
+@media (max-width:700px){
+  html .theme-toggle{top:11px;right:12px;padding:6px 9px}
+  html .theme-toggle #hv-tt{display:none}
+  .toc-scroll{display:none}
+  #veille-toc{padding:7px 104px 7px 10px;margin-bottom:10px;}
+  [id^="zone-"]{scroll-margin-top:54px}
+  .retour-haut{padding:6px 11px}
+}
+@media (prefers-reduced-motion:reduce){#veille-toc{transition:none;}.toc-panel{transition:none;}}
+</style><style>
+#veille-audio-banner{max-width:1100px;margin:14px auto 22px;padding:0 18px;}
+#veille-audio-banner .vab-link{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;
+ text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+ background:linear-gradient(90deg,rgba(64,220,255,.14),rgba(64,220,255,.04));
+ border:1px solid rgba(64,220,255,.45);color:var(--ink,#1f2937);
+ animation:vabGlow 2.6s ease-in-out infinite;transition:transform .2s;}
+#veille-audio-banner .vab-link:hover{transform:scale(1.02);}
+#veille-audio-banner .vab-ico{font-size:20px;animation:vabBeat 1.6s ease-in-out infinite;}
+#veille-audio-banner .vab-txt b{color:#0e7490;}
+@keyframes vabGlow{0%,100%{box-shadow:0 0 6px rgba(64,220,255,.25);}50%{box-shadow:0 0 22px rgba(64,220,255,.55);}}
+@keyframes vabBeat{0%,100%{transform:scale(1);}30%{transform:scale(1.25);}60%{transform:scale(1);}}
+@media (prefers-reduced-motion:reduce){#veille-audio-banner .vab-link,# veille-audio-banner .vab-ico{animation:none;}}
+</style>
+</head>
+<body>
+<div id="veille-audio-banner"><a href="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2027-01-02.ogg" class="vab-link"><span class="vab-ico">🔊</span><span class="vab-txt">Résumé vocal rapide — <b>écoute</b></span></a></div>
+<script id="veille-audio-banner-js">(function(){
+  var l=document.querySelector('#veille-audio-banner .vab-link');if(!l)return;
+  var u=l.getAttribute('href');
+  if(window.location.protocol!=='http'){return;} /* pièce jointe : on garde le lien absolu cliquable */
+  fetch(u,{method:'HEAD'}).catch(function(){}).then(function(r){
+    if(r&&!r.ok){l.style.opacity=.4;l.style.pointerEvents='none';l.title='Audio indisponible';}
+  });
+})();</script><span id="veille-toc-haut" class="rth"></span><nav id="veille-toc" aria-label="Sommaire de la veille"><button id="toc-btn" class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-ico" aria-hidden="true">☰</span><span>Sommaire</span><span class="toc-n">6</span><span class="toc-chev" aria-hidden="true">▾</span></button><div class="toc-scroll"><a class="vt" href="#zone-economie-entreprises">🏭 Économie & entreprises</a><a class="vt" href="#zone-innovation-ia">💡 Innovation, industrie & IA</a><a class="vt" href="#zone-territoires-institutions">🏛️ Territoires & institutions</a><a class="vt" href="#zone-lecture-transversale">🧭 Lecture transversale</a><a class="vt" href="#zone-prospective">🔮 Prospective</a><a class="vt" href="#zone-signaux-faibles">📡 Signaux faibles</a></div><div id="toc-panel" class="toc-panel" role="dialog" aria-label="Sommaire complet"><div class="tp-head"><span>Sommaire · 6 sections</span><button class="tp-x" type="button" aria-label="Fermer le sommaire">✕</button></div><div class="tp-list"><a class="vt" href="#zone-economie-entreprises">Économie & entreprises</a><a class="vt" href="#zone-innovation-ia">Innovation, industrie & IA</a><a class="vt" href="#zone-territoires-institutions">Territoires & institutions</a><a class="vt" href="#zone-lecture-transversale">Lecture transversale</a><a class="vt" href="#zone-prospective">Prospective</a><a class="vt" href="#zone-signaux-faibles">Signaux faibles</a></div></div></nav>
+<div class="wrap">
+<header>
+<div>
+<h1>🧭 Veille Alsace — Économie · Innovation &amp; IA · Territoires</h1>
+<p>2 janvier 2027 — Actualité régionale Alsace / Grand Est · fenêtre du 26 décembre 2026 au 2 janvier 2027 · 11 articles + 5 signaux faibles</p>
+      <p class="model-badge" style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4d7c99;margin-top:6px">⚙ produit par DeepSeek v4.1 Flash · Nous <span style="color:#ffb347">[DEMO]</span></p>
+</div>
+<time datetime="2027-01-02">2 janvier 2027</time>
+</header>
+<div class="kpis">
+<div class="kpi" onclick="jumpTo('zone-economie')"><div class="label">🏭 Économie &amp; entreprises</div><div class="value">4</div><div class="kpi-hint">articles</div></div>
+<div class="kpi" onclick="jumpTo('zone-innovation')"><div class="label">💡 Innovation, industrie &amp; IA</div><div class="value">4</div><div class="kpi-hint">articles</div></div>
+<div class="kpi" onclick="jumpTo('zone-territoires')"><div class="label">🏛️ Territoires &amp; institutions</div><div class="value">3</div><div class="kpi-hint">articles</div></div>
+</div>
+<div class="synthese"><strong>Synthèse.</strong> L'Alsace entre dans 2027 avec sa première taxe poids lourds : le <a href="https://www.ici.fr/grand-est/alsace-cea/taxe-poids-lourds-le-r-pass-entre-en-vigueur-en-alsace-ce-1er-janvier-2027-6838681" target="_blank" rel="noopener">R-Pass entre en vigueur ce 1er janvier</a> sur environ 200 kilomètres de voies, avec <a href="https://www.lalsace.fr/transport/2026/12/17/la-premiere-taxe-poids-lourds-francaise-bientot-mise-en-service-par-la-collectivite-europeenne-d-alsace" target="_blank" rel="noopener">60 millions d'euros de recettes attendues</a> la première année. Sur le front de l'innovation, l'année s'ouvre sur une levée de fonds : <a href="https://www.dna.fr/economie/2026/12/28/a-hoerdt-cixten-leve-4-1-millions-d-euros-pour-convertir-le-co2-en-energie" target="_blank" rel="noopener">Cixten</a> réunit 4,1 millions d'euros à Hoerdt pour industrialiser sa pompe à chaleur au CO2. Les rétrospectives confirment un cru 2026 contrasté, entre la <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">liquidation de la plus ancienne charcuterie industrielle d'Alsace</a> à Kingersheim et des investissements maintenus. Côté intelligence artificielle, <a href="https://www.lalsace.fr/science-et-technologie/2026/12/30/ils-voulaient-prouver-qu-ils-pouvaient-nous-massacrer-comment-l-ia-revolutionne-les-sciences" target="_blank" rel="noopener">l'analyse</a> rappelle que l'IA transforme désormais les sciences dures, tandis que la <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">mission French Tech</a> voit son financement divisé par cinq. Enfin, la <a href="https://acturhin.fr/tempete-eric-alsace-france-janvier-2027/" target="_blank" rel="noopener">tempête Éric</a> a balayé l'Alsace le 1er janvier, avec des rafales de 177 km/h au Markstein. La robotique reste discrète cette semaine : aucune mise en service industrielle majeure n'a été annoncée dans la région, seuls des projets de moyen terme progressent.</div>
+<div class="grid">
+<div class="card" id="zone-economie">
+<div class="card-head" id="zone-economie-entreprises"><div class="card-title">🏭 Économie &amp; entreprises<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2027-01-02-1.png" alt="Portique de péage poids lourds au crépuscule sur une autoroute de la plaine d'Alsace" loading="lazy"><figcaption>Le R-Pass s'applique depuis le 1er janvier 2027 sur environ 200 km de voies alsaciennes, dont l'A35 et une partie de l'A36 (illustration).</figcaption></figure><h3><a href="https://www.ici.fr/grand-est/alsace-cea/taxe-poids-lourds-le-r-pass-entre-en-vigueur-en-alsace-ce-1er-janvier-2027-6838681" target="_blank" rel="noopener">R-Pass : la première taxe poids lourds française entre en vigueur en Alsace</a></h3>
+<div class="meta">ICI Alsace • 31/12/2026</div>
+<p>Le R-Pass, l'<a href="https://www.ici.fr/grand-est/alsace-cea/taxe-poids-lourds-le-r-pass-entre-en-vigueur-en-alsace-ce-1er-janvier-2027-6838681" target="_blank" rel="noopener">écoredevance poids lourds alsacienne</a>, est entré en vigueur le 1er janvier 2027 sur environ 200 kilomètres de voies : principalement l'axe autoroutier nord-sud A35 et une partie de l'A36, ainsi que des routes départementales reliant cet axe à l'Allemagne. Les camions de transport de marchandises de plus de 3,5 tonnes, français comme étrangers, paieront un tarif moyen de 15 centimes par kilomètre, modulé selon le tonnage et la classe du véhicule. Portée par la <a href="https://www.dna.fr/collectivite-europeenne-d-alsace/2026/12/17/la-premiere-taxe-poids-lourds-francaise-bientot-mise-en-service-par-la-collectivite-europeenne-d-alsace" target="_blank" rel="noopener">Collectivité européenne d'Alsace</a>, qui réutilise les anciens portiques de l'écotaxe nationale, la mesure table sur <a href="https://www.lalsace.fr/transport/2026/12/17/la-premiere-taxe-poids-lourds-francaise-bientot-mise-en-service-par-la-collectivite-europeenne-d-alsace" target="_blank" rel="noopener">60 millions d'euros de recettes</a> la première année, dont 11 millions reversés à l'opérateur. Vingt-et-un ans après la LKW-Maut allemande de 2005, l'Alsace inaugure la première taxe française sur le transport routier de marchandises, dans un climat toujours tendu avec les transporteurs.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">Mulhouse et son agglo : une année 2026 économique chaotique</a></h3>
+<div class="meta">L'Alsace • 30/12/2026</div>
+<p>La rétrospective économique de <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">Mulhouse et de son agglomération</a> retient une année 2026 en dents de scie : la Passerelle de Rixheim est sortie de redressement judiciaire dès janvier, mais la plus ancienne charcuterie industrielle d'Alsace, <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">Maurer Tempé de Kingersheim</a>, a été liquidée en juin, comme le <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">centre socioculturel Papin</a> en décembre. Le tableau n'efface pas les promesses d'investissement : Stellantis a annoncé en mai un milliard d'euros à Mulhouse, et l'extension du terminal de l'<a href="https://www.lalsace.fr/economie/2026/12/31/des-voitures-a-45-millions-d-euros-ou-35-000-colis-la-galerie-des-chiffres-qui-ont-fait-parler-en-2026" target="_blank" rel="noopener">EuroAirport Bâle-Mulhouse</a>, chiffrée à plus de 157 millions d'euros, a reçu le feu vert franco-suisse en octobre. La <a href="https://www.lalsace.fr/economie/2026/12/31/des-voitures-a-45-millions-d-euros-ou-35-000-colis-la-galerie-des-chiffres-qui-ont-fait-parler-en-2026" target="_blank" rel="noopener">galerie des chiffres 2026</a> de l'agglomération retient aussi les 35 000 colis traités chaque jour en décembre par la plateforme logistique de La Poste au Parc des Collines.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">Alsace Bossue et Vosges du Nord : l'économie locale a fait bouger le territoire en 2026</a></h3>
+<div class="meta">DNA • 01/01/2027</div>
+<p>Dans l'<a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">Alsace Bossue</a>, 2026 a été marquée par plusieurs projets structurants. À Thal-Drulingen, le transporteur Kimmel anticipe l'essor des camions électriques avec un <a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">investissement de 10 millions d'euros</a>, tandis que la communauté de communes investit dans la voirie de la zone d'activités, où l'entreprise Irion BTP implantera une unité de concassage et de recyclage de gravats. À Drulingen, l'entreprise In-Ipso (groupe BF Productions) consacre <a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">6,3 millions d'euros</a> à la modernisation de son site, et l'usine Plastrio (groupe Roullier) <a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">1,5 million d'euros</a> à l'économie circulaire. Le territoire mise aussi sur l'emploi, avec des stages de découverte multi-entreprises pour les élèves de 3e.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2026/12/31/transports-prix-du-tabac-ces-changements-pour-la-nouvelle-annee-qui-peuvent-impacter-les-alsaciens" target="_blank" rel="noopener">Ce qui change au 1er janvier 2027 pour les Alsaciens de l'autre côté du Rhin</a></h3>
+<div class="meta">DNA • 31/12/2026</div>
+<p>Les Alsaciens qui se rendent en Allemagne devront débourser davantage en 2027 : l'abonnement mensuel <a href="https://www.dna.fr/economie/2026/12/31/transports-prix-du-tabac-ces-changements-pour-la-nouvelle-annee-qui-peuvent-impacter-les-alsaciens" target="_blank" rel="noopener">Deutschlandticket</a> passe à 66,80 euros, contre 63 euros, et le prix du tabac augmente outre-Rhin. En revanche, ceux qui travaillent de l'autre côté de la frontière bénéficient d'un <a href="https://www.dna.fr/economie/2026/12/31/transports-prix-du-tabac-ces-changements-pour-la-nouvelle-annee-qui-peuvent-impacter-les-alsaciens" target="_blank" rel="noopener">salaire minimum porté de 13,90 à 14,60 euros</a> bruts de l'heure, avec un relèvement du plafond des « minijobs ». Pour les travailleurs frontaliers du Rhin supérieur, l'écart de pouvoir d'achat entre les deux rives continue de se redessiner.</p>
+</div>
+</div></div>
+<div class="card" id="zone-innovation">
+<div class="card-head" id="zone-innovation-ia"><div class="card-title">💡 Innovation, industrie &amp; IA<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<figure class="illus"><img src="https://dorninem.github.io/ParkStras/HERMES/archives/veille-ALSACE-2027-01-02-2.png" alt="Halle industrielle sombre avec machine énergétique, tuyauteries et bras robotisé" loading="lazy"><figcaption>Cixten industrialise à Hoerdt sa pompe à chaleur au CO2 supercritique, qui valorise la chaleur fatale des usines (illustration).</figcaption></figure><h3><a href="https://www.dna.fr/economie/2026/12/28/a-hoerdt-cixten-leve-4-1-millions-d-euros-pour-convertir-le-co2-en-energie" target="_blank" rel="noopener">À Hoerdt, Cixten lève 4,1 millions d'euros pour convertir le CO2 en énergie</a></h3>
+<div class="meta">DNA • 28/12/2026</div>
+<p>Créée en 2022 à <a href="https://www.dna.fr/economie/2026/12/28/a-hoerdt-cixten-leve-4-1-millions-d-euros-pour-convertir-le-co2-en-energie" target="_blank" rel="noopener">Hoerdt</a>, au nord de Strasbourg, la société Cixten a bouclé un financement de 4,1 millions d'euros pour faire passer au stade industriel sa pompe à chaleur au CO2 supercritique, qui capte la chaleur fatale des usines dès 60 °C et la restitue jusqu'à 250 °C. Le tour réunit ses investisseurs historiques <a href="https://industrieecologie.fr/innovation-durable-221319-chaleur-fatale-cixten-reunit-41-millions-deuros-pour-une-pompe-a-chaleur-industrielle-visant-250-c" target="_blank" rel="noopener">Capital Grand Est et Noria</a>, une aide au développement de Bpifrance — après un label Deeptech —, l'Ademe et France 2030, ainsi que des prêts innovation du CIC Est, du Crédit Mutuel et de la Caisse d'Épargne Grand Est Europe. Les premiers essais en conditions réelles sont annoncés pour le premier semestre 2027, avec une première gamme de 200 à 600 kW thermiques. Un point de vigilance demeure : les nouvelles demandes d'aide au <a href="https://industrieecologie.fr/innovation-durable-221319-chaleur-fatale-cixten-reunit-41-millions-deuros-pour-une-pompe-a-chaleur-industrielle-visant-250-c" target="_blank" rel="noopener">Fonds chaleur</a> sont suspendues depuis le 3 novembre, pour une reprise annoncée d'ici fin janvier.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lalsace.fr/science-et-technologie/2026/12/30/ils-voulaient-prouver-qu-ils-pouvaient-nous-massacrer-comment-l-ia-revolutionne-les-sciences" target="_blank" rel="noopener">« Comment l'IA révolutionne les sciences » : au-delà des affiches, une mutation de fond</a></h3>
+<div class="meta">L'Alsace • 30/12/2026</div>
+<p>Au-delà de la prolifération d'images générées, l'intelligence artificielle transforme les sciences dures, à commencer par les <a href="https://www.lalsace.fr/science-et-technologie/2026/12/30/ils-voulaient-prouver-qu-ils-pouvaient-nous-massacrer-comment-l-ia-revolutionne-les-sciences" target="_blank" rel="noopener">mathématiques</a>. L'article rappelle qu'un doctorant canadien a débusqué fin 2026 une probable planète naine au-delà de Neptune en interrogeant une IA sur des photos astronomiques en libre accès, qu'un étudiant-chercheur américain a localisé une centaine de sites archéologiques cachés dans les forêts françaises à partir des données de l'<a href="https://www.lalsace.fr/science-et-technologie/2026/12/30/ils-voulaient-prouver-qu-ils-pouvaient-nous-massacrer-comment-l-ia-revolutionne-les-sciences" target="_blank" rel="noopener">IGN</a>, et qu'AlphaFold a franchi la barre des 200 millions de protéines modélisées. Un constat qui traverse la recherche alsacienne comme internationale : l'IA n'est plus un simple outil de communication mais un instrument de découverte scientifique.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">French Tech Est : « les rendez-vous les plus importants de 2027 seront financiers »</a></h3>
+<div class="meta">L'Est Républicain (Metz) • 29/12/2026 — Grand Est, hors Alsace</div>
+<p>Après une année record, le collectif des start-up du Grand Est, présidé par <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">Pierre Frank</a>, s'inquiète du financement de la mission French Tech : la loi de finances prévoit une baisse de la participation de <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">10 millions à 1,8 million d'euros</a>, ces 1,8 million servant essentiellement à faire fonctionner le fonds parisien. La French Tech Est, qui a remis ses premiers trophées à six start-up du territoire, a signé un <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">nouveau partenariat avec Orange</a> pour 2027 et devra se réinventer pour trouver de nouvelles ressources. Pour les start-up alsaciennes adossées à l'écosystème strasbourgeois, la question du financement d'amorçage reste centrale.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/economie/2026/12/29/axima-refrigeration-l-entreprise-heritiere-des-glacieres-de-strasbourg" target="_blank" rel="noopener">Axima réfrigération, héritière des Glacières de Strasbourg</a></h3>
+<div class="meta">DNA • 29/12/2026</div>
+<p>Spécialisée dans la conception, l'installation et la maintenance des systèmes de froid et de chaud industriels, l'entreprise <a href="https://www.dna.fr/economie/2026/12/29/axima-refrigeration-l-entreprise-heritiere-des-glacieres-de-strasbourg" target="_blank" rel="noopener">Axima réfrigération France</a>, héritière de l'alsacienne Quiri, s'appuie sur 80 agences en France et un atelier à Bischheim, où se trouve son siège, pour un chiffre d'affaires de <a href="https://www.dna.fr/economie/2026/12/29/axima-refrigeration-l-entreprise-heritiere-des-glacieres-de-strasbourg" target="_blank" rel="noopener">444 millions d'euros en 2025</a> et 2 200 collaborateurs, dont 1 300 techniciens frigoristes. Le reportage revient sur les <a href="https://www.dna.fr/economie/2026/12/29/ce-que-nous-apprend-le-tresor-industriel-des-anciennes-glacieres-de-strasbourg" target="_blank" rel="noopener">Glacières de Strasbourg</a>, classées monuments historiques, qui ont produit de la glace artificielle et de l'électricité de 1897 à 1990 à partir des moulins de la Petite France, et dont les représentants d'Axima sont venus découvrir les installations le 7 décembre. Un patrimoine industriel qui résonne avec les enjeux actuels de réchauffement climatique et de froid décarboné.</p>
+</div>
+</div></div>
+<div class="card" id="zone-territoires">
+<div class="card-head" id="zone-territoires-institutions"><div class="card-title">🏛️ Territoires &amp; institutions<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body">
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Alsace : procès de Wintzenheim, Amazon à Ensisheim, éclipse solaire… ce qui vous attend en 2027</a></h3>
+<div class="meta">DNA • 31/12/2026</div>
+<p>Le tour d'horizon des rendez-vous 2027 fait la part belle aux grands projets industriels : le centre de distribution <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Amazon d'Ensisheim</a>, dont le chantier a démarré en avril 2026, doit être pleinement opérationnel fin 2027 — 180 000 m², plus de 250 millions d'euros d'investissement et 2 000 emplois annoncés — et le projet de <a href="https://www.dna.fr/economie/2026/12/30/technocentre-de-fessenheim-l-enquete-publique-lancee" target="_blank" rel="noopener">Technocentre de Fessenheim</a> franchira l'étape de l'enquête publique du 15 janvier au 26 février. Sur le plan institutionnel, le débat sur l'avenir de l'Alsace et le procès de l'incendie du gîte de <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Wintzenheim</a> rythmeront l'année, avant une présidentielle les 11 et 25 avril. Côté sport et culture, l'inauguration du <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">stade de la Meinau</a> rénové est envisagée au printemps, et une <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">éclipse solaire partielle</a> est attendue le 2 août.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">Wittelsheim, loi Alsace, présidentielle : 2027, année chargée sur le front politique</a></h3>
+<div class="meta">L'Alsace • 01/01/2027</div>
+<p>Le premier rendez-vous politique alsacien de 2027 aura lieu à <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">Wittelsheim</a>, où l'élection municipale annulée par le tribunal administratif se rejoue les 17 et 24 janvier, la maire sortante Raphaële Schober affrontant quatre listes, dont celle de son ancien premier adjoint Nicolas Benoin. La semaine du 15 février, le Sénat examinera la <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">proposition de loi visant à faire sortir l'Alsace du Grand Est</a>, portée par la députée Brigitte Klinkert, alors que l'étude d'impact commandée par le gouvernement a étrillé le projet début décembre. Mais c'est la <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">présidentielle des 11 et 25 avril</a> qui dominera l'année, avec de probables législatives anticipées dans la foulée. Une <a href="https://www.ici.fr/grand-est/alsace-cea/wittelsheim/wittelsheim-la-prefecture-annonce-la-date-des-nouvelles-elections-et-installe-une-delegation-speciale-6477948" target="_blank" rel="noopener">délégation spéciale</a> installée par la préfecture gère en attendant les affaires courantes de la commune.</p>
+</div>
+<div class="item cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button>
+<h3><a href="https://acturhin.fr/tempete-eric-alsace-france-janvier-2027/" target="_blank" rel="noopener">Tempête Éric : l'Alsace commence 2027 sous les rafales</a></h3>
+<div class="meta">ActuRhin • 01/01/2027</div>
+<p>La <a href="https://acturhin.fr/tempete-eric-alsace-france-janvier-2027/" target="_blank" rel="noopener">tempête Éric</a> a traversé la France le 1er janvier 2027 : en Alsace, des rafales de 177 km/h ont été relevées au Markstein, 112 km/h à Carspach, 105 km/h à Strasbourg et 83 km/h à Colmar-Meyenheim. Plusieurs communes du Sundgau ont subi des coupures électriques, et Enedis recensait à 19 heures 550 000 clients privés de courant en France, dont <a href="https://www.dna.fr/environnement/2027/01/01/tempete-eric-des-rafales-a-177-km-h-mesurees-au-markstein-plusieurs-villages-du-sundgau-prives-d-electricite" target="_blank" rel="noopener">58 000 dans le Grand Est</a>. Des interruptions ferroviaires préventives ont été annoncées entre Mulhouse et Bâle, Mulhouse et Kruth et Strasbourg et Molsheim, et la capitale alsacienne a fermé six parcs et neuf cimetières. Le passage à 2027 a aussi été marqué par des véhicules brûlés à Strasbourg, Colmar et Mulhouse et une école partiellement incendiée à Wittenheim, comme le rappelle le <a href="https://www.dna.fr/culture-loisirs/2026/12/31/suivez-en-direct-la-soiree-du-31-decembre-dans-notre-region" target="_blank" rel="noopener">direct du Nouvel An</a> des DNA.</p>
+</div>
+</div></div>
+<div class="card" id="zone-lecture-transversale">
+<div class="card-head" id="zone-lecture-transversale"><div class="card-title">🧭 Lecture transversale<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body prose">
+<h3>Économie &amp; entreprises</h3>
+<ul>
+<li>La fiscalité du transport entre dans sa phase opérationnelle : le <a href="https://www.ici.fr/grand-est/alsace-cea/taxe-poids-lourds-le-r-pass-entre-en-vigueur-en-alsace-ce-1er-janvier-2027-6838681" target="_blank" rel="noopener">R-Pass</a> est collecté depuis le 1er janvier sur environ 200 kilomètres de voies alsaciennes, pour <a href="https://www.lalsace.fr/transport/2026/12/17/la-premiere-taxe-poids-lourds-francaise-bientot-mise-en-service-par-la-collectivite-europeenne-d-alsace" target="_blank" rel="noopener">60 millions d'euros attendus</a> la première année.</li>
+<li>Le cru 2026 reste contrasté : la liquidation de la <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">plus ancienne charcuterie industrielle d'Alsace</a> à Kingersheim côtoie les investissements annoncés à <a href="https://www.dna.fr/economie/2027/01/01/retrospective-2026-l-economie-locale-a-fait-bouger-le-territoire" target="_blank" rel="noopener">Thal-Drulingen</a> et le milliard d'euros promis par Stellantis à Mulhouse.</li>
+<li>La frontière reste un marché : côté allemand, le <a href="https://www.dna.fr/economie/2026/12/31/transports-prix-du-tabac-ces-changements-pour-la-nouvelle-annee-qui-peuvent-impacter-les-alsaciens" target="_blank" rel="noopener">salaire minimum</a> progresse plus vite que le <a href="https://www.dna.fr/economie/2026/12/31/transports-prix-du-tabac-ces-changements-pour-la-nouvelle-annee-qui-peuvent-impacter-les-alsaciens" target="_blank" rel="noopener">Deutschlandticket</a>, qui renchérit.</li>
+</ul>
+<h3>Innovation, industrie &amp; IA</h3>
+<ul>
+<li>Le financement de la décarbonation industrielle avance : <a href="https://www.dna.fr/economie/2026/12/28/a-hoerdt-cixten-leve-4-1-millions-d-euros-pour-convertir-le-co2-en-energie" target="_blank" rel="noopener">Cixten</a> réunit 4,1 millions d'euros pour industrialiser sa pompe à chaleur au CO2, dont les premiers essais sont prévus au premier semestre 2027.</li>
+<li>L'IA quitte le seul champ des usages visuels pour transformer la recherche : les <a href="https://www.lalsace.fr/science-et-technologie/2026/12/30/ils-voulaient-prouver-qu-ils-pouvaient-nous-massacrer-comment-l-ia-revolutionne-les-sciences" target="_blank" rel="noopener">mathématiques, la physique, la chimie et la biologie</a> sont désormais concernées, jusqu'à la découverte de sites archéologiques.</li>
+<li>Le financement de l'écosystème se tend : la <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">mission French Tech</a> passe de 10 à 1,8 million d'euros, ce qui pèse sur les collectifs régionaux comme la French Tech Est.</li>
+</ul>
+<h3>Territoires &amp; institutions</h3>
+<ul>
+<li>2027 s'annonce dense : <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Amazon à Ensisheim</a>, <a href="https://www.dna.fr/economie/2026/12/30/technocentre-de-fessenheim-l-enquete-publique-lancee" target="_blank" rel="noopener">enquête publique à Fessenheim</a> et <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Meinau rénovée</a> figurent parmi les rendez-vous.</li>
+<li>Le calendrier politique s'accélère : <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">scrutin à Wittelsheim</a> en janvier, <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">loi Alsace au Sénat</a> en février, présidentielle en avril.</li>
+<li>Le climat reste un facteur de risque : la <a href="https://acturhin.fr/tempete-eric-alsace-france-janvier-2027/" target="_blank" rel="noopener">tempête Éric</a> a privé 58 000 foyers du Grand Est d'électricité le 1er janvier.</li>
+</ul>
+</div></div>
+<div class="card" id="zone-prospective">
+<div class="card-head" id="zone-prospective"><div class="card-title">🔮 Prospective<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body prose">
+<h3>Horizon court (0–6 mois)</h3>
+<ul>
+<li>Fiscalité : les premières recettes du <a href="https://www.ici.fr/grand-est/alsace-cea/taxe-poids-lourds-le-r-pass-entre-en-vigueur-en-alsace-ce-1er-janvier-2027-6838681" target="_blank" rel="noopener">R-Pass</a> et son extension annoncée au Grand Est diront si le report de trafic attendu se produit.</li>
+<li>Industrie : les premiers essais sur site de la pompe à chaleur de <a href="https://www.dna.fr/economie/2026/12/28/a-hoerdt-cixten-leve-4-1-millions-d-euros-pour-convertir-le-co2-en-energie" target="_blank" rel="noopener">Cixten</a> sont attendus au premier semestre 2027, après un calendrier déjà glissé.</li>
+<li>Institutions : le <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">scrutin de Wittelsheim</a> des 17 et 24 janvier servira de premier test électoral de l'année, avant l'examen de la <a href="https://www.lalsace.fr/elections/2027/01/01/nouveau-scrutin-a-wittelsheim-loi-alsace-presidentielle-puis-legislatives-2027-annee-chargee-sur-le-front-politique" target="_blank" rel="noopener">loi Alsace</a> au Sénat en février.</li>
+</ul>
+<h3>Horizon moyen (1–3 ans)</h3>
+<ul>
+<li>Industrie : le centre de distribution <a href="https://www.dna.fr/culture-loisirs/2026/12/31/les-enfoires-a-strasbourg-inauguration-de-la-meinau-eclipse-solaire-ce-qui-vous-attend-en-2027" target="_blank" rel="noopener">Amazon d'Ensisheim</a> doit être opérationnel fin 2027, avec 2 000 emplois annoncés.</li>
+<li>Énergie : l'<a href="https://www.dna.fr/economie/2026/12/30/technocentre-de-fessenheim-l-enquete-publique-lancee" target="_blank" rel="noopener">enquête publique du Technocentre de Fessenheim</a>, du 15 janvier au 26 février, conditionne le calendrier d'un chantier annoncé à 450 millions d'euros.</li>
+<li>Écosystème : la baisse du financement de la <a href="https://www.estrepublicain.fr/economie/2026/12/29/pour-le-collectif-de-start-up-french-tech-est-les-rendez-vous-les-plus-importants-de-2027-seront-financiers" target="_blank" rel="noopener">mission French Tech</a> pèsera sur l'accompagnement des jeunes pousses régionales.</li>
+</ul>
+<h3>Horizon long (3–10 ans)</h3>
+<ul>
+<li>Industrie : la rétrospective de <a href="https://www.lalsace.fr/economie/2026/12/30/retrospective-en-matiere-d-economie-retour-sur-une-annee-2026-chaotique" target="_blank" rel="noopener">Mulhouse</a> rappelle que le milliard d'euros promis par Stellantis en 2026 devra se matérialiser dans un site aujourd'hui en chômage partiel.</li>
+<li>Mobilité : l'extension du terminal de l'<a href="https://www.lalsace.fr/economie/2026/12/31/des-voitures-a-45-millions-d-euros-ou-35-000-colis-la-galerie-des-chiffres-qui-ont-fait-parler-en-2026" target="_blank" rel="noopener">EuroAirport Bâle-Mulhouse</a>, autorisée en octobre 2026, prolonge la logistique transfrontalière.</li>
+<li>Énergie : l'héritage des <a href="https://www.dna.fr/economie/2026/12/29/ce-que-nous-apprend-le-tresor-industriel-des-anciennes-glacieres-de-strasbourg" target="_blank" rel="noopener">Glacières de Strasbourg</a> rappelle que la production de froid industriel reste un enjeu de décarbonation pour l'Alsace.</li>
+</ul>
+</div></div>
+<div class="card" id="zone-signaux-faibles">
+<div class="card-head" id="zone-signaux-faibles"><div class="card-title">📡 Signaux faibles<a class="retour-haut" href="#veille-toc-haut" title="Retour en haut">↑</a></div></div>
+<div class="card-body weak">
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p><strong>1. Robotique médicale : le projet IMARA veut équiper le bloc opératoire de bras robotisés</strong> Lancé en mars 2026 par l'IHU Strasbourg, le projet franco-allemand IMARA associe un robot mobile autonome et un bras robotisé capable d'apprendre et de reproduire des gestes infirmiers de préparation des instruments. L'Institut de formation des infirmiers de bloc opératoire des Hôpitaux civils de Colmar figure parmi les partenaires, aux côtés de l'université de Strasbourg (ICube-IRIS), de la Hochschule Reutlingen et du Fraunhofer IPA. Objectif affiché : jeter les bases d'une filière de robots légers et frugaux pour l'hôpital dans le Rhin supérieur.</p>
+<ul>
+<li><a href="https://www.ihu-strasbourg.eu/innovation/imara-imitation-machine-for-robotic-assistance/" target="_blank" rel="noopener">https://www.ihu-strasbourg.eu/innovation/imara-imitation-machine-for-robotic-assistance/</a></li>
+<li><a href="https://www.interreg-rhin-sup.eu/projet/imara/" target="_blank" rel="noopener">https://www.interreg-rhin-sup.eu/projet/imara/</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p><strong>2. IA de santé : Strasbourg accueillera fin 2027 le CHU x HealthTech Connexion Day</strong> Les Hôpitaux universitaires de Strasbourg et la Ville accueilleront la sixième édition de ce rendez-vous national de l'innovation en santé, organisé par France Biotech et la Conférence des directeurs généraux de CHRU. L'annonce a été faite à Lyon, lors de l'édition des 1er et 2 décembre 2026, où l'intelligence artificielle, la médecine de précision et la santé numérique figuraient parmi les leviers mis en avant.</p>
+<ul>
+<li><a href="https://www.hospitalia.fr/Innovation-en-sante-Strasbourg-accueillera-en-2027-le-CHU-x-HealthTech-Connexion-Day_a5355.html" target="_blank" rel="noopener">https://www.hospitalia.fr/Innovation-en-sante-Strasbourg-accueillera-en-2027-le-CHU-x-HealthTech-Connexion-Day_a5355.html</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p><strong>3. IA en fertilité : Elixir Health lève 2 millions d'euros, sa plateforme déployée au CHU de Strasbourg</strong> La start-up de santé numérique labellisée Deeptech, incubée chez SEMIA à Strasbourg, a annoncé une levée de 2 millions d'euros. Sa plateforme de télésuivi, déjà utilisée au CHU de Strasbourg, a permis selon elle d'améliorer le taux de réussite de l'AMP de 10 % et équipe 6 000 couples ; un premier contrat a été signé avec l'Hôpital Américain de Paris.</p>
+<ul>
+<li><a href="https://www.medtechfrance.fr/actualites/lia-revolutionne-la-sante-elixir-health-leve-2-millions-deuros-pour-transformer-le-parcours-de-soins-en-fertilite-et-maternite/" target="_blank" rel="noopener">https://www.medtechfrance.fr/actualites/lia-revolutionne-la-sante-elixir-health-leve-2-millions-deuros-pour-transformer-le-parcours-de-soins-en-fertilite-et-maternite/</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p><strong>4. Ensisheim : l'entrepôt Amazon promis pour fin 2027 intégrera les dernières technologies robotiques</strong> Le futur centre de distribution haut-rhinois, de 180 000 m² sur quatre niveaux, doit « intégrer les dernières technologies robotiques » d'Amazon pour préparer les commandes, selon la présentation du projet. Le chantier, lancé en avril 2026, vise une mise en service fin 2027 avec 2 000 emplois en CDI. Un signal de plus pour la robotique logistique en Alsace.</p>
+<ul>
+<li><a href="https://france3-regions.franceinfo.fr/grand-est/haut-rhin/un-entrepot-amazon-s-installe-en-alsace-fin-2027-250-millions-d-euros-investis-et-2-000-emplois-annonces-3334922.html" target="_blank" rel="noopener">https://france3-regions.franceinfo.fr/grand-est/haut-rhin/un-entrepot-amazon-s-installe-en-alsace-fin-2027-250-millions-d-euros-investis-et-2-000-emplois-annonces-3334922.html</a></li>
+<li><a href="https://www.lalsace.fr/economie/2026/04/14/amazon-annonce-la-creation-de-2-000-emplois-a-ensisheim" target="_blank" rel="noopener">https://www.lalsace.fr/economie/2026/04/14/amazon-annonce-la-creation-de-2-000-emplois-a-ensisheim</a></li>
+</ul>
+</div>
+<div class="signal cp-blk"><button class="cp-btn" type="button" aria-label="Copier ce passage" title="Copier ce passage"><span class="i-copy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span><span class="i-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span></button><p><strong>5. Colmar : un bassin d'orage de 30 millions d'euros rue du Ladhof</strong> Colmar Agglomération a lancé le 21 décembre 2026 la consultation de maîtrise d'œuvre de son futur bassin d'orage, d'une capacité de 15 000 m³, estimé à 30 millions d'euros hors taxes ; les candidatures sont attendues jusqu'au 22 janvier 2027. L'ouvrage doit limiter les rejets polluants dans l'Ill lors des pluies et constitue la pièce maîtresse d'un programme d'assainissement de 80,8 millions d'euros prévu jusqu'en 2039.</p>
+<ul>
+<li><a href="https://acturhin.fr/colmar-bassin-orage-ladhof/" target="_blank" rel="noopener">https://acturhin.fr/colmar-bassin-orage-ladhof/</a></li>
+</ul>
+</div>
+</div></div>
+</div>
+<footer><p>Archives HERMES · <a href="index.html">page passerelle</a></p></footer>
+</div>
+<script>
+function jumpTo(z){var el=document.getElementById(z);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('zone-flash');setTimeout(function(){el.classList.remove('zone-flash')},1600)}
+</script>
+<script id="veille-toc-js">
+(function(){
+  var HAUT = '#veille-toc-haut';
+  var depart = null, contact = 0;
+  var barre = document.getElementById('veille-toc');
+  var btn = document.getElementById('toc-btn');
+  var panneau = document.getElementById('toc-panel');
+  var fermer = panneau ? panneau.querySelector('.tp-x') : null;
+
+  function ouvert(){ return panneau && panneau.classList.contains('open'); }
+  function ouvrir(){
+    if (!panneau) return;
+    panneau.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (barre) barre.classList.remove('toc-hidden');
+  }
+  function cacher(){
+    if (!panneau) return;
+    panneau.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    ouvert() ? cacher() : ouvrir();
+  });
+  if (fermer) fermer.addEventListener('click', function(e){ e.preventDefault(); cacher(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cacher(); });
+  document.addEventListener('click', function(e){
+    if (ouvert() && panneau && !panneau.contains(e.target) && !(btn && btn.contains(e.target))) cacher();
+  });
+
+  function marge(){
+    var b = document.getElementById('veille-toc');
+    var visible = b && !b.classList.contains('toc-hidden');
+    return (visible ? Math.round(b.getBoundingClientRect().height) : 0) + 10;
+  }
+  function pos(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    return Math.max(0, Math.round(y) - marge());
+  }
+  function aller(c){
+    var y = c ? pos(c) : 0;
+    window.scrollTo(0, y);
+    if (Math.abs((window.pageYOffset || 0) - y) > 4) {
+      setTimeout(function(){ window.scrollTo(0, y); }, 60);
+    }
+  }
+  function lien(e){
+    return e.target && e.target.closest
+      ? e.target.closest('a.retour-haut, #veille-toc a.vt, #toc-panel a.vt') : null;
+  }
+  function suivre(e){
+    var a = lien(e), t = e.changedTouches ? e.changedTouches[0] : null;
+    depart = a ? {lien: a, x: t ? t.clientX : 0, y: t ? t.clientY : 0, t: Date.now()} : null;
+  }
+  function relacher(e){
+    var a = lien(e) || (depart ? depart.lien : null), d = depart;
+    depart = null;
+    if (!a) return;
+    if (d) {
+      var t = e.changedTouches ? e.changedTouches[0] : null;
+      var bouge = t ? (Math.abs(t.clientX - d.x) > 10 || Math.abs(t.clientY - d.y) > 10) : false;
+      if (bouge || Date.now() - d.t > 700) return;
+    }
+    var h = a.getAttribute('href') || '';
+    if (h.charAt(0) !== '#') return;
+    e.preventDefault();
+    cacher();
+    var c = h === HAUT ? null : document.getElementById(h.slice(1));
+    if (history.pushState) { try { history.pushState(null, '', h); } catch(err) {} }
+    aller(c);
+    setTimeout(function(){ aller(c); }, 120);
+  }
+  document.addEventListener('touchstart', function(e){ contact = Date.now(); suivre(e); }, {capture:true, passive:true});
+  document.addEventListener('touchend', function(e){ contact = Date.now(); relacher(e); }, {capture:true, passive:false});
+  document.addEventListener('mousedown', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+  document.addEventListener('click', function(e){ if (Date.now() - contact < 800) return; relacher(e); }, {capture:true});
+
+  /* auto-masquage : pas de requestAnimationFrame (figé sur certains moteurs de rendu) */
+  var dernier = window.pageYOffset || 0, verrou = 0;
+  function defile(){
+    if (!barre) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var d = y - dernier, maintenant = Date.now();
+    if (ouvert() || y < 140) { barre.classList.remove('toc-hidden'); }
+    else if (d > 4) { barre.classList.add('toc-hidden'); verrou = maintenant; }
+    else if (d < -4) { barre.classList.remove('toc-hidden'); verrou = maintenant; }
+    dernier = y;
+  }
+  window.addEventListener('scroll', defile, {passive:true});
+  window.addEventListener('touchmove', defile, {passive:true});
+})();
+</script>
+<style id="copier-css">
+.cp-blk{position:relative;padding-bottom:26px}
+.cp-btn{position:absolute;bottom:4px;right:0;width:26px;height:26px;display:inline-flex;align-items:center;
+ justify-content:center;padding:0;border:1px solid var(--border);border-radius:8px;background:transparent;
+ color:var(--muted);opacity:.35;cursor:pointer;font:inherit;line-height:1;
+ transition:opacity .15s,color .15s,border-color .15s}
+.cp-btn .i-ok{display:none}
+.cp-btn:hover,.cp-btn:focus-visible{opacity:1;color:var(--accent-2);border-color:var(--accent-2)}
+.cp-btn.ok{opacity:1;color:#16a34a;border-color:#16a34a}
+.cp-btn.ok .i-copy{display:none}
+.cp-btn.ok .i-ok{display:block}
+.cp-btn.ko{opacity:1;color:#dc2626;border-color:#dc2626}
+.cp-blk>h3:first-child,.cp-blk>h4:first-child,.cp-blk>p:first-child{padding-right:0}
+@media (hover:none){.cp-btn{opacity:.7}
+ /* Sur écran tactile, la cible visuelle de 26 px est trop petite pour un doigt (44 px
+    recommandés) : on élargit la ZONE sensible sans grossir l'icône — l'icône garde sa
+    discrétion, le doigt a de quoi viser. */
+ .cp-btn::after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}}
+#cp-toast{position:fixed;right:18px;bottom:18px;z-index:80;padding:9px 14px;border-radius:10px;
+ font-family:'Share Tech Mono',monospace;font-size:.78rem;letter-spacing:.06em;background:#0b1220;
+ color:#40dcff;border:1px solid rgba(64,220,255,.45);opacity:0;transform:translateY(6px);
+ transition:opacity .2s,transform .2s;pointer-events:none}
+#cp-toast.ko{color:#fca5a5;border-color:rgba(220,38,38,.5)}
+#cp-toast.visible{opacity:1;transform:translateY(0)}
+html[data-theme="light"] #cp-toast{background:#fff;color:#0e7490;border-color:rgba(14,116,144,.4)}
+</style>
+<script id="copier-js">
+(function(){
+  function texte(n){ return (n.textContent||'').replace(/\s+/g,' ').trim(); }
+
+  /* Copie propre : on retire le bouton lui-même, la flèche de retour, puis TOUT attribut de
+     classe ou de style, et on rend les liens absolus (une URL relative ne survit pas au collage). */
+  function nettoyer(n){
+    var c = n.cloneNode(true);
+    c.querySelectorAll('.cp-btn,.retour-haut,button,script,style,svg').forEach(function(x){ x.remove(); });
+    c.querySelectorAll('*').forEach(function(x){
+      var attrs = x.attributes, i;
+      for (i = attrs.length - 1; i >= 0; i--) { if (attrs[i].name !== 'href') { x.removeAttribute(attrs[i].name); } }
+    });
+    c.querySelectorAll('a[href]').forEach(function(a){
+      try { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); } catch(e){}
+    });
+    return c;
+  }
+
+  /* Les pièces sont repérées sur le bloc D'ORIGINE (avant nettoyage) : nettoyer d'abord les
+     classes effacerait `.meta`, `.src`, et la ligne source/date disparaîtrait de la copie. */
+  function morceau(n){ return n ? nettoyer(n) : null; }
+
+  function contenu(el){
+    var t = morceau(el.querySelector('h3,h4'));
+    var m = morceau(el.querySelector('.meta'));
+    var s = morceau(el.querySelector('.src'));
+    var ps = Array.prototype.slice.call(el.querySelectorAll('p')).map(nettoyer);
+
+    var html = '';
+    if (t) html += '<h3>' + t.innerHTML + '</h3>';
+    if (m) html += '<div>' + m.innerHTML + '</div>';
+    ps.forEach(function(p){ html += '<p>' + p.innerHTML + '</p>'; });
+    if (s) html += '<div>' + s.innerHTML + '</div>';
+
+    var lien = t && t.querySelector('a[href]') ? t.querySelector('a').getAttribute('href') : '';
+    var morceaux = [];
+    if (t) morceaux.push(texte(t));
+    if (m) morceaux.push(texte(m));
+    ps.forEach(function(p){ morceaux.push(texte(p)); });
+    if (s) morceaux.push(texte(s));
+    if (lien) morceaux.push(lien);
+
+    return { html: html, text: morceaux.filter(function(x){ return x; }).join('\n') };
+  }
+
+  function dire(ok, btn){
+    var t = document.getElementById('cp-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'cp-toast'; document.body.appendChild(t); }
+    t.textContent = ok ? 'Passage copié' : 'Copie impossible';
+    t.className = (ok ? '' : 'ko ') + 'visible';
+    clearTimeout(dire.t);
+    dire.t = setTimeout(function(){ t.className = ok ? '' : 'ko'; }, 1600);
+    if (btn) {
+      btn.classList.add(ok ? 'ok' : 'ko');
+      setTimeout(function(){ btn.classList.remove('ok','ko'); }, 1600);
+    }
+  }
+
+  /* Repli sans API moderne : sélection invisible + execCommand. C'est le seul chemin disponible
+     quand la page est ouverte depuis un fichier local (file:// n'est pas un contexte sécurisé). */
+  function copie_ancienne(p){
+    var h = document.createElement('div');
+    h.setAttribute('contenteditable','true');
+    h.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    h.innerHTML = p.html;
+    document.body.appendChild(h);
+    var r = document.createRange(); r.selectNodeContents(h);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    s.removeAllRanges(); document.body.removeChild(h);
+    return ok;
+  }
+
+  function copier(el, btn){
+    if (!el) { dire(false, btn); return; }
+    var p = contenu(el);
+    if (!p.html && !p.text) { dire(false, btn); return; }
+    var suivre = function(ok){ dire(ok, btn); };
+    if (navigator.clipboard && window.ClipboardItem && location.protocol !== 'file:') {
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html':  new Blob([p.html], {type:'text/html'}),
+          'text/plain': new Blob([p.text], {type:'text/plain'})
+        })]).then(function(){ suivre(true); }, function(){ suivre(copie_ancienne(p)); });
+        return;
+      } catch(e) {}
+    }
+    suivre(copie_ancienne(p));
+  }
+
+  document.addEventListener('click', function(e){
+    var cible = e.target && e.target.closest ? e.target.closest('.cp-btn') : null;
+    if (!cible) return;
+    e.preventDefault();
+    copier(cible.closest('.cp-blk'), cible);
+  });
+
+  /* Contrôle : permet de lire le contenu fabriqué sans toucher au presse-papier. */
+  window.__cpContenu = function(el){ return contenu(el); };
+})();
+</script>
+<!-- theme-toggle -->
+<a class="theme-toggle" href="#" role="button" aria-label="Changer de theme (sombre / clair)" title="Basculer sombre / clair" onclick="hvToggleTheme(event)">
+  <span id="hv-ti" aria-hidden="true">&#9728;&#65039;</span><span id="hv-tt">Mode clair</span>
+</a>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('hermes-theme')}catch(e){}
+  document.documentElement.dataset.theme=(t==='light')?'light':'dark';})();
+function hvToggleTheme(e){if(e)e.preventDefault();
+  var cur=document.documentElement.dataset.theme||'dark';
+  var nxt=(cur==='dark')?'light':'dark';
+  document.documentElement.dataset.theme=nxt;
+  try{localStorage.setItem('hermes-theme',nxt)}catch(err){}
+  hvPaint();}
+function hvPaint(){var dark=(document.documentElement.dataset.theme||'dark')==='dark';
+  var i=document.getElementById('hv-ti'),t=document.getElementById('hv-tt');
+  if(!i||!t)return;
+  i.innerHTML=dark?'&#9728;&#65039;':'&#127769;&#65039;';
+  t.textContent=dark?'Mode clair':'Mode sombre';}
+document.addEventListener('DOMContentLoaded',hvPaint);
+</script>
+
+</body>
+</html>
